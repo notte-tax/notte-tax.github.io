@@ -4963,3 +4963,20 @@ body.home .home-services-section,
 body.home .note-section { background-color: var(--band-bg); }
 body.home .new-features-section,
 body.home .home-news-section { background-color: #ffffff; }
+
+/* ===== AI活用の取り組み（ヘッダーのボタン・スマホのメニューの項目） ===== */
+.header-ai-button{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;flex-shrink:0;margin-right:-14px;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;color:#fff;background:linear-gradient(120deg,#0f2a33,#16404c 55%,#0e7a8c);box-shadow:0 0 0 2px rgba(36,190,213,.55),0 6px 18px -6px rgba(14,122,140,.8);transition:transform .25s,box-shadow .25s}
+.header-ai-button:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #24bed5,0 10px 24px -6px rgba(14,122,140,.9)}
+.header-ai-button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:aiShine 3.6s ease-in-out infinite}
+@keyframes aiShine{0%,55%{left:-60%}85%,100%{left:130%}}
+.header-ai-button svg{animation:aiTwinkle 1.8s ease-in-out infinite}
+@keyframes aiTwinkle{50%{transform:scale(.8) rotate(15deg);opacity:.75}}
+.header-ai-button .new,.nav-ai-item .new{font-size:10px;letter-spacing:.08em;color:#0f2a33;background:#7fe3f2;border-radius:999px;padding:2px 7px;margin-left:2px}
+.nav-ai-item{display:none}
+@media (max-width:768px){
+    .global-nav > ul > li.nav-ai-item{display:block;border:none;padding:4px 16px 18px}
+    .global-nav li.nav-ai-item a{display:flex;align-items:center;gap:8px;padding:14px 18px;border-radius:10px;color:#fff;font-weight:bold;background:linear-gradient(120deg,#0f2a33,#16404c 55%,#0e7a8c);box-shadow:0 0 0 2px rgba(36,190,213,.55),0 6px 16px -6px rgba(14,122,140,.8)}
+    .global-nav li.nav-ai-item a:hover{color:#fff;background:linear-gradient(120deg,#0f2a33,#16404c 55%,#0e7a8c)}
+    .nav-ai-item .new{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.header-ai-button::after,.header-ai-button svg{animation:none}}
