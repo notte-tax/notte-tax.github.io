@@ -4980,3 +4980,5 @@ body.home .home-news-section { background-color: #ffffff; }
     .nav-ai-item .new{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.header-ai-button::after,.header-ai-button svg{animation:none}}
+/* サービス内容：AI・DX支援のカードは横幅いっぱい（先頭） */
+.service-item-link.service-item-wide{grid-column:1/-1}
