@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notte-tax.com/sitemap.xml

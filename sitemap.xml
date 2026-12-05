@@ -1,88 +1,178 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.notte-tax.com/</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>1.00</priority>
+    <loc>https://notte-tax.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/index.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/service-tax.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/about.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/service-startup.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/staff.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/service-mf.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/services.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/ai-dx.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-tax.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/service-inheritance.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-mf.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/service-inheritance-pre.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/ai-dx.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/service-inheritance-post.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-startup.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/service-inheritance-gift.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-inheritance.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/price.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-inheritance-pre.html</loc>
-    <lastmod>2026-07-31</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/fee-simulation.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-inheritance-post.html</loc>
-    <lastmod>2026-07-31</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/fee-simulation-advisory.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/service-inheritance-gift.html</loc>
-    <lastmod>2026-07-31</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/fee-simulation-inheritance.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/fee-simulation-inheritance.html</loc>
-    <lastmod>2026-07-31</lastmod>
-    <priority>0.64</priority>
+    <loc>https://notte-tax.com/reason.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/price.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/services.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/recruit.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/about.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.notte-tax.com/news.html</loc>
-    <lastmod>2025-07-19</lastmod>
-    <priority>0.80</priority>
+    <loc>https://notte-tax.com/staff.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/contact.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-archive.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/recruit.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-certification.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-gmo.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-gw.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-interview.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-launch.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-line.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-newyear.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-note.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-obon.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-office.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-relocation.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-sns.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-summer.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://notte-tax.com/news-article-winter.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.4</priority>
   </url>
 </urlset>
