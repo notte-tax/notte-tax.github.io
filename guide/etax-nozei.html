@@ -1,0 +1,471 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>e-Tax 納税ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for clients who find tax payment confusing
+   IDEA the HP "TRY IT" section, start to finish: log in, find the right screen, pick the right 区分, pay
+   PICTURE each mock screen is drawn to resemble e-Tax / eLTAX / the bank, with one glowing spot to press
+   COLOUR light teal-washed ground, ink #0C2E38, notte teal #1CAAC3 leading, deep teal #0E7A8C; amber only for "迷いやすい"
+   TYPE Noto Sans JP 900 for the big heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (tabs + screen + step card), then numbered step list, then the 3 区分 explained, then prep & fees */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px;letter-spacing:.01em}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pg{padding:16px;min-height:360px}
+/* 模擬画面の共通（本物の業務画面に寄せる：白地・細い罫線・小さめの文字） */
+.scr{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;font-size:12.5px;line-height:1.55;color:#222}
+/* e-Tax look（WEB版：白いヘッダー＋緑の線、緑の縦線の見出し、灰緑ラベルの項目表、pillボタン） */
+.et-h{background:#fff;color:#1a1a1a;margin:-16px -16px 12px;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #3CB878}
+.et-h>span{font-size:17px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.et-h>span small{font-size:10.5px;font-weight:400;color:#555;margin-left:4px}
+.et-h>small{font-size:11px;color:#333;text-align:right}
+.et-h u{color:#1a6e9e;margin-left:8px}
+.et-t{border-left:4px solid #3CB878;padding:1px 0 1px 9px;font-weight:700;font-size:15px;color:#1a1a1a;margin:2px 0 10px}
+.et-s{font-weight:700;border-bottom:1px solid #cfcfcf;padding-bottom:4px;margin:12px 0 8px}
+.et-note{background:#fbf8e8;border:1px solid #efe2a8;border-radius:4px;padding:7px 10px;margin:0 0 10px;display:flex;gap:8px;align-items:center;font-size:12px}
+.et-note i{flex:none;width:16px;height:16px;border-radius:50%;background:#e2b007;color:#fff;font:700 11px/16px Georgia,serif;text-align:center}
+.et-btn{display:inline-block;background:#2e9e6b;color:#fff;border:1px solid #2e9e6b;border-radius:99px;padding:7px 24px;min-width:200px;text-align:center;font-weight:700;font-size:13px}
+.et-btn.o{background:#fff;color:#2b8a5e;border:1px solid #5aa58a;font-weight:500;min-width:0}
+.pg:has(.et-h) .mcard{border:1px solid #cfe3dc;border-radius:4px;box-shadow:none;padding:9px 12px}
+.pg:has(.et-h) .mcard b{color:#1f6f4f;font-size:13px}.pg:has(.et-h) .mcard small{color:#555}
+.pg:has(.et-h) .box{border:1px solid #cfe3dc;border-radius:4px;padding:8px 12px;margin-top:10px}
+.pg:has(.et-h) .box>b{display:block;border-bottom:1px solid #dcdcdc;padding-bottom:4px;margin-bottom:8px}
+.pg:has(.et-h) .lrow{border-bottom:1px solid #dcdcdc;padding:8px 6px}
+.pg:has(.et-h) .lrow b{color:#1a6e9e;font-weight:500;text-decoration:underline}
+.pg:has(.et-h) .lrow span:last-child{color:#555}
+.pg:has(.et-h) .kv{grid-template-columns:minmax(7em,32%) 1fr;gap:0;background:#fff;border:1px solid #dcdcdc;border-bottom:0;border-radius:0;padding:0}
+.pg:has(.et-h) .kv dt{background:#f4f8f7;color:#333;font-size:12px;padding:9px 10px;border-bottom:1px solid #dcdcdc}
+.pg:has(.et-h) .kv dd{padding:9px 10px;border-bottom:1px solid #dcdcdc;font-weight:400}
+.pg:has(.et-h) .fld label{color:#333;font-weight:700}
+.pg:has(.et-h) .inp{border-color:#a9a9a9;border-radius:3px;background:#fff;padding:4px 8px}
+.pg:has(.et-h) table.t th{background:#f4f8f7;color:#333;border:1px solid #dcdcdc}
+.pg:has(.et-h) table.t td{border:1px solid #dcdcdc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.mcard{border:1px solid #d7e2e6;border-radius:6px;padding:12px;background:#fff;box-shadow:0 1px 0 #e6eef1}
+.mcard b{display:block;color:#1d4f91;font-size:14px}.mcard small{color:#62777e;font-size:11px}
+.lrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3ecef;padding:9px 6px}
+.lrow span:last-child{color:#62777e;white-space:nowrap}
+.fld{display:grid;gap:3px;margin-bottom:10px}.fld label{font-size:11px;color:#62777e;display:flex;gap:6px;align-items:center}
+.req{background:#c8352b;color:#fff;font-size:10px;border-radius:3px;padding:0 4px}
+.inp{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#fbfdfd;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;display:flex;justify-content:space-between;gap:8px}
+.inp.sel::after{content:"▾";color:#62777e}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;background:#f5f9fa;border-radius:6px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.kv dt{color:#62777e;font-size:12px}.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.box{border:1px solid #d7e2e6;border-radius:8px;padding:10px;margin-top:10px}
+.box>b{display:block;margin-bottom:6px}
+.chk{display:inline-flex;gap:8px;align-items:center;padding:6px 8px}
+.chk i{width:16px;height:16px;border:1.5px solid #62777e;border-radius:3px;display:inline-block}
+/* eLTAX look */
+.el{background:linear-gradient(135deg,#47b6c7,#3d9bb8 60%,#55c0b0);margin:-16px;padding:18px 16px;min-height:392px}
+.el-logo{text-align:center;color:#fff;font-weight:900;font-style:italic;font-size:26px;letter-spacing:.02em;margin-bottom:12px}
+.el-logo span{font-style:normal}
+.el-sec{background:#cfe9ef;color:#245a66;font-size:11px;border-radius:3px;padding:2px 8px;margin:10px 0 6px;display:flex;gap:10px}
+.el-sec b{background:#3d9bb8;color:#fff;border-radius:3px;padding:0 8px;font-weight:500}
+.el-card{background:#fff;border-radius:4px;padding:10px 12px;box-shadow:0 2px 3px rgba(0,0,0,.12)}
+.el-card b{display:block;font-size:13px;color:#1f2d33}.el-card b::after{content:" ›";color:#3d9bb8}.el-card small{color:#62777e;font-size:11px}
+.el-tabs{display:flex;gap:2px;margin-bottom:-1px}.el-tabs span{background:#fff;font-size:11px;padding:3px 10px;border-radius:3px 3px 0 0}.el-tabs span+span{background:#bcd3d8;color:#56707a}
+.el-panel{background:#f3f6f7;padding:10px;border-radius:0 4px 4px 4px}
+.el-w{background:#fff;margin:-16px;min-height:392px;padding:14px 16px}
+.el-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3ecef;padding-bottom:8px;margin-bottom:10px;font-weight:700}
+.el-step{display:flex;gap:4px;font-size:10px;color:#9aaab0}.el-step i{width:14px;height:14px;border-radius:50%;background:#cfdde2;display:inline-block}.el-step i.on{background:#3d9bb8}
+.el-h{border-left:3px solid #3d9bb8;background:#f3f6f7;padding:4px 8px;font-weight:700;font-size:12px;margin:10px 0 8px}
+.el-next{display:inline-block;background:#3d9bb8;color:#fff;padding:6px 26px;border-radius:3px;font-weight:700;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{background:#eaf1f3;font-weight:500;color:#4c6168;text-align:left;padding:5px 6px}
+table.t td{border-bottom:1px solid #e3ecef;padding:6px;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* eLTAX：作りはそのまま、文字を小さく密に・影を弱く */
+.el-logo{font-size:23px;margin-bottom:8px}
+.el-card{padding:8px 10px;box-shadow:0 1px 1px rgba(0,0,0,.08)}.el-card b{font-size:12.5px}
+.pg:has(.el,.el-w) .mcard{box-shadow:none;padding:9px 11px}
+.pg:has(.el,.el-w) .inp{border-radius:3px;padding:4px 8px;background:#fff}
+/* bank & card（特定の銀行に似せない一般的な法人IB：紺の細いヘッダー・表形式の確認画面・角丸の主ボタン） */
+.bk-h{background:#1f3a5f;color:#fff;margin:-16px -16px 0;padding:6px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bk-h small{font-weight:400;font-size:11px;opacity:.85}
+.bk-t{font-size:15px;font-weight:700;color:#1f3a5f;border-bottom:2px solid #1f3a5f;padding:10px 0 4px;margin:0 0 12px}
+.cd-h{background:#fff;color:#222;margin:-16px -16px 12px;padding:9px 16px;font-weight:700;font-size:14px;border-bottom:2px solid #4a5560}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700}
+.sb.o{background:#fff;color:#0E7A8C;border:1px solid #0E7A8C}
+.pg:has(.bk-h) .kv,.pg:has(.cd-h) .kv{grid-template-columns:minmax(7em,32%) 1fr;gap:0;background:#fff;border:1px solid #d5d9de;border-bottom:0;border-radius:0;padding:0}
+.pg:has(.bk-h) .kv dt,.pg:has(.cd-h) .kv dt{background:#f2f4f7;color:#333;padding:8px 10px;border-bottom:1px solid #d5d9de}
+.pg:has(.bk-h) .kv dd,.pg:has(.cd-h) .kv dd{padding:8px 10px;border-bottom:1px solid #d5d9de;font-weight:400}
+.pg:has(.bk-h) .lrow{border-bottom:1px solid #d5d9de;padding:9px 6px}
+.pg:has(.bk-h) .fld label,.pg:has(.cd-h) .fld label{color:#333;font-weight:700}
+.pg:has(.bk-h) .inp,.pg:has(.cd-h) .inp{border-color:#a9b0b8;border-radius:3px;background:#fff;padding:5px 8px}
+.pg:has(.bk-h) .sb,.pg:has(.cd-h) .sb{border-radius:4px;padding:8px 30px;background:#1f3a5f}
+.pg:has(.bk-h) .sb.o,.pg:has(.cd-h) .sb.o{background:#fff;color:#1f3a5f;border-color:#1f3a5f}
+[data-hot]{cursor:pointer;position:relative;border-radius:6px;outline:2.5px solid #1CAAC3;outline-offset:2px;animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(28,170,195,.6)}50%{box-shadow:0 0 0 9px rgba(28,170,195,0)}}
+.el [data-hot],.el-w [data-hot]{outline:3px solid #FF7A00;outline-offset:3px;animation-name:glowO}
+.el [data-hot]::after,.el-w [data-hot]::after{content:"ここを押す";position:absolute;top:-11px;right:6px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:2;font-style:normal}
+.el-next[data-hot]{clip-path:none;border-radius:4px}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px;letter-spacing:.04em}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.mayou table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+.mayou td{padding:3px 4px;border-top:1px solid light-dark(#f0dfb6,#4a3c1c);vertical-align:top}
+.mayou td:first-child{font-weight:700;white-space:nowrap}
+.memo{margin-top:12px;font-size:13px;color:var(--sub);background:var(--tint);border-radius:10px;padding:8px 12px}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.kcard td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.kcard td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.prep{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.scroll{overflow-x:auto}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin-top:4px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink);box-shadow:0 6px 18px rgba(28,170,195,.18);animation:mpulse 2.4s ease-in-out infinite}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover .mt small{color:#fff}.mlink:hover .mq{background:#fff;color:var(--teal)}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}.mlink:hover .ma{color:#fff}
+@keyframes mpulse{0%,100%{box-shadow:0 6px 18px rgba(28,170,195,.18)}50%{box-shadow:0 6px 18px rgba(28,170,195,.18),0 0 0 6px rgba(28,170,195,.18)}}
+@media(prefers-reduced-motion:reduce){.mlink{animation:none}}
+#mdlg{border:none;border-radius:16px;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#mdlg[open]{display:flex;flex-direction:column}
+#mdlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--deep)}
+.dlg-x{padding:8px 14px;font-size:14px;flex:none}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 22px}
+.dlg-foot{display:flex;justify-content:center;margin-top:18px}
+
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.mc{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.mc.rec{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.mtag{position:absolute;top:-11px;left:16px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px}
+.mtag.warn{background:var(--ambbg);color:var(--amb)}
+.mc .one{margin:4px 0 12px;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.flow span{background:var(--tint);color:var(--deep);border-radius:6px;padding:4px 9px;font-size:13px;font-weight:700}
+.flow span.end{background:var(--teal);color:#fff}
+.flow i{font-style:normal;color:var(--sub)}.flow i::before{content:"→"}
+.mf{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.mf dt{color:var(--sub);white-space:nowrap}.mf dd{margin:0}
+.fit{margin:12px 0 0;font-size:13px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px;background:var(--paper);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--sub);font-weight:500;background:var(--tint)}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+.src{font-size:13px;color:var(--sub);padding-left:18px;columns:2 320px}.src a{color:var(--deep)}
+@media(max-width:600px){.pickrow>span{width:100%}.pg{min-height:330px}.el,.el-w{min-height:362px}}
+</style>
+
+
+<dialog id="mdlg" aria-labelledby="mdlgT"><div class="dlg-head"><span>払い方の違い</span><button class="btn dlg-x" id="mdlgX" aria-label="閉じる">閉じる ✕</button></div><div class="dlg-in" id="mdlgB">
+  <h2 id="mdlgT">「ダイレクト納付」と「ネットバンキング」は、ここが違います</h2>
+  <p class="lead">どちらも口座から払いますが、<b>銀行のサイトに自分で入るかどうか</b>が違います。</p>
+  <div class="mgrid">
+    <div class="mc rec"><div class="mtag">おすすめ</div><h3>ダイレクト納付</h3><p class="one">e-Taxの画面で「納付する」を押すだけ。届け出た口座から、<b>税務署が引き落とします</b>。</p>
+      <div class="flow"><span>e-Taxにログイン</span><i></i><span>「納付する」を押す</span><i></i><span class="end">口座から自動で引き落とし</span></div>
+      <dl class="mf"><dt>銀行のサイト</dt><dd>入りません</dd><dt>はじめの準備</dt><dd>口座の届出が必要（使えるまで1か月ほど）</dd><dt>手数料</dt><dd>かかりません</dd><dt>日付の指定</dt><dd>できます（その日に引き落とし）</dd></dl>
+      <p class="fit">毎月・毎年きちんと払いたい会社に向いています。口座振替のイメージです。</p></div>
+    <div class="mc"><h3>ネットバンキング</h3><p class="one">e-Taxで番号を確かめてから、<b>ご自身で銀行のサイトに入って払い込みます</b>。</p>
+      <div class="flow"><span>e-Taxで番号を確認</span><i></i><span>銀行のサイトにログイン</span><i></i><span>番号を入れて払い込む</span></div>
+      <dl class="mf"><dt>銀行のサイト</dt><dd>入ります（いつもの振込みと同じ）</dd><dt>はじめの準備</dt><dd>届出は不要（ネットバンキングの契約だけ）</dd><dt>手数料</dt><dd>かかりません（銀行による）</dd><dt>日付の指定</dt><dd>銀行のサイトで行う日に払います</dd></dl>
+      <p class="fit">届出を待てないとき、ふだんの振込みと同じ感覚で払いたい会社に向いています。振込みのイメージです。</p></div>
+    <div class="mc"><div class="mtag warn">手数料あり</div><h3>クレジットカード</h3><p class="one">専用のサイトでカード番号を入れて払います。</p>
+      <div class="flow"><span>e-Taxから専用サイトへ</span><i></i><span>カード番号を入れる</span></div>
+      <dl class="mf"><dt>銀行のサイト</dt><dd>入りません</dd><dt>はじめの準備</dt><dd>不要</dd><dt>手数料</dt><dd>かかります（5万円で495円）</dd><dt>取り消し</dt><dd>できません</dd></dl>
+      <p class="fit">支払いを少し先に延ばしたいときの方法です。</p></div>
+  </div>
+<div class="dlg-foot"><button class="btn pri" id="mdlgOk">わかった、体験に戻る</button></div></div></dialog>
+
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>e-Taxでの国税の払い方を、実際の画面で体験できます</h1>
+  <p class="lead">ログインから支払いが終わるまでを、画面に似せたイメージで1つずつ進めます。光っているところを押してください。法人税・消費税と源泉所得税の、それぞれの払い方をご案内します。</p>
+  <div class="pick">
+    <div class="pickrow"><span>払う税金</span><div class="pickrow" id="taxes"></div></div>
+    <div class="pickrow"><span>払い方</span><div class="pickrow" id="meths"></div></div>
+    <button class="mlink" id="mopen" type="button"><span class="mq">?</span><span class="mt"><b>払い方の違いはこちら</b><small>ダイレクト納付とネットバンキング、どっちを選べばいい？</small></span><span class="ma">›</span></button>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面</span><span id="sys"></span></div><div class="scr" id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は実物に似せて作ったイメージです。社名・番号・金額はすべて見本です。ボタンの名前や位置は、システムの更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">e-Tax の迷いやすいところ</div>
+  <h2>国税で迷いやすい3つのこと</h2>
+  <p class="lead">e-Taxでは、申告のあとに納付書は届きません。どこを見て、どれを払えばいいかを先に知っておくと迷いません。</p>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　払う場所</div><h3>納付のご案内は「お知らせ・受信通知」に入ります</h3>
+      <table><tr><td>開く場所</td><td>ログイン → お知らせ・受信通知 → 受信通知</td></tr><tr><td>開くもの</td><td>「納付区分番号通知」と書かれた受信通知</td></tr></table>
+      <p class="note">notteが申告を送ったあと、会社のe-Taxにもこの受信通知が入ります。ここからお客様ご自身で払えます。</p></div>
+    <div class="kcard"><div class="n">02　法人税と消費税</div><h3>法人税と消費税は、2回に分けて払います</h3>
+      <table><tr><td>法人税</td><td>「法人税及び地方法人税申告書」の受信通知から</td></tr><tr><td>消費税</td><td>「消費税及び地方消費税申告書」の受信通知から</td></tr></table>
+      <p class="note">期限はどちらも決算日から2か月です。申告期限を延ばしている会社でも、2か月を過ぎた分には利子税がかかります。</p></div>
+    <div class="kcard"><div class="n">03　源泉所得税の（一般）と（納期特例分）</div><h3>毎月払う会社か、半年ごとの会社かで選ぶ書類が違います</h3>
+      <table><tr><td>（一般）</td><td>毎月10日までに、前の月に払った給与の分を払う</td></tr><tr><td>（納期特例分）</td><td>7月10日（1〜6月分）と1月20日（7〜12月分）にまとめて払う</td></tr></table>
+      <p class="note">どちらか分からないときは、notteにお尋ねください。源泉所得税は、払う前に「徴収高計算書」をお客様ご自身で送ります。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">はじめに一度だけ</div>
+  <h2>最初にご準備いただくこと</h2>
+  <div class="prep">
+    <div class="kcard"><div class="n">国税（e-Tax）</div><h3>利用者識別番号とパスワード</h3><p class="lead">16ケタの番号です。notteで開始届を出したときにお知らせしています。ダイレクト納付を使う場合は「ダイレクト納付利用届出書」を税務署へ書面で出します。使えるようになるまで1か月ほどかかります。</p></div>
+
+    <div class="kcard"><div class="n">notte がお手伝いします</div><h3>届出書の作成と、番号の確認</h3><p class="lead">届出書は私たちがご用意します。利用者識別番号やパスワードが分からないときは、お気軽にご連絡ください。</p></div>
+  </div>
+  <h2 style="margin-top:44px">3つの払い方の違い</h2>
+  <div class="scroll"><table class="cmp" id="cmp"></table></div>
+  <ul class="lead" style="padding-left:1.2em;margin-top:18px">
+    <li>e-Taxで申告したあとは、税務署から納付書は届きません。期限を過ぎると延滞税がかかります。</li>
+    <li>3つとも領収証書は出ません。必要なときは窓口で納めてください。</li>
+  </ul>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月4日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://www.nta.go.jp/about/organization/osaka/topics/direct/01.pdf">大阪国税局 e-Taxでの源泉所得税のダイレクト納付</a></li>
+    <li><a href="https://www.e-tax.nta.go.jp/toiawase/qa/direct/18.htm">e-Tax 税理士が代理送信した場合のダイレクト納付</a></li>
+    <li><a href="https://www.e-tax.nta.go.jp/tetsuzuki/tetsuzuki4_1.htm">e-Tax ダイレクト納付の手続</a></li>
+    <li><a href="https://www.e-tax.nta.go.jp/tetsuzuki/tetsuzuki4_2.htm">e-Tax 登録方式による納税手続（ネットバンキング・ATM）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/nofu-shomei/nofu/credit_nofu/index.htm">国税庁 クレジットカード支払いの仕組み</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const H=on=>on?' data-hot':'';
+const pg=(inner,url)=>({inner,url});
+/* ---------- e-Tax screens ---------- */
+const etHead=`<div class="et-h"><span>e-Tax <small>国税電子申告・納税システム</small></span><small>株式会社サンプル商事 様<u>ログアウト</u></small></div>`;
+const etTop=`<div class="et-h"><span>e-Tax <small>国税電子申告・納税システム</small></span></div>`;
+const E={
+ top:on=>etTop+`<div class="et-t">e-Taxにログイン</div><p style="margin:0 0 12px">申告・申請・納税がオンラインでできます。</p><div class="grid2"><div class="mcard"><b>はじめての方</b><small>開始届出・利用準備</small></div><div class="mcard"><b>よくある質問</b><small>操作で困ったとき</small></div></div><div style="text-align:center;margin-top:30px"><span class="et-btn"${H(on)}>ログイン</span></div>`,
+ who:on=>etTop+`<div class="et-t">ログイン</div><p style="margin:0 0 12px">ログインする方を選んでください。</p><div class="grid2"><div class="mcard" style="opacity:.6"><b>個人の方</b><small>マイナンバーカードなど</small></div><div class="mcard"${H(on)}><b>法人の方</b><small>利用者識別番号とパスワード</small></div></div>`,
+ login:on=>etTop+`<div class="et-t">法人の方のログイン</div><div class="fld"><label>利用者識別番号（16ケタ）</label><div class="inp">1234 5678 9012 3456</div></div><div class="fld"><label>暗証番号（パスワード）</label><div class="inp">●●●●●●●●</div></div><div style="text-align:center;margin-top:18px"><span class="et-btn"${H(on)}>ログイン</span></div>`,
+ menu:(on,which)=>etHead+`<div class="et-t">各種手続・サービス</div><div class="grid2"><div class="mcard"${which==='new'?H(on):''}><b>申請・納付手続きを行う</b><small>申告書・計算書の作成と送信</small></div><div class="mcard"${which==='box'?H(on):''}><b>お知らせ・受信通知</b><small>送信結果・納付のご案内</small></div><div class="mcard"><b>利用者情報の確認・変更</b><small>口座・メールアドレスなど</small></div><div class="mcard"><b>送信履歴</b><small>これまでに送ったデータ</small></div></div>`,
+ inbox:(on,kind)=>etHead+`<div class="et-t">受信通知</div><div class="box" style="padding:0 6px">${kind==='gensen'?`<div class="lrow"${H(on)}><span><b>給与所得・退職所得等の所得税徴収高計算書</b>　受信通知</span><span>12/08</span></div>`:`<div class="lrow"${H(on)}><span><b>法人税及び地方法人税申告書</b>　受信通知</span><span>11/27</span></div><div class="lrow"><span>消費税及び地方消費税申告書　受信通知</span><span>11/27</span></div>`}<div class="lrow"><span>源泉所得税の納期の特例の承認に関する申請書</span><span>04/02</span></div></div>`,
+ notice:(on,m,kind)=>{const g=kind==='gensen';return etHead+`<div class="et-t">通知内容（納付区分番号通知）</div><div class="et-note"><i>i</i><b>納付手続の重複にご注意ください。</b></div><dl class="kv" style="margin-top:8px"><dt>税目</dt><dd>${g?'源泉所得税及復興特別所得税':'法人税及地方法人税'}</dd><dt>${g?'納付の対象':'課税期間'}</dt><dd>${g?'令和8年11月支払分（期限12月10日）':'令和7年10月1日〜令和8年9月30日（確定申告）'}</dd><dt>納付金額</dt><dd>${g?'86,250円':'128,400円'}</dd></dl><div class="box"${m==='direct'?H(on):''}><b>ダイレクト納付</b><span class="et-btn o" style="padding:4px 10px;font-size:12px">今すぐに納付される方</span> <span class="et-btn o" style="padding:4px 10px;font-size:12px">納付日を指定される方</span></div><div class="box"${m==='ib'?H(on):''}><b>インターネットバンキング・ATM</b><dl class="kv"><dt>収納機関番号</dt><dd>00200</dd><dt>納付番号</dt><dd>1234567890123456</dd><dt>確認番号</dt><dd>123456</dd><dt>納付区分</dt><dd>0123456789</dd></dl></div><div class="box"${m==='card'?H(on):''}><b>クレジットカード納付</b><span class="et-btn o" style="padding:4px 10px;font-size:12px">国税クレジットカードお支払サイトへ</span></div>`},
+ dconf:(on,stage,kind)=>etHead+`<div class="et-t">ダイレクト納付（納付日を指定）</div><dl class="kv" style="margin-top:8px"><dt>税目</dt><dd>${kind==='gensen'?'源泉所得税及復興特別所得税':'法人税及地方法人税'}</dd><dt>納付金額</dt><dd>${kind==='gensen'?'86,250円':'128,400円'}</dd><dt>引き落とし口座</dt><dd>○○銀行 本店 普通 ***4567</dd></dl><div class="fld" style="margin-top:10px"><label>納付日</label><div class="inp"${stage===0?H(on):''}>${kind==='gensen'?'2026/12/09':'2026/11/27'}</div></div><div><span class="chk"${stage===1?H(on):''}><i${stage>1?' style="background:#2e9e6b;border-color:#2e9e6b"':''}></i>上記内容を全て確認しました</span></div><div style="text-align:center;margin-top:10px"><span class="et-btn"${stage===2?H(on):''}>納付する</span></div>`,
+ ddone:on=>etHead+`<div class="et-t">受信通知</div><div class="box" style="padding:0 6px"><div class="lrow"${H(on)}><span><b>ダイレクト納付完了通知</b>　法人税及地方法人税 128,400円</span><span>11/27</span></div><div class="lrow"><span>法人税及び地方法人税申告書　受信通知</span><span>11/27</span></div></div><p style="color:#62777e;font-size:12px;margin-top:10px">お金が足りなかったときは「ダイレクト納付エラー通知」が届きます。</p>`,
+ gNew:on=>etHead+`<div class="et-t">申請・納付手続きを行う</div><div class="fld" style="margin-top:8px"><label>提出先税務署</label><div class="inp sel">札幌中税務署</div></div><div class="box"><b>作成する手続き</b><div class="lrow"${H(on)}><span><b>徴収高計算書を提出する</b></span><span>操作に進む ›</span></div><div class="lrow"><span>申告書を作成する</span><span>›</span></div></div>`,
+ gKind:on=>etHead+`<div class="et-t">作成する計算書を選んでください</div><div class="box" style="padding:0 6px"><div class="lrow"${H(on)}><span><b>給与所得・退職所得等の所得税徴収高計算書（一般）</b><br><small style="color:#62777e">毎月払う会社</small></span><span>›</span></div><div class="lrow"><span>給与所得・退職所得等の所得税徴収高計算書（納期特例分）<br><small style="color:#62777e">半年ごと（7月・1月）に払う会社</small></span><span>›</span></div><div class="lrow"><span>報酬・料金等の所得税徴収高計算書</span><span>›</span></div></div>`,
+ gForm:on=>etHead+`<div class="et-t">徴収高計算書（一般）の入力</div><div class="fld" style="margin-top:8px"><label>支払年月<span class="req">必須</span></label><div class="inp">令和8年11月分</div></div><table class="t"${H(on)}><tr><th>区分</th><th>支払年月日</th><th class="num">人員</th><th class="num">支給額</th><th class="num">税額</th></tr><tr><td>俸給・給与等</td><td>R8.11.25</td><td class="num">5</td><td class="num">2,640,000</td><td class="num">86,250</td></tr><tr><td>賞与（役員賞与を除く）</td><td></td><td class="num"></td><td class="num"></td><td class="num"></td></tr><tr><td colspan="4">本税（合計）　自動で計算されます</td><td class="num"><b>86,250</b></td></tr></table>`,
+ gSend:on=>etHead+`<div class="et-t">送信内容の確認</div><dl class="kv" style="margin-top:8px"><dt>計算書</dt><dd>徴収高計算書（一般）令和8年11月分</dd><dt>納付税額</dt><dd>86,250円</dd></dl><div class="box"><span class="chk"><i></i>自動ダイレクトを利用する（法定納期限に引き落とし）</span></div><div style="text-align:center;margin-top:12px"><span class="et-btn"${H(on)}>送信</span></div>`
+};
+/* ---------- eLTAX screens ---------- */
+const elWrap=x=>`<div class="el"><div class="el-logo">e<span>L</span>TAX</div>${x}</div>`;
+const L={
+ top:on=>`<div class="el-w"><div class="el-title"><span style="color:#3d9bb8;font-style:italic;font-weight:900;font-size:18px">eLTAX <small style="font-style:normal;font-weight:400;font-size:11px;color:#62777e">地方税ポータルシステム</small></span><span class="sb"${H(on)} style="background:#3d9bb8">PCデスク（WEB版）</span></div><p style="margin:0">地方税の申告・申請・納税をインターネットで行えます。</p><div class="grid2" style="margin-top:14px"><div class="mcard"><b style="color:#3d9bb8">共通納税</b><small>複数の自治体へ一度に納付</small></div><div class="mcard"><b style="color:#3d9bb8">お知らせ</b><small>システムの更新・休止</small></div></div></div>`,
+ login:on=>elWrap(`<div style="background:#fff;border-radius:6px;padding:16px;max-width:340px;margin:0 auto"><b>ログイン</b><div class="fld" style="margin-top:10px"><label>利用者ID</label><div class="inp">（eLTAXの利用者ID）</div></div><div class="fld"><label>暗証番号</label><div class="inp">●●●●●●●●</div></div><div style="text-align:center;margin-top:12px"><span class="sb"${H(on)} style="background:#3d9bb8">ログイン</span></div></div>`),
+ main:on=>elWrap(`<div class="el-tabs"><span>利用者メニュー</span><span>代理人メニュー</span></div><div class="el-panel"><div class="el-sec"><b>業務上の手続き</b>申告・申請・納税の手続き</div><div class="grid2"><div class="el-card"><b>申告</b><small>申告書の作成・送信</small></div><div class="el-card"><b>申請・届出</b><small>申請・届出書の作成</small></div><div class="el-card"${H(on)}><b>納税</b><small>口座登録や納付を行います。</small></div></div><div class="el-sec"><b>利用者情報</b>照会・変更</div><div class="grid2"><div class="el-card"><b>利用者情報</b><small>情報の照会・変更</small></div><div class="el-card"><b>代理行為の承認</b><small>代理人からの依頼</small></div></div></div>`),
+ menu:(on,which)=>elWrap(`<div class="el-sec"><b>口座情報の登録・変更</b>ダイレクト方式で使う口座</div><div class="grid2"><div class="el-card"><b>口座情報の登録</b><small>口座を登録します</small></div><div class="el-card"><b>口座情報の確認・変更</b><small>確認・変更</small></div></div><div class="el-sec"><b>納付情報発行依頼</b>納付に必要な情報を作ります</div><div class="grid2"><div class="el-card"${which==='renkei'?H(on):''}><b>電子申告連動</b><small>電子申告をした申告の納付</small></div><div class="el-card"${which==='toku'?H(on):''}><b>個人住民税（特徴）</b><small>特別徴収の納入</small></div><div class="el-card"><b>みなし・見込納付、更正・決定</b><small>見込納付など</small></div><div class="el-card"><b>自動車税・軽自動車税</b><small>期限後・修正申告</small></div></div><div class="el-sec"><b>確認・納付</b>作った納付情報で払います</div><div class="grid2"><div class="el-card"${which==='pay'?H(on):''}><b>納付情報発行依頼の確認・納付</b><small>確認と納付</small></div></div>`),
+ search:(on,stage,city)=>{const shi=city==='shi';return `<div class="el-w"><div class="el-title"><span>納付対象申告一覧</span><span class="el-step"><i class="on"></i><i></i><i></i><i></i></span></div><div class="el-h">検索条件指定</div><div class="fld"><label>手続名・税目区分<span class="req">必須</span></label><div class="inp sel"${stage===0?H(on):''}>${shi?'法人市町村民税':'法人都道府県民税・事業税・特別法人事業税又は地方法人特別税'}</div></div><div class="fld"><label>申告区分<span class="req">必須</span></label><div class="inp sel"${stage===1?H(on):''}>確定</div></div><div class="fld"><label>事業年度・期別等<span class="req">必須</span></label><div class="inp"${stage===2?H(on):''}>令和7年10月1日 〜 令和8年9月30日</div></div><span class="sb o"${stage===3?H(on):''} style="padding:3px 14px">検索</span><div class="el-h">納付対象申告一覧</div><table class="t"${stage===4?H(on):''}><tr><th>選択</th><th>納付先</th><th class="num">申告額</th><th>申告受付日時</th></tr><tr><td>☑</td><td>${shi?'札幌市':'北海道'}</td><td class="num">${shi?'70,000円':'84,700円'}</td><td>2026/11/26 15:10</td></tr></table><div style="text-align:right;margin-top:10px"><span class="el-next"${stage===5?H(on):''}>次へ</span></div></div>`},
+ amount:(on,city)=>{const shi=city==='shi';return `<div class="el-w"><div class="el-title"><span>納付・納入金額一覧</span><span class="el-step"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="el-h">納付・納入金額入力（総括表）</div><div class="fld"><label>利用者名（カナ）<span class="req">必須</span></label><div class="inp">カ）サンプルシヨウジ</div></div><div class="fld"><label>住所<span class="req">必須</span></label><div class="inp">札幌市中央区北2条西2丁目</div></div><div class="el-h">明細（申告データから自動で入ります）</div><table class="t"${H(on)}>${shi?'<tr><td>法人税割</td><td class="num">51,000円</td></tr><tr><td>均等割</td><td class="num">19,000円</td></tr>':'<tr><td>法人道民税　法人税割</td><td class="num">8,700円</td></tr><tr><td>法人道民税　均等割</td><td class="num">20,000円</td></tr><tr><td>法人事業税　所得割</td><td class="num">38,000円</td></tr><tr><td>特別法人事業税</td><td class="num">18,000円</td></tr>'}<tr><td><b>合計額</b></td><td class="num"><b>${shi?'70,000円':'84,700円'}</b></td></tr></table><div style="text-align:right;margin-top:10px"><span class="el-next">次へ</span></div></div>`},
+ confirm:(on,amt,label)=>`<div class="el-w"><div class="el-title"><span>納付・納入金額確認</span><span class="el-step"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><dl class="kv"><dt>手続名</dt><dd>${label}</dd><dt>合計額</dt><dd>${amt}</dd></dl><p style="font-size:12px;color:#62777e">内容を確認し、「送信」をクリックしてください。</p><div style="text-align:right;margin-top:10px"><span class="el-next"${H(on)}>送信</span></div></div>`,
+ issued:on=>`<div class="el-w"><div class="el-title"><span>発行依頼完了</span><span class="el-step"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div style="text-align:center;padding:30px 0"><b style="font-size:16px">納付情報の発行を依頼しました</b><p style="color:#62777e;font-size:12px">数分ほどで納付できるようになります。<br>まだお支払いは終わっていません。</p><span class="sb"${H(on)} style="background:#3d9bb8">納税メニューへ</span></div></div>`,
+ payList:(on,amt,label)=>`<div class="el-w"><div class="el-title"><span>納付情報発行依頼の確認・納付</span></div><div class="el-h">納付情報一覧</div><table class="t"${H(on)}><tr><th>選択</th><th>手続名</th><th class="num">金額</th><th>状況</th></tr><tr><td>◉</td><td>${label}</td><td class="num">${amt}</td><td>納付可</td></tr></table><div style="text-align:right;margin-top:10px"><span class="el-next">次へ</span></div></div>`,
+ how:(on,m,amt)=>`<div class="el-w"><div class="el-title"><span>納付方法の選択</span></div><dl class="kv"><dt>納付金額</dt><dd>${amt}</dd></dl><div class="el-h">納付方法</div><div class="lrow"${m==='direct'?H(on):''}><span><b>ダイレクト納付（ダイレクト方式）</b></span><span>›</span></div><div class="lrow"${m==='ib'?H(on):''}><span><b>インターネットバンキングを使った電子納税</b></span><span>›</span></div><div class="lrow"${m==='card'?H(on):''}><span><b>クレジットカード納付</b></span><span>›</span></div></div>`,
+ dset:(on,stage)=>`<div class="el-w"><div class="el-title"><span>ダイレクト方式</span></div><div class="fld"><label>引き落とし口座</label><div class="inp sel">○○銀行 本店 普通 ***4567</div></div><div class="box"${stage===0?H(on):''}><span class="chk"><i></i>今すぐ納付を行う</span><br><span class="chk"><i style="background:#3d9bb8"></i>納付日を指定して納付を行う</span><div class="inp" style="margin:4px 0 0 30px">2026/11/27</div></div><div class="fld" style="margin-top:10px"><label>ワンタイムパスワードの通知先</label><div class="inp sel"${stage===1?H(on):''}>登録済みのメールアドレス</div></div><div style="text-align:right;margin-top:6px"><span class="el-next"${stage===2?H(on):''}>次へ</span></div></div>`,
+ otp:on=>`<div class="el-w"><div class="el-title"><span>ワンタイムパスワードの入力</span></div><p style="font-size:12px;color:#62777e">メールで届いた6ケタの番号を入れてください。</p><div class="fld"><label>ワンタイムパスワード</label><div class="inp">482913</div></div><div style="text-align:right;margin-top:10px"><span class="el-next"${H(on)}>次へ</span></div></div>`,
+ ddone:on=>`<div class="el-w"><div class="el-title"><span>メッセージ</span></div><div class="lrow"${H(on)}><span><b>納付完了通知</b>　北海道 84,700円</span><span>11/27</span></div><div class="lrow"><span>受付通知（納付情報発行依頼）</span><span>11/26</span></div><p style="color:#62777e;font-size:12px;margin-top:10px">口座のお金が足りなかったときは「ダイレクト方式送信結果通知」が届き、もう一度払える状態に戻ります。</p></div>`,
+ ibBank:on=>`<div class="el-w"><div class="el-title"><span>インターネットバンキングを使った電子納税</span></div><p style="font-size:12px;color:#62777e;margin:0 0 8px">お使いの金融機関を選ぶと、その銀行のページに移ります。</p><div class="grid2"><div class="mcard"${H(on)}><b style="color:#2f5d8a">○○銀行</b><small>インターネットバンキング</small></div><div class="mcard"><b style="color:#2f5d8a">△△信用金庫</b></div></div><div class="box"><b>ATMで払う場合の番号</b><dl class="kv"><dt>収納機関番号</dt><dd>（画面に表示）</dd><dt>納付番号</dt><dd>1234 5678 9012</dd><dt>確認番号</dt><dd>123456</dd></dl></div></div>`
+};
+/* ---------- bank & card screens ---------- */
+const bkH=(t,who)=>`<div class="bk-h"><span>○○銀行 法人インターネットバンキング</span><small>${who||'法人のお客さま'}</small></div><div class="bk-t">${t}</div>`;
+const B={
+ login:on=>bkH('ログイン')+`<div class="fld"><label>ログインID</label><div class="inp">●●●●●●</div></div><div class="fld"><label>パスワード</label><div class="inp">●●●●●●●●</div></div><div style="text-align:center;margin-top:16px"><span class="sb"${H(on)}>ログイン</span></div>`,
+ menu:on=>bkH('メニュー','サンプル商事 様')+`<div class="lrow"><span>振込・振替</span><span>›</span></div><div class="lrow"${H(on)}><span><b>税金・各種料金の払込み（ペイジー）</b></span><span>›</span></div><div class="lrow"><span>口座照会</span><span>›</span></div>`,
+ input:on=>bkH('税金・各種料金の払込み','サンプル商事 様')+`<div${H(on)} style="padding:6px"><div class="fld"><label>収納機関番号</label><div class="inp">00200</div></div><div class="fld"><label>納付番号</label><div class="inp">1234567890123456</div></div><div class="fld"><label>確認番号</label><div class="inp">123456</div></div><div class="fld"><label>納付区分</label><div class="inp">0123456789</div></div></div>`,
+ pay:(on,who,amt)=>bkH('払込内容の確認','サンプル商事 様')+`<dl class="kv"><dt>収納機関</dt><dd>${who}</dd><dt>金額</dt><dd>${amt}</dd><dt>出金口座</dt><dd>普通 ***4567</dd></dl><div style="text-align:center;margin-top:14px"><span class="sb"${H(on)}>払込みを確定する</span></div>`,
+ done:on=>bkH('払込み完了','サンプル商事 様')+`<div style="text-align:center;padding:30px 0"><b style="font-size:16px">払込みが完了しました</b><p style="color:#62777e;font-size:12px">受付番号　0000-1234</p><span class="sb o"${H(on)}>この画面を印刷する</span></div>`
+};
+const C={
+ kuni:(on,stage)=>`<div class="cd-h">国税クレジットカードお支払サイト</div>${stage===0?`<p style="margin:0 0 8px">e-Taxから移ってきた場合、税目と金額は入った状態で表示されます。</p><dl class="kv"${H(on)}><dt>税目</dt><dd>法人税及地方法人税</dd><dt>納付金額</dt><dd>50,000円</dd><dt>決済手数料</dt><dd>495円</dd><dt>カードへの請求</dt><dd>50,495円</dd></dl>`:stage===1?`<div class="fld"><label>カード番号</label><div class="inp">**** **** **** ****</div></div><div class="fld"><label>支払回数</label><div class="inp sel">1回</div></div><div style="text-align:right"><span class="sb"${H(on)}>納付する</span></div>`:`<div style="text-align:center;padding:30px 0"><b style="font-size:16px">お手続きが完了しました</b><p style="color:#62777e;font-size:12px">この画面は領収書の代わりになりません</p><span class="sb o"${H(on)}>この画面を保存する</span></div>`}`,
+ chiho:(on,stage)=>`<div class="cd-h">F-REGI 公金支払い（地方税）</div>${stage===0?`<dl class="kv"${H(on)}><dt>納付先</dt><dd>北海道</dd><dt>納付額</dt><dd>50,000円</dd><dt>システム利用料</dt><dd>370円</dd><dt>カードへの請求</dt><dd>50,370円</dd></dl>`:stage===1?`<div class="fld"><label>カード番号</label><div class="inp">**** **** **** ****</div></div><div style="text-align:right"><span class="sb"${H(on)}>支払う</span></div>`:`<div style="text-align:center;padding:30px 0"><b style="font-size:16px">お支払いが完了しました</b><p style="color:#62777e;font-size:12px">取り消し・変更はできません</p><span class="sb o"${H(on)}>この画面を保存する</span></div>`}`
+};
+/* ---------- step builders ---------- */
+const S=(t,d,scr,url,extra={})=>Object.assign({t,d,scr,url},extra);
+const etLogin=[
+ S('e-Taxのホームページを開いて「ログイン」','「e-Tax」で検索するか、ブックマークから開きます。広告やメールのリンクからは開かないでください。',E.top,'www.e-tax.nta.go.jp'),
+ S('「法人の方」を選びます','会社の税金なので「法人の方」です。マイナンバーカードは使いません。',E.who,'e-Tax ログイン'),
+ S('利用者識別番号とパスワードを入れて「ログイン」','利用者識別番号は16ケタの番号です。分からないときはnotteにご連絡ください。',E.login,'e-Tax ログイン')
+];
+const etPay=(kind,m)=>{
+ const amt=kind==='gensen'?'86,250円':'128,400円';
+ if(m==='direct')return[
+  S('ダイレクト納付の「納付日を指定される方」を押します','すぐ払うときは「今すぐに納付される方」でもかまいません。日付を指定すると、その日の朝に引き落とされます。',on=>E.notice(on,'direct',kind),'e-Tax 受信通知'),
+  S('納付日を入れます',`期限（${kind==='gensen'?'翌月10日':'決算日から2か月'}）までの日を選びます。期限の当日にこの画面を開いた場合は、日付の指定はできません。`,on=>E.dconf(on,0,kind),'e-Tax ダイレクト納付',{mayou:['口座のお金は前日までに','指定した日の朝早くに引き落とされます。前の日までに残高を用意してください。']}),
+  S('「上記内容を全て確認しました」にチェック','税目・金額・口座をもう一度見てからチェックします。',on=>E.dconf(on,1,kind),'e-Tax ダイレクト納付'),
+  S('「納付する」を押します','これで手続きは終わりです。手数料はかかりません。',on=>E.dconf(on,2,kind),'e-Tax ダイレクト納付'),
+  S('「ダイレクト納付完了通知」を確かめます','引き落としが済むと、受信通知に完了のお知らせが届きます。届いていれば完了です。',E.ddone,'e-Tax 受信通知',{last:1})];
+ if(m==='ib')return[
+  S('「インターネットバンキング・ATM」の4つの番号を控えます','収納機関番号・納付番号・確認番号・納付区分の4つです。銀行の画面で使います。',on=>E.notice(on,'ib',kind),'e-Tax 受信通知',{mayou:['番号には期限があります','納付区分は発行から2か月で使えなくなります。その前に払ってください。']}),
+  S('銀行のインターネットバンキングにログイン','ふだん振込みに使っている銀行の画面です。',B.login,'○○銀行'),
+  S('「税金・各種料金の払込み（ペイジー）」を選びます','ペイジーのマークがある銀行で使えます。',B.menu,'○○銀行'),
+  S('控えた4つの番号を入れます','国税の収納機関番号は、いつも「00200」です。',B.input,'○○銀行'),
+  S('国税庁あて・金額を確かめて確定します','払込みの手数料はかかりません（銀行によってはかかる場合があります）。',on=>B.pay(on,'国税庁',amt),'○○銀行'),
+  S('完了画面を印刷か保存しておきます','領収証書は出ません。この画面が払った記録になります。',B.done,'○○銀行',{last:1})];
+ return[
+  S('「クレジットカード納付」を押します','専用サイト「国税クレジットカードお支払サイト」に移ります。',on=>E.notice(on,'card',kind),'e-Tax 受信通知'),
+  S('金額と決済手数料を確かめます','手数料は税額1万円ごとに99円（税込）です。5万円なら495円です。手数料は国ではなく、カード払いの代行会社に払うものです。',on=>C.kuni(on,0),'国税クレジットカードお支払サイト',{mayou:['上限は1,000万円未満','払ったあとは取り消せません。金額と税目をよく確かめてください。']}),
+  S('カード番号を入れて「納付する」','Visa・Mastercard・JCB・American Express・Diners Clubが使えます。',on=>C.kuni(on,1),'国税クレジットカードお支払サイト'),
+  S('完了画面を保存しておきます','領収証書は出ません。完了画面を保存してください。',on=>C.kuni(on,2),'国税クレジットカードお支払サイト',{last:1})];
+};
+const elLogin=[
+ S('eLTAXのホームページで「PCデスク（WEB版）」','「eLTAX」で検索して開きます。ソフトのインストールは要りません。',L.top,'www.eltax.lta.go.jp'),
+ S('利用者IDと暗証番号で「ログイン」','eLTAXの利用者IDは1社に1つです。e-Taxの番号とは別のものです。',L.login,'PCデスク（WEB版）'),
+ S('「利用者メニュー」の「納税」を押します','「申告」ではなく「納税」です。',L.main,'PCデスク（WEB版）')
+];
+const elPay=(m,amt,label)=>{
+ const head=[
+  S('「納付情報発行依頼の確認・納付」を押します','さきほど作った納付情報が、ここに出てきます。',on=>L.menu(on,'pay'),'PCデスク（WEB版）'),
+  S('払う分を選んで「次へ」','状況が「納付可」になっているものを選びます。出てこないときは、数分待ってから開き直してください。',on=>L.payList(on,amt,label),'PCデスク（WEB版）'),
+  S(m==='direct'?'「ダイレクト納付（ダイレクト方式）」を選びます':m==='ib'?'「インターネットバンキングを使った電子納税」を選びます':'「クレジットカード納付」を選びます','払い方はここで選びます。',on=>L.how(on,m,amt),'PCデスク（WEB版）')];
+ if(m==='direct')return head.concat([
+  S('「納付日を指定して納付を行う」を選び、日付を入れます','すぐ払うときは「今すぐ納付を行う」でもかまいません。土日祝日と12月29日〜1月3日は指定できません。',on=>L.dset(on,0),'PCデスク（WEB版）',{mayou:['口座のお金は前日までに','指定した日に引き落とされます。前の日までに残高を用意してください。']}),
+  S('ワンタイムパスワードの送り先を選びます','登録しているメールアドレスなどに、6ケタの番号が届きます。',on=>L.dset(on,1),'PCデスク（WEB版）'),
+  S('「次へ」を押します','番号が送られます。',on=>L.dset(on,2),'PCデスク（WEB版）'),
+  S('届いた番号を入れて「次へ」','これで手続きは終わりです。手数料はかかりません。',L.otp,'PCデスク（WEB版）'),
+  S('メッセージで「納付完了通知」を確かめます','日付を指定した場合は、その日の午前中に届きます。',L.ddone,'PCデスク（WEB版）',{last:1})]);
+ if(m==='ib')return head.concat([
+  S('使っている銀行を選びます','その銀行のインターネットバンキングの画面に移ります。一覧にない銀行は、画面の番号を控えてATMやネットバンキングの「ペイジー」で払えます。',L.ibBank,'PCデスク（WEB版）'),
+  S('銀行の画面でログイン','ふだん振込みに使っている銀行のIDとパスワードです。',B.login,'○○銀行'),
+  S('金額を確かめて確定します','納付先と金額が入った状態で表示されます。',on=>B.pay(on,label.includes('個人')?'札幌市':'北海道',amt),'○○銀行'),
+  S('完了画面を印刷か保存しておきます','領収証書は出ません。この画面が払った記録になります。',B.done,'○○銀行',{last:1})]);
+ return head.concat([
+  S('金額とシステム利用料を確かめます','カード払いのサイト（F-REGI公金支払い）に移ります。利用料は1万円までは40円、それを超えると1万円ごとに82〜83円です。5万円なら370円です。',on=>C.chiho(on,0),'F-REGI 公金支払い',{mayou:['払ったあとは取り消せません','金額と納付先をよく確かめてから進んでください。']}),
+  S('カード番号を入れて「支払う」','999万9,999円まで払えます。',on=>C.chiho(on,1),'F-REGI 公金支払い'),
+  S('完了画面を保存しておきます','領収証書は出ません。完了画面を保存してください。',on=>C.chiho(on,2),'F-REGI 公金支払い',{last:1})]);
+};
+const KUBUN_SHIN=['申告区分は「確定」が基本','<table><tr><td>確定</td><td>決算のあとの申告（ふだんはこれ）</td></tr><tr><td>中間</td><td>仮決算での中間申告</td></tr><tr><td>予定</td><td>前年の税額をもとにした予定申告</td></tr><tr><td>修正</td><td>出した申告を直したとき</td></tr></table>'];
+const FLOWS={
+ hojin:m=>etLogin.concat([
+  S('「お知らせ・受信通知」を押します','notteが申告を送ると、ここに納付のご案内が入ります。',on=>E.menu(on,'box'),'e-Tax メニュー'),
+  S('「法人税及び地方法人税申告書」の受信通知を開きます','法人税と消費税は、受信通知が別々に届きます。それぞれ同じ手順で払ってください。',on=>E.inbox(on,'hojin'),'e-Tax 受信通知',{mayou:['法人税と消費税は別々に払います','1つ払っても、もう1つは残っています。両方とも払い終わったか確かめてください。']})
+ ]).concat(etPay('hojin',m)),
+ gensen:m=>etLogin.concat([
+  S('「申請・納付手続きを行う」を押します','源泉所得税は、払う前に「徴収高計算書」をお客様ご自身で送ります。',on=>E.menu(on,'new'),'e-Tax メニュー'),
+  S('「徴収高計算書を提出する」を選びます','提出先の税務署は、ふだんの所轄の税務署です。',E.gNew,'e-Tax 申請・納付'),
+  S('（一般）か（納期特例分）かを選びます','ここを間違える方がとても多いです。',E.gKind,'e-Tax 申請・納付',{mayou:['毎月か、半年ごとか','<table><tr><td>（一般）</td><td>毎月10日までに払う会社</td></tr><tr><td>（納期特例分）</td><td>7月10日と1月20日に、半年分をまとめて払う会社</td></tr></table>どちらか分からないときは、notteにお尋ねください。']}),
+  S('支払年月と、区分ごとの人数・支給額・税額を入れます','給与を実際に払った月で入れます。11月25日に払った給与なら「令和8年11月分」で、期限は12月10日です。合計は自動で計算されます。',E.gForm,'e-Tax 申請・納付',{mayou:['区分の行を間違えない','給与は「俸給・給与等」、賞与は「賞与（役員賞与を除く）」の行です。役員への賞与は「役員賞与」の行に分けます。']}),
+  S('内容を確かめて「送信」','「自動ダイレクトを利用する」にチェックすると、期限の日に自動で引き落とされます。ここではチェックせずに送り、次の画面で払い方を選びます。',E.gSend,'e-Tax 申請・納付'),
+  S('受信通知を開きます','送信が終わると、すぐに受信通知が届きます。',on=>E.inbox(on,'gensen'),'e-Tax 受信通知')
+ ]).concat(etPay('gensen',m)),
+ chiho:m=>elLogin.concat([
+  S('「電子申告連動」を押します','notteが送った申告をもとに、納付の情報を作ります。',on=>L.menu(on,'renkei'),'PCデスク（WEB版）'),
+  S('「手続名・税目区分」を選びます','北海道の分を払うときは、長い名前の「法人都道府県民税・事業税・特別法人事業税又は地方法人特別税」を選びます。',on=>L.search(on,0,'do'),'PCデスク（WEB版）',{mayou:['北海道と札幌市は別々に','<table><tr><td>北海道の分</td><td>法人都道府県民税・事業税・特別法人事業税又は地方法人特別税</td></tr><tr><td>札幌市の分</td><td>法人市町村民税</td></tr></table>手続名が違うので、一度にはまとめられません。北海道の分が終わったら、同じ手順で札幌市の分を払います。']}),
+  S('「申告区分」を選びます','決算のあとの申告なら「確定」です。',on=>L.search(on,1,'do'),'PCデスク（WEB版）',{mayou:KUBUN_SHIN}),
+  S('「事業年度・期別等」を入れます','会社の事業年度の初日と最終日です。9月決算なら、令和7年10月1日〜令和8年9月30日のように入れます。',on=>L.search(on,2,'do'),'PCデスク（WEB版）',{mayou:['事業年度は「申告した期」','払う月の年ではなく、申告した事業年度を入れます。中間申告のときも、その事業年度の期間です。']}),
+  S('「検索」を押します','条件に合う申告が一覧に出てきます。',on=>L.search(on,3,'do'),'PCデスク（WEB版）'),
+  S('一覧から払う申告にチェックします','納付先・金額・受付日時を確かめます。何も出てこないときは、3つの区分のどれかが違っています。それでも出ないときはnotteにご連絡ください。',on=>L.search(on,4,'do'),'PCデスク（WEB版）'),
+  S('「次へ」を押します','',on=>L.search(on,5,'do'),'PCデスク（WEB版）'),
+  S('金額の内訳を確かめて「次へ」','法人税割・均等割・所得割などは、申告の内容から自動で入ります。金額は変えないでください。',on=>L.amount(on,'do'),'PCデスク（WEB版）',{mayou:['税額が0円の自治体があるとき','赤字で均等割だけの年は、均等割だけが表示されます。それで正しいので、そのまま進んでください。']}),
+  S('内容を確かめて「送信」','これで「納付情報」ができます。',on=>L.confirm(on,'84,700円','法人都道府県民税・事業税・特別法人事業税'),'PCデスク（WEB版）'),
+  S('「まだ払えていません」。納税メニューへ戻ります','ここまでは払う準備です。数分で払える状態になります。',L.issued,'PCデスク（WEB版）',{mayou:['ここで終わりにしない','「送信」のあと、次の「確認・納付」まで進んで初めて支払いになります。']})
+ ]).concat(elPay(m,'84,700円','法人都道府県民税・事業税・特別法人事業税')),
+ toku:m=>elLogin.concat([
+  S('「個人住民税（特徴）」を押します','従業員の給与から預かった住民税は、こちらです。',on=>L.menu(on,'toku'),'PCデスク（WEB版）'),
+  S('「手入力による作成」を選び、納入対象年度を選びます','2回目からは「過去の納付情報をもとにして作成」を選ぶと楽です。',on=>`<div class="el-w"><div class="el-title"><span>納付情報作成方法選択</span></div><div class="lrow"><span>◉ 手入力による作成</span><span></span></div><div class="fld" style="margin:6px 0 10px 24px"><label>納入対象年度</label><div class="inp sel"${H(on)}>令和8年度</div></div><div class="lrow"><span>○ 過去の納付情報をもとにして作成</span><span></span></div><div class="lrow"><span>○ ファイル取込による作成</span><span></span></div></div>`,'PCデスク（WEB版）',{mayou:['年度は6月から翌年5月まで','<table><tr><td>令和8年6月〜令和9年5月分</td><td>令和8年度</td></tr><tr><td>令和9年1月分</td><td>令和8年度（令和9年度ではありません）</td></tr></table>']}),
+  S('会社名と住所を確かめて「追加」','次の画面で、市町村ごとの金額を入れます。',on=>`<div class="el-w"><div class="el-title"><span>納付・納入金額一覧</span></div><div class="el-h">総括表</div><div class="fld"><label>利用者名（漢字）<span class="req">必須</span></label><div class="inp">株式会社サンプル商事</div></div><div class="fld"><label>住所<span class="req">必須</span></label><div class="inp">札幌市中央区北2条西2丁目</div></div><div class="el-h">明細</div><span class="sb o"${H(on)} style="padding:3px 14px">追加</span></div>`,'PCデスク（WEB版）'),
+  S('市町村・指定番号・納入対象年月を入れます','「指定番号」は、5月ごろ届く「特別徴収税額通知書」に書いてある番号です。入れて「番号転記」を押すと、金額が自動で入ります。',on=>`<div class="el-w"><div class="el-title"><span>明細情報入力（個人住民税（特徴））</span></div><div class="fld"><label>地方公共団体<span class="req">必須</span></label><div class="inp sel">札幌市</div></div><div class="fld"><label>指定番号</label><div class="inp"${H(on)}>0001234567　<span class="sb o" style="padding:0 8px;font-size:11px">番号転記</span></div></div><div class="fld"><label>納入対象年月<span class="req">必須</span></label><div class="inp sel">令和8年12月</div></div><table class="t"><tr><td>個人住民税（特別徴収）</td><td class="num">118,600円</td></tr><tr><td>延滞金</td><td class="num">0円</td></tr><tr><td><b>合計額</b></td><td class="num"><b>118,600円</b></td></tr></table></div>`,'PCデスク（WEB版）',{mayou:['「納入対象年月」は給与を払った月','12月に払った給与から引いた分なら「12月」です（期限は翌年1月10日）。従業員が住む市町村が複数あるときは、市町村ごとに「追加」します。']}),
+  S('金額を確かめて「送信」','これで「納付情報」ができます。',on=>L.confirm(on,'118,600円','個人住民税（特別徴収）'),'PCデスク（WEB版）'),
+  S('「まだ払えていません」。納税メニューへ戻ります','ここまでは払う準備です。数分で払える状態になります。',L.issued,'PCデスク（WEB版）',{mayou:['ここで終わりにしない','「送信」のあと、次の「確認・納付」まで進んで初めて支払いになります。']})
+ ]).concat(elPay(m,'118,600円','個人住民税（特別徴収）'))
+};
+const TAX={
+ hojin:{n:'法人税・消費税',k:'国税',sys:'e-Tax'},
+ gensen:{n:'源泉所得税',k:'国税',sys:'e-Tax'}
+};
+const METH={direct:{n:'ダイレクト納付',s:'口座から自動で'},ib:{n:'ネットバンキング',s:'銀行サイトで自分で'},card:{n:'クレジットカード',s:'手数料あり'}};
+const FEE={
+ direct:['かかりません','口座の残高まで','届出（1か月ほど）','出ません'],
+ ib:['かかりません（銀行による）','銀行の振込上限まで','ネットバンキングの契約','出ません'],
+ card:['1万円ごとに99円（税込）','1,000万円未満','なし','出ません・取り消しできません']
+};
+/* アドレス欄は本物のドメイン風に（見本。実際のURLの細部とは違います） */
+const URL_OF=u=>u.startsWith('www.')?'https://'+u+'/':/^e-Tax/.test(u)?'https://clientweb.e-tax.nta.go.jp/UF_WEB/…':/^PC/.test(u)?'https://www.portal.eltax.lta.go.jp/apa/web/…':u.startsWith('○○銀行')?'https://www.ib.○○bank.co.jp/corp/…':u.startsWith('国税クレジット')?'https://kokuzei.noufu.jp/…':u.startsWith('F-REGI')?'https://www.f-regi.com/…':u;
+const $=id=>document.getElementById(id);
+let tax='hojin',meth='direct',step=0,fin=false,steps=[];
+function build(){steps=FLOWS[tax](meth)}
+function drawTabs(){
+ $('taxes').innerHTML=Object.entries(TAX).map(([k,v])=>`<button class="tab" data-t="${k}" aria-pressed="${k===tax}">${v.n}<small>${v.k}</small></button>`).join('');
+ $('meths').innerHTML=Object.entries(METH).map(([k,v])=>`<button class="tab" data-m="${k}" aria-pressed="${k===meth}">${v.n}${v.s?`<small>${v.s}</small>`:''}</button>`).join('');
+}
+function draw(){
+ const s=steps[step];
+ $('sys').textContent=TAX[tax].sys+'　｜　'+METH[meth].n;
+ $('scr').innerHTML=`<div class="addr"><span>🔒</span><b>${URL_OF(s.url)}</b></div><div class="pg">${s.scr(!fin)}</div>`+(fin?`<div class="done"><b style="font-size:20px">お支払いの手順はここまでです</b><span style="color:#62777e;font-size:14px">手数料：${FEE[meth][0]}</span><span><span class="sb" id="again" style="cursor:pointer">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${steps.length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=steps.map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=steps.map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps.length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+function drawCmp(){
+ $('cmp').innerHTML=`<thead><tr><th>払い方</th><th>手数料</th><th>上限</th><th>事前の準備</th><th>領収証書</th></tr></thead><tbody>`+Object.entries(METH).map(([k,v])=>`<tr><td>${v.n}</td>${FEE[k].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]'),m=e.target.closest('[data-m]'),c=e.target.closest('[data-i]');
+ if(t){tax=t.dataset.t;step=0;fin=false;build();drawTabs();draw()}
+ if(m){meth=m.dataset.m;step=0;fin=false;build();drawTabs();draw()}
+ if(c){step=+c.dataset.i;fin=false;draw()}
+});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+build();drawTabs();draw();drawCmp();
+}
+
+(()=>{const d=document.getElementById('mdlg');if(!d)return;const op=()=>{d.showModal?d.showModal():d.setAttribute('open','');document.getElementById('mdlgB').scrollTop=0};const cl=()=>{d.close?d.close():d.removeAttribute('open')};
+document.getElementById('mopen').onclick=op;document.getElementById('mdlgX').onclick=cl;document.getElementById('mdlgOk').onclick=cl;
+d.addEventListener('click',e=>{if(e.target===d)cl()});})();
+</script>
+
+</body></html>
