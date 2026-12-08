@@ -1,0 +1,436 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>マネフォ会計 連携仕訳ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for clients who keep their books in MoneyForward
+   IDEA the HP "TRY IT" section: pick the connected service, then press through the real screens until the journal is registered
+   PICTURE a browser drawn like MF Cloud (navy side menu, blue buttons), one orange spot to press
+   COLOUR same tokens as the freee / tax guides; orange only for "press here"; amber for 迷いやすい / 要確認
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (tabs + screen + step card), step list, 3 迷いやすい cards, after-check tips, sources */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+.scr.phone{max-width:340px;margin:0 auto;border-radius:26px;border:8px solid #1d2428}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sbar{display:flex;justify-content:space-between;padding:6px 16px 2px;font-size:11px;font-weight:700;color:#1f2d33;background:#fff}
+.pg{padding:16px;min-height:380px;position:relative}
+.phone .pg{min-height:470px;padding:12px}
+/* press here */
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:3px;border-radius:6px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:4px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:3;font-style:normal;letter-spacing:0}
+.shut[data-hot],.cnt[data-hot]{border-radius:50%}.cnt[data-hot]{border-radius:6px}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px;z-index:5}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700;cursor:pointer}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.chk2{margin-top:10px;border:1.5px dashed var(--amb);color:var(--amb);border-radius:10px;padding:8px 12px;font-size:13px}
+.chk2::before{content:"要確認（notte社内） ";font-weight:700}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.kcard td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.kcard td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink)}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover small{color:#fff}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}
+#dlg{border:none;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;color:var(--deep)}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 22px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block;color:var(--deep);margin-bottom:2px}
+.src{font-size:13px;color:var(--sub);padding-left:18px}.src a{color:var(--deep)}
+.ff{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0;font-size:12px;border-top:1px solid #e9eef4}
+.ff>span{padding:6px 4px;border-bottom:1px solid #e9eef4}.ff>span:nth-child(odd){color:#62777e}
+.ff b{font-weight:700;color:#1f2d33}
+.gs{font-size:10px;background:#e6efff;color:#2864f0;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid #2864f0;border-radius:5px;overflow:hidden;font-size:11px}.seg i{font-style:normal;padding:1px 10px;color:#2864f0}.seg i.on{background:#2864f0;color:#fff}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid #dbe3f0;margin-bottom:10px}.dtabs span{padding:4px 12px;font-size:12px;color:#62777e}.dtabs span.on{color:#2864f0;border-bottom:2px solid #2864f0;font-weight:700}
+.st.ok{background:#e3f5ea;color:#1b7a43}
+.course{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:720px}
+.cbtn{all:unset;cursor:pointer;box-sizing:border-box;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.cbtn b{font-size:16px}.cbtn small{color:var(--sub);font-size:13px}
+.cbtn[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;background:var(--tint)}
+.cbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.pickrow>span{width:100%}.web{grid-template-columns:86px minmax(0,1fr)}.side{font-size:10.5px}.side span.sub{padding-left:14px;font-size:10px}}
+/* MF Cloud 会計 look, from the official help screenshots (2023-2026) */
+.web{--sw:132px;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);margin:-16px;min-height:440px;position:relative;font-size:12px;color:#333}
+.side{background:#4a72b8;color:#fff;padding:0 0 10px}
+.side .logo{display:block;background:#3d63a6;padding:8px 10px;font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:.02em}
+.side .logo small{display:block;font-size:12.5px}
+.side .it{display:flex;align-items:center;gap:7px;padding:8px 10px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.08)}
+.side .it i{font-style:normal;width:16px;text-align:center;font-size:13px;opacity:.95}
+.side .it.on{background:#33579a;box-shadow:inset 3px 0 0 #fff}
+.side .it.open{background:#fff;color:#2c4f8f}
+.fly{position:absolute;left:var(--sw);top:var(--ft,78px);background:#fff;border:1px solid #c9d3e2;box-shadow:4px 6px 16px rgba(0,0,0,.18);z-index:2;min-width:168px;padding:4px 0}
+.fly span{display:block;padding:7px 14px;color:#2c63b8;font-size:12px;white-space:nowrap}
+.fly span+span{border-top:1px solid #eef1f5}
+.main{background:#eef0f4;min-width:0;position:relative}
+.topbar{display:flex;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid #dfe3ea;padding:6px 12px;font-size:11px;color:#666}
+.topbar .hint{color:#2c63b8;white-space:nowrap}
+.ptitle{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:10px 12px 6px}
+.ptitle h4{margin:0;font-size:16px;font-weight:700;color:#333}
+.lk{color:#2c63b8;font-size:11.5px;white-space:nowrap}
+.lk+.lk{margin-left:8px}
+.body{padding:0 12px 12px}
+.box{background:#fff;border:1px solid #dfe3ea;border-radius:3px;padding:10px;margin-bottom:8px}
+.info{background:#fff;border:1px solid #d5dbe4;padding:7px 10px;font-size:11.5px;margin-bottom:8px}
+.wb{display:inline-block;border:1px solid #c3c9d2;color:#2c63b8;border-radius:3px;padding:3px 10px;font-size:11.5px;background:#fff;white-space:nowrap;line-height:1.5;text-align:center}
+.wb.f{background:#c9a200;border-color:#b89300;color:#fff;font-weight:700}
+.wb.t{background:#8f969e;border-color:#7d848c;color:#fff}
+.wb.w{color:#444}
+.wb.l{background:#eceef1;color:#444}
+.wb.b{background:linear-gradient(#3a9be0,#2183cc);border-color:#1c76b9;color:#fff;padding:5px 18px}
+.stk{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #b9c1cc;border-radius:3px;padding:4px 8px;background:#fff;font-size:11.5px;min-width:0}
+.sel::after{content:"▾";color:#777}
+.lab{font-size:12px;font-weight:700;color:#333;margin:8px 0 4px}
+.msg{background:#fdf6dc;border:1px solid #ecd98e;color:#5a4a10;padding:7px 10px;font-size:11.5px;margin-bottom:8px}
+.tw{overflow-x:auto;padding-top:14px;margin-top:-10px}
+.jt{width:100%;min-width:540px;border-collapse:collapse;font-size:10.5px;background:#fff}
+.jt th{background:#e8f0fb;font-weight:700;color:#444;text-align:left;padding:3px 4px;border:1px solid #cfdcec;line-height:1.35;font-size:10px;vertical-align:middle}
+.jt td{padding:3px 4px;border:1px solid #e1e6ee;vertical-align:top;line-height:1.4}
+.jt td.n{text-align:right;white-space:nowrap}
+.jt td.m{min-width:84px}
+.jt td.c{width:18px;text-align:center}
+.jt tr.warn td{background:#fdf6dc}
+.jt small{display:block;color:#333;font-size:10px}
+.ac{font-weight:700}.ac.ex{color:#d0703a}.ac.li{color:#b562a8}.ac.as{color:#4a9a4a}.ac.re{color:#3a6fc0}.ac.un{color:#888}
+.bdg{display:inline-block;border:1px solid #4a9a4a;color:#4a9a4a;border-radius:3px;font-size:9px;padding:0 3px;margin-top:2px;white-space:nowrap;background:#fff}
+.bdg.iv{border-color:#3a6fc0;color:#3a6fc0}
+.ctabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid #cfd6e0;margin-bottom:8px}
+.ctabs span{padding:5px 10px;font-size:11.5px;color:#2c63b8}
+.ctabs span.on{color:#2c63b8;font-weight:700;border-bottom:3px solid #2c63b8;margin-bottom:-1px}
+.cnt2{display:inline-block;background:#e0463a;color:#fff;border-radius:99px;font-size:9.5px;padding:0 6px;margin-left:4px;font-weight:700}
+.ta{display:block;border:1px solid #b9c1cc;border-radius:3px;padding:2px 6px;background:#fff;min-height:34px;font-size:10.5px;line-height:1.4}
+.flt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;background:#f2f3f5;border:1px solid #dfe3ea;padding:8px 10px;margin-bottom:8px;font-size:11px}
+.flt label{display:flex;flex-direction:column;gap:2px;color:#555}
+.flt .sel,.flt .in{min-width:74px}
+.flt .go{margin-left:auto}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.bar .r{margin-left:auto}
+.cb{width:13px;height:13px;border:1px solid #888;border-radius:2px;display:inline-block;background:#fff;vertical-align:middle}
+.cb.on{background:#2c7be0;border-color:#2c7be0;box-shadow:inset 0 0 0 2px #fff}
+.in{border:1px solid #b9c1cc;border-radius:3px;padding:2px 6px;background:#fff;display:inline-block}
+.dd{border:1px solid #b9c1cc;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);margin-top:3px;font-size:10px;position:relative;z-index:2;min-width:250px}
+.dd span{display:block;padding:5px 7px;border-top:1px solid #eef1f4;white-space:normal}
+.dd span:first-child{border-top:0;color:#777;background:#f4f6f8}
+.dlg{position:absolute;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:start center;padding:28px 12px;z-index:3}
+.dlg>div{background:#fff;border-radius:6px;padding:14px 16px;width:100%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:12px}
+.dlg .btns{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.stmsg{font-size:11.5px;color:#2d6b2d;background:#e6f4e2;border:1px solid #bfdcb6;padding:6px 10px;margin-bottom:8px}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home .box b{display:block;font-size:11px;color:#555;margin-bottom:4px}
+.home .box p{margin:0;font-size:18px;font-weight:700;color:#2c63b8}
+/* other services (給与・経費・請求書): simple, not drawn from screenshots except 会計連動 */
+.svc{margin:-16px;min-height:440px;background:#f0f2f5;font-size:12px;color:#333}
+.svc .sh{background:#fff;border-bottom:1px solid #dfe3ea;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between}
+.svc .sh small{font-weight:400;color:#777;font-size:11px}
+.svc h4{margin:0;padding:10px 12px 6px;font-size:16px}
+.svc .card2{background:#fff;border:1px solid #dfe3ea;border-radius:3px;margin:0 12px 10px;padding:10px 12px}
+.svc .rw{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e6e9ee;font-size:11.5px}
+.svc .rw b{flex:0 0 180px}
+.svc .intro{font-size:11px;color:#444;margin:0 0 6px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e3e8ef;border-radius:4px;padding:9px 10px;margin-top:8px;font-size:12px;background:#fff}
+.prow small{display:block;color:#777;font-size:10.5px}
+.st{font-size:10px;border-radius:3px;padding:1px 6px;background:#fff3d6;color:#8a5a00;white-space:nowrap}
+.st.ok{background:#e3f5ea;color:#1b7a43}
+.fld{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 8px;align-items:center;font-size:12px}
+.fld>span:nth-child(odd){color:#555}
+@media(max-width:600px){
+ .web{--sw:40px}
+ .side .logo{font-size:0;padding:8px}.side .logo small{display:none}
+ .side .logo::before{content:"MF";font-size:11px}
+ .side .it{font-size:0;padding:8px 0;justify-content:center}.side .it i{font-size:14px}
+ .home{grid-template-columns:1fr}
+ .svc .rw b{flex-basis:130px}
+}
+</style>
+
+
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>給与・経費・請求書から来る仕訳の取り込み方を、実際の画面で体験できます</h1>
+  <p class="lead">マネーフォワード クラウドの給与・経費・請求書を使っていると、会計に「仕訳候補」が自動でできます。中身を確かめて「登録」すると帳簿に入ります。使っているサービスを選び、光っているところを押して進んでください。</p>
+  <div class="chk2">対象の顧問先（マネーフォワード会計に残り、登録まで自社で行う先）と、notteが登録する先にも「連携元の確定・承認」だけ案内するかを決めて書き換えます。</div>
+  <div class="pick">
+    <div class="pickrow"><span>連携元</span><div class="pickrow" id="flows"></div></div>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面</span><span id="sys"></span></div><div id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は実物に似せて作ったイメージです。社名・人名・金額はすべて見本です。ボタンの名前や位置は、マネーフォワードの更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">迷いやすいところ</div>
+  <h2>取り込む前に知っておいてほしい3つのこと</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　仕訳候補ができるとき</div><h3>連携元で「確定」「承認」するまで、会計には出てきません</h3>
+      <table><tr><td>給与</td><td>クラウド給与で給与計算を「確定」したとき</td></tr><tr><td>経費</td><td>経費明細を作ったとき、または申請が最終承認されたとき（会社の設定で決まります）</td></tr><tr><td>債務支払</td><td>支払依頼が最終承認されたとき、または支払集計を登録したとき</td></tr><tr><td>請求書</td><td>請求書を作ったとき（「会計連動」の設定がオンのとき）</td></tr></table>
+      <p class="note">「会計に出てこない」ときは、まず連携元の確定・承認が済んでいるかを見てください。</p>
+      <div class="chk2">経費の「仕訳候補の作成単位」（明細・申請・集計）は顧問先ごとに違います。設定を確かめて、この表をその会社向けに書き換えます。</div></div>
+    <div class="kcard"><div class="n">02　二重計上</div><h3>同じお金が、通帳の明細にも出てきます</h3>
+      <table><tr><td>給与の振込</td><td>給与の仕訳で「未払費用」に入っています。通帳の明細は「未払費用」を減らす仕訳にします。</td></tr><tr><td>経費精算の振込</td><td>経費の仕訳で立て替えた人への未払いになっています。通帳の明細はその未払いを減らす仕訳にします。</td></tr><tr><td>請求書の入金</td><td>通帳の明細で「実現」にチェックし、入金予定の仕訳と結びつけます（体験の請求書コース）。</td></tr></table>
+      <p class="note">通帳の明細を「給料賃金」や「売上高」で登録すると、費用や売上が2回入ってしまいます。</p>
+      <div class="chk2">給与・経費精算の振込明細の自動仕訳ルール（通帳側）をnotteで用意しておくか決めて、ここに書き足します。</div></div>
+    <div class="kcard"><div class="n">03　あとで直したとき</div><h3>登録した後に元を直すと、扱いがサービスごとに違います</h3>
+      <table><tr><td>給与</td><td>「給与から入力」画面に知らせが出ます。「上書き」で仕訳を直します（体験の「給与を直したとき」）。</td></tr><tr><td>経費</td><td>「更新された経費仕訳」タブに出ます。「上書き」で直します。取消・削除されたものは「取消中」「削除された」のタブに出ます。</td></tr><tr><td>請求書</td><td>登録済みの仕訳には反映されません。仕訳のほうを直すか、notteにご連絡ください。</td></tr></table>
+      <p class="note">給与の知らせで「対象外」を押すと、直した内容が画面から消えます。迷ったら押さずにnotteへ。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">登録したあとに</div>
+  <h2>月に一度、ここだけ確かめてください</h2>
+  <div class="tips">
+    <div class="tip"><b>「未確定勘定」が残っていないか</b>給与で、あとから作った支給・控除の項目は「未確定勘定」で入ってきます。残高があれば、正しい科目に直すかnotteにご相談ください。</div>
+    <div class="tip"><b>給与の「未払費用」が振込で消えているか</b>給料日の振込を登録すると、その月の未払費用は0円に近づきます。残ったままなら、振込の明細が別の科目で登録されているかもしれません。</div>
+    <div class="tip"><b>「預り金」が納付で減っているか</b>源泉所得税・住民税・社会保険料は、納めたときに預り金を減らします。毎月増えるだけなら、納付の登録が抜けています。</div>
+    <div class="tip"><b>売掛金が取引先ごとに入金で消えているか</b>請求書の売掛金は、取引先ごとの補助科目に入ります。入金済みなのに残っている取引先は、入金予定の「実現」が抜けています。</div>
+    <div class="tip"><b>経費の税区分</b>10%・8%（軽減）や、インボイス（適格請求書）があるかで税区分が変わります。仕訳候補の段階で見ておくと、あとで直す手間が減ります。</div>
+    <div class="tip"><b>どこから来た仕訳か調べる</b>「会計帳簿」→「仕訳帳」で、検索条件の「種類」を選ぶと、経費・債務支払から来た仕訳だけを出せます。取引日の欄を押すと元の申請が見られます。</div>
+  </div>
+  <div class="chk2" style="margin-top:14px">このチェック項目はnotteの確認の仕方から書いたものです（マネーフォワードのヘルプにある手順ではありません）。顧問先にお願いする範囲を決めて絞ります。</div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月5日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://biz.moneyforward.com/support/account/guide/journal02/jo06.html">マネーフォワード クラウド会計 「給与から入力」画面の使い方</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/faq/setting-linkage/st05.html">マネーフォワード クラウド会計 給与計算結果に変更があった場合（FAQ）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/payroll/faq/cooperation-faq/co02.html">マネーフォワード クラウド給与 クラウド会計との連携（FAQ）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/guide/journal02/jo09.html">マネーフォワード クラウド会計 「経費・債務支払から入力」画面の使い方</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/guide/journal02/infoguideiv_temporary_journalsrenewal.html">マネーフォワード クラウド会計 「請求書から入力」画面の使い方</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/guide/journal02/infoguideiv_temporary_journalsrenewal_00.html">マネーフォワード クラウド会計 「マネーフォワード クラウド請求書」との連携について</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/guide/journal02/jo01.html">マネーフォワード クラウド会計 「連携サービスから入力」画面の使い方</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const H=on=>on?' data-hot':'';
+const URL_AC='マネーフォワード クラウド会計',URL_PY='マネーフォワード クラウド給与',URL_EX='マネーフォワード クラウド経費',URL_IV='マネーフォワード クラウド請求書';
+const DOM={[URL_AC]:'accounting.moneyforward.com',[URL_PY]:'payroll.moneyforward.com',[URL_EX]:'expense.moneyforward.com',[URL_IV]:'invoice.moneyforward.com'};
+/* ---------- 会計: side menu (icon + label, submenu opens as a flyout) ---------- */
+const MENU=[['ホーム','⌂'],['自動で仕訳','⚡'],['手動で仕訳','✎'],['取引管理','⇄'],['会計帳簿','▤'],['決算・申告','▣'],['レポート','▥'],['データ連携','⟳']];
+const AUTO=['連携サービスから入力','請求書から入力','給与から入力','経費・債務支払から入力'];
+const grp=cur=>AUTO.includes(cur)?'自動で仕訳':cur==='仕訳帳'?'会計帳簿':'ホーム';
+const side=(cur,open)=>`<div class="side"><span class="logo">マネーフォワード<small>クラウド会計</small></span>${MENU.map(([n,ic])=>`<span class="it${open&&n==='自動で仕訳'?' open':!open&&grp(cur)===n?' on':''}"><i>${ic}</i>${n}</span>`).join('')}</div>`;
+const fly=hot=>`<div class="fly">${AUTO.map(n=>`<span${n===hot?H(true):''}>${n}</span>`).join('')}</div>`;
+const crumb=cur=>cur==='ホーム'?'ホーム':`ホーム ＞ ${grp(cur)} ＞ ${cur}`;
+/* page(cur, title area links, body, flyHot) ; flyHot = name to press in the open flyout */
+const page=(cur,links,body,flyHot,over='')=>`<div class="web">${side(cur,flyHot)}<div class="main"><div class="topbar"><span>${crumb(cur)}</span><span class="hint">ⓘ このページのヒント</span></div><div class="ptitle"><h4>${cur}</h4><span>${links||''}</span></div><div class="body">${body}</div></div>${flyHot?fly(flyHot===true?'':flyHot):''}${over}</div>`;
+const HOMEBODY=`<div class="home"><div class="box"><b>未登録の仕訳候補</b><p>12件</p></div><div class="box"><b>連携サービスの更新</b><p style="font-size:13px">最終取得 12/05 07:12</p></div></div><p style="font-size:11px;color:#777;margin:4px 0 0">株式会社サンプル商事　第8期（2026/04/01〜2027/03/31）</p>`;
+const LK=t=>`<span class="lk">▸${t}</span>`;
+/* account cell: [name, class(ex|li|as|re|un), sub] */
+const ac=a=>a&&a[0]?`<span class="ac ${a[1]}">${a[0]}</span>${a[2]?`<small>${a[2]}</small>`:''}`:'';
+/* journal table. row: {d,dr,dt,da,cr,ct,ca,m,warn,cb,btn}  opts: {date,check,head,extra:[th...],btnTh} */
+const jt=(rows,o={})=>`<div class="tw"><table class="jt"><tr>${o.check?`<th class="c">${o.head||'<span class="cb"></span>'}</th>`:''}<th>取引日</th><th>借方勘定科目<br>借方補助科目</th><th>税区分<br>インボイス</th><th style="text-align:right">金額</th><th>貸方勘定科目<br>貸方補助科目</th><th>税区分<br>インボイス</th><th style="text-align:right">金額</th><th>摘要</th>${(o.extra||[]).map(x=>`<th>${x}</th>`).join('')}<th></th></tr>${rows.map((r,i)=>`<tr class="${r.warn?'warn':''}">${o.check?`<td class="c">${r.cb||'<span class="cb"></span>'}</td>`:''}${r.d!==undefined?`<td${r.dspan?` rowspan="${r.dspan}"`:''}>${r.d}</td>`:''}<td>${ac(r.dr)}</td><td>${r.dt||''}</td><td class="n">${r.da||''}</td><td>${r.cr&&r.cr.html?r.cr.html:ac(r.cr)}</td><td>${r.ct||''}</td><td class="n">${r.ca||''}</td><td class="m">${r.m||''}</td>${(r.extra||[]).map(x=>`<td>${x}</td>`).join('')}${r.btn!==undefined?`<td${r.bspan?` rowspan="${r.bspan}"`:''}>${r.btn}</td>`:''}</tr>`).join('')}</table></div>`;
+const stk=(...b)=>`<div class="stk">${b.join('')}</div>`;
+const B=(t,c,on)=>`<span class="wb${c?' '+c:''}"${H(on)}>${t}</span>`;
+
+/* ---------- 給与 ---------- */
+const PM='令和08年11月度 給与';
+const PAYR=()=>[
+ {dr:['役員報酬','ex'],dt:'対象外',da:'400,000',cr:['預り金','li','社会保険料'],ct:'対象外',ca:'95,000',m:PM+' 役員報酬'},
+ {dr:['給料賃金','ex'],dt:'対象外',da:'250,000',cr:['預り金','li','雇用保険料'],ct:'対象外',ca:'1,500',m:PM+' 基本給(月給)'},
+ {dr:['旅費交通費','ex','通勤手当'],dt:'課仕 10%',da:'12,000',cr:['預り金','li','所得税'],ct:'対象外',ca:'22,000',m:PM+' 通勤手当'},
+ {cr:['預り金','li','住民税'],ct:'対象外',ca:'28,000',m:PM+' 住民税'},
+ {cr:['未確定勘定','un','社宅家賃'],ct:'対象外',ca:'30,000',m:PM+' 社宅家賃',warn:1},
+ {cr:['未払費用','li'],ct:'対象外',ca:'485,500',m:PM+' 差引支給額'},
+ {dr:['法定福利費','ex'],dt:'対象外',da:'99,000',cr:['未払費用','li'],ct:'対象外',ca:'99,000',m:PM+' 会社負担分'}];
+const payTbl=(rows,btn,date='11/25')=>jt(rows.map((r,i)=>i===0?Object.assign({},r,{d:date,dspan:rows.length,btn,bspan:rows.length}):r));
+const TG='令和08年11月度 給与(2026年10月31日〆/2026年11月25日支給)';
+const payTarget=(hot,tail='')=>`<p class="lab">対象データ</p><div class="sel"${H(hot)}>${TG}${tail}</div>`;
+const PYL=LK('自動仕訳ルール');
+const PY={
+ calc:on=>`<div class="svc"><div class="sh"><span>クラウド給与</span><small>株式会社サンプル商事</small></div><h4>給与計算</h4><div class="card2"><div class="prow"><div>2026年11月度 給与<small>支給日 2026/11/25　対象 2名</small></div><span class="st">計算済み</span>${B('確定','b',on)}</div><div class="prow"><div>2026年10月度 給与<small>支給日 2026/10/25</small></div><span class="st ok">確定済み</span></div></div></div>`,
+ menu:on=>page('ホーム','',HOMEBODY,on?'給与から入力':true),
+ target:on=>page('給与から入力',PYL,payTarget(on)+`<p class="lab">仕訳候補</p><div class="box" style="color:#777">対象データを選ぶと、ここに仕訳候補が出ます。</div>`),
+ check:on=>page('給与から入力',PYL,payTarget(false)+`<p class="lab">仕訳候補</p>`+payTbl(PAYR(),stk(B('編集','',on),B('登録','f')))),
+ edit:on=>page('給与から入力',PYL,payTarget(false)+`<p class="lab">仕訳候補</p>`+payTbl(PAYR().map((r,i)=>i===4?Object.assign(r,{cr:{html:`<span class="sel" style="padding:1px 5px">地代家賃</span><small>社宅家賃</small>`}}):r),stk(B('保存','f',on),B('キャンセル')))),
+ reg:on=>page('給与から入力',PYL,payTarget(false)+`<p class="lab">仕訳候補</p>`+payTbl(PAYR().map((r,i)=>i===4?Object.assign(r,{cr:['地代家賃','ex','社宅家賃'],warn:0}):r),stk(B('編集'),B('登録','f',on)))),
+ done:on=>page('給与から入力',PYL,`<div class="stmsg">仕訳を登録しました。</div>`+`<p class="lab">対象データ</p><div class="sel"${H(on)}>${TG}　※ 仕訳登録済み</div>`)
+};
+const FIXMSG=`<div class="msg">マネーフォワード クラウド給与にて「${PM}」が変更されています。仕訳の上書きが必要かご確認をお願いします。</div>`;
+const fixed=r=>r.map((x,i)=>i===4?Object.assign(x,{cr:['地代家賃','ex','社宅家賃'],warn:0}):x);
+const PAYOLD=()=>fixed(PAYR());
+const PAYNEW=()=>fixed(PAYR()).map((r,i)=>i===1?Object.assign(r,{da:'265,000',warn:1}):i===5?Object.assign(r,{ca:'500,500',warn:1}):r);
+const fxHead=on=>`<div class="bar" style="margin:8px 0 0"><b style="font-size:12px">仕訳候補（給与データ変更後の情報）</b><span class="r lk"${H(on)}>登録済みの仕訳を確認する</span></div>`;
+const FXT=TG+'　※ 仕訳登録済み(給与データ変更あり)';
+const FX={
+ msg:on=>page('給与から入力',PYL,FIXMSG+`<p class="lab">対象データ</p><div class="sel"${H(on)}>${FXT}</div>`),
+ cmp:on=>page('給与から入力',PYL,FIXMSG+`<p class="lab">対象データ</p><div class="sel">${FXT}</div>`+fxHead(on)+payTbl(PAYNEW(),stk(B('編集'),B('上書き','f'),B('対象外')))),
+ btn:on=>page('給与から入力',PYL,FIXMSG+`<div class="box" style="padding:6px 8px"><b style="font-size:11px">登録済みの仕訳</b>${payTbl(PAYOLD().filter((_,i)=>i===1||i===5),'')}</div>`+fxHead(false)+payTbl(PAYNEW(),stk(B('編集'),B('上書き','f',on),B('対象外')))),
+ ok:on=>page('給与から入力',PYL,FIXMSG+fxHead(false)+payTbl(PAYNEW(),stk(B('編集'),B('上書き','f'),B('対象外'))),false,`<div class="dlg"><div>仕訳候補を元に現在の仕訳を上書きします。よろしいですか？<div class="btns">${B('キャンセル')}${B('OK','b',on)}</div></div></div>`),
+ done:on=>page('給与から入力',PYL,`<p class="lab">対象データ</p><div class="sel"${H(on)}>${TG}　※ 仕訳登録済み</div><p class="lab">登録済みの仕訳</p>`+payTbl(fixed(PAYR()).map((r,i)=>i===1?Object.assign(r,{da:'265,000'}):i===5?Object.assign(r,{ca:'500,500'}):r),''))
+};
+
+/* ---------- 経費・債務支払 ---------- */
+const EXC=[['12/03','旅費交通費','タクシー代　札幌駅→客先','8,420'],['12/02','会議費','打合せ　カフェ サンプル','6,600'],['11/28','消耗品費','プリンタ用紙','3,400']];
+const exTabs=hot=>`<div class="ctabs"><span class="on"${H(hot)}>仕訳候補<span class="cnt2">3件</span></span><span>更新された経費仕訳</span><span>削除された経費仕訳</span><span>登録対象外の経費仕訳</span></div>`;
+const EXINFO=`<div class="info">マネーフォワード クラウド会計で未登録の経費・債務支払仕訳が表示されます。</div><div class="bar"><span class="sel" style="width:96px">50件/ページ</span></div>`;
+/* o: {all, hotHead, hotEdit(row idx), edit(row idx), hotSave, hotReg} */
+const exTbl=(o={})=>jt(EXC.map((r,i)=>({cb:`<span class="cb${o.all?' on':''}"></span>`,d:`${r[0]}<br><span class="bdg">経費・債務支払</span>`,
+  dr:[r[1],'ex'],dt:o.edit===i?`<span class="sel" style="padding:1px 4px">課仕 10%</span>`:'課仕 10%',da:r[3],cr:['未払金','li','山田 太郎'],ct:'対象外',ca:r[3],m:o.edit===i?`<span class="in">打合せ　カフェ サンプル（2名）</span>`:r[2],extra:['',''],
+  btn:o.edit===i?stk(B('保存','f',o.hotSave),B('キャンセル')):stk(B('編集','',o.hotEdit===i),B('登録','f'))})),{check:1,head:`<span class="cb${o.all?' on':''}"${H(o.hotHead)}></span>`,extra:['タグ','メモ']});
+const EXL=LK('自動仕訳設定');
+const exPage=(o,foot)=>page('経費・債務支払から入力',EXL,exTabs(false)+EXINFO+exTbl(o)+`<div class="bar" style="margin-top:8px">${B('チェックした候補を全て登録','f',foot)}</div>`);
+const EX={
+ approve:on=>`<div class="svc"><div class="sh"><span>クラウド経費</span><small>承認者：代表 サンプル</small></div><h4>承認待ちの申請</h4><div class="card2"><div class="prow"><div>11月分 経費精算　山田 太郎<small>明細3件　合計 18,420円</small></div>${B('差し戻し')}${B('承認','b',on)}</div></div></div>`,
+ menu:on=>page('ホーム','',HOMEBODY,on?'経費・債務支払から入力':true),
+ tab:on=>page('経費・債務支払から入力',EXL,exTabs(on)+EXINFO+`<div class="box" style="color:#777">タブの数字は、まだ登録していない仕訳候補の件数です。</div>`),
+ check:on=>exPage({hotEdit:on?1:-1}),
+ edit:on=>exPage({edit:1,hotSave:on}),
+ tick:on=>exPage({hotHead:on}),
+ reg:on=>exPage({all:1},on),
+ search:on=>page('仕訳帳','',`<div class="flt"><label>取引日<span class="in">2026/11/01 〜 2026/12/31</span></label><label>種類<span class="sel">経費・債務支払</span></label><span class="go">${B('検索','t',on)}</span></div>`),
+ done:on=>page('仕訳帳','',`<div class="flt"><label>取引日<span class="in">2026/11/01 〜 2026/12/31</span></label><label>種類<span class="sel">経費・債務支払</span></label><span class="go">${B('検索','t')}</span></div>`+jt(EXC.map((r,i)=>({d:`2026/${r[0]}<br><span class="bdg"${i===0?H(on):''}>経費・債務支払</span>`,dr:[r[1],'ex'],dt:'課仕 10%',da:r[3],cr:['未払金','li','山田 太郎'],ct:'対象外',ca:r[3],m:r[2],btn:''}))))
+};
+
+/* ---------- 請求書 ---------- */
+const IVROW=(o={})=>({cb:'<span class="cb"></span>',d:'11/30',dr:['売掛金','as','株式会社サンプル商店'],dt:'対象外',da:'110,000',cr:['売上高','re'],ct:'課売 10%',ca:'110,000',m:'No.0012 株式会社サンプル商店',btn:stk(B('編集'),B('登録','f',o.reg))});
+const IVFLT=`<div class="flt"><label>開始日<span class="in">2026/11/01</span></label><label>終了日<span class="in">2026/11/30</span></label><label>クラウド請求書の取引先<span class="sel">すべての取引先</span></label><label>摘要<span class="in">&nbsp;</span></label><span class="go">${B('検索','t')}</span></div>`;
+const ivPage=(o={})=>page('請求書から入力',LK('自動仕訳設定'),`<div class="ctabs"><span class="on">仕訳候補</span><span>請求書情報</span></div>`+IVFLT+`<div class="bar">${B('一括登録','f')}</div><p class="lab">仕訳候補一覧</p><div${H(o.tbl)} style="border-radius:3px">`+jt([IVROW(o)],{check:1})+`</div><div class="bar">${B('一括登録','f')}</div>`,o.fly,'');
+/* 連携サービスから入力 row; stage 0 tick 実現, 1 open select, 2 choose, 3 登録 */
+const YT=(n,amt,no,tr)=>`${n} ${amt}円 振替予定 北洋銀行 「${no}」 (取引No.${tr})`;
+const bankRow=(on,stage)=>{
+ const sel=stage===0?`<span class="sel" style="padding:1px 5px">売上高</span>`:`<span class="sel" style="padding:1px 5px;max-width:150px;overflow:hidden;white-space:nowrap"${stage===1?H(on):''}>${stage===3?YT('12/31','110000','No.0012 株式会社サンプル商店','1290'):'未選択'}</span>`+(stage===2?`<div class="dd"><span>入金予定の仕訳を選ぶ</span><span${H(on)}>${YT('12/31','110000','No.0012 株式会社サンプル商店','1290')}</span><span>${YT('01/31','55000','No.0013 サンプル工業','1295')}</span></div>`:'');
+ return `<div class="tw"><table class="jt" style="min-width:720px"><tr><th class="c"><span class="cb"></span></th><th>取引日</th><th style="text-align:right">金額</th><th>摘要</th><th>勘定科目</th><th>補助科目</th><th>取引先</th><th>税区分<br>インボイス</th><th>タグ</th><th>予定実現</th><th>証憑</th><th>仕訳登録</th></tr><tr><td class="c"><span class="cb"></span></td><td style="white-space:nowrap">🏛 12/26<small style="color:#777">北洋銀行</small></td><td class="n" style="color:#3a6fc0">110,000</td><td class="m"><span class="ta">振込 カ)サンプルシヨウテン</span></td><td style="min-width:110px">${sel}</td><td>${stage>0?'':'<span class="sel" style="padding:1px 5px">補助科目なし</span>'}</td><td>${stage>0?'':'<span class="sel" style="padding:1px 5px;white-space:nowrap">未選択</span>'}</td><td>${stage>0?'':'<span class="sel" style="padding:1px 5px">課売 10%</span>'}</td><td><span class="sel" style="padding:1px 5px">&nbsp;</span></td><td style="white-space:nowrap"><span class="cb${stage>0?' on':''}"${stage===0?H(on):''}></span> 実現</td><td style="color:#2c63b8;white-space:nowrap">＋添付</td><td>${stk(B('登録','f',stage===3&&on),B('対象外','w'))}</td></tr></table></div>`};
+const bankPage=(on,stage)=>page('連携サービスから入力',LK('自動仕訳ルール')+LK('登録済一覧'),`<div class="ctabs"><span class="on">通帳・カード他</span><span>ビジネスカテゴリ</span></div><div class="flt"><label>開始日<span class="in">2026/12/01</span></label><label>終了日<span class="in">2026/12/31</span></label><label>連携サービス<span class="sel">全て</span></label><label>金額<span class="in" style="min-width:60px">&nbsp;</span></label><label>摘要<span class="in" style="min-width:70px">&nbsp;</span></label><span class="go">${B('検索','t')}</span></div><div class="bar">${B('一括登録','l')}${B('一括対象外','l')}<span style="color:#ccc">|</span>${B('クイック登録(β)','l')}<span class="r">${B('インポート ▾','t')}</span></div>`+bankRow(on,stage));
+const IV={
+ setting:on=>`<div class="svc"><div class="sh"><span>クラウド請求書</span><small>帳票設定 ＞ 会計連動</small></div><h4>会計連動</h4><div class="card2"><p class="intro"><span style="color:#2c63b8">マネーフォワード クラウド会計・確定申告</span>へ連携する仕訳の設定ができます。</p><div class="rw"><b>請求書に対応した売掛発生の仕訳</b><span class="cb on"></span>作成する</div><div class="rw"><b>請求書に対応した入金予定の仕訳</b><span class="cb on"></span>作成する</div><div class="rw" style="justify-content:center;border-top:1px solid #e6e9ee;padding-top:14px">${B('変更を保存','b',on)}</div></div></div>`,
+ make:on=>`<div class="svc"><div class="sh"><span>クラウド請求書</span><small>請求書の作成</small></div><h4>請求書の作成</h4><div class="card2"><div class="fld"><span>取引先</span><span class="in">株式会社サンプル商店</span><span>件名</span><span class="in">11月分 コンサルティング</span><span>請求日</span><span class="in">2026/11/30</span><span>売上計上日</span><span class="in">2026/11/30</span><span>お支払期限</span><span class="in">2026/12/31</span><span>ご請求金額</span><span><b>110,000円</b>（税込）</span></div><div style="margin-top:12px">${B('作成','b',on)}</div></div></div>`,
+ menu:on=>page('ホーム','',HOMEBODY,on?'請求書から入力':true),
+ check:on=>ivPage({tbl:on}),
+ reg:on=>ivPage({reg:on}),
+ bank:on=>page('請求書から入力',LK('自動仕訳設定'),`<div class="stmsg">仕訳を登録しました。</div><div class="ctabs"><span class="on">仕訳候補</span><span>請求書情報</span></div>`+IVFLT+`<p class="lab">仕訳候補一覧</p><div class="box" style="color:#777">未登録の仕訳候補はありません。</div>`,on?'連携サービスから入力':true),
+ row:(on,stage)=>bankPage(on,stage)
+};
+const S=(t,d,scr,extra={})=>Object.assign({t,d,scr},extra);
+const FLOWS={
+ pay:{n:'給与',s:'クラウド給与',end:'給与の仕訳が帳簿に入りました',steps:[
+  S('クラウド給与で、その月の給与を「確定」します','給与計算が終わったら「確定」を押します。確定した給与だけが、会計に仕訳候補として届きます。',on=>PY.calc(on),{sys:URL_PY,mayou:['確定しないと会計に出てきません','会計の画面に何も出ないときは、まず給与が確定済みかを見てください。']}),
+  S('会計に切り替えて、左の「自動で仕訳」→「給与から入力」','左のメニューの「自動で仕訳」にマウスを乗せると、横に入力のしかたが4つ開きます。',PY.menu,{sys:URL_AC}),
+  S('「対象データ」で、今月の給与を選びます','賞与があるときは、賞与も別のデータとして並びます。',PY.target,{sys:URL_AC}),
+  S('仕訳候補を確かめます。黄色の「未確定勘定」に注意','支給は給料賃金・役員報酬、控除は預り金、振込額は未払費用で入ってきます。あとから作った支給・控除の項目だけは「未確定勘定」（見本の黄色の行）になるので、右の「編集」で科目を決めます。',PY.check,{sys:URL_AC,mayou:['差引支給額が振込額と合っているか','「未払費用（差引支給額）」が、実際に振り込む金額と同じかも見ておくと安心です。']}),
+  S('正しい科目を選んで「保存」','科目に迷ったら、無理に決めずにnotteにご相談ください。',PY.edit,{sys:URL_AC,mayou:['直した科目は次の月にも使われます','仕訳候補を直して登録すると、給与の自動仕訳ルールもその内容で上書きされます。毎月同じ直しをしなくて済みます。'],chk:'見本の「社宅家賃→地代家賃」は例です。顧問先で実際に使っている任意項目を見て、例を差し替えます。「編集」を押したあとの画面は、ヘルプに写真がなく似せられていません。'}),
+  S('内容がよければ「登録」','',PY.reg,{sys:URL_AC}),
+  S('対象データに「※ 仕訳登録済み」が付けば完了です','',PY.done,{sys:URL_AC,last:1})
+ ]},
+ fix:{n:'給与を直したとき',s:'登録したあと',end:'直した給与の内容で、仕訳を上書きしました',steps:[
+  S('給与を確定し直すと、上にお知らせが出ます','登録済みの給与をクラウド給与で直して確定し直しても、仕訳は自動では変わりません。「対象データ」の後ろに「(給与データ変更あり)」と付いた給与を選びます。',FX.msg,{sys:URL_AC}),
+  S('右の「登録済みの仕訳を確認する」で、前の内容と比べます','下の表が「仕訳候補（給与データ変更後の情報）」です。前の仕訳と比べて、変わった金額（見本の黄色の行）が直したとおりか見ます。',FX.cmp,{sys:URL_AC}),
+  S('合っていれば「上書き」','',FX.btn,{sys:URL_AC,mayou:['「対象外」は押さないでください','「対象外」を押すと、直した内容がこの画面から消えます。もう一度出すには、給与を確定し直すか、登録済みの仕訳を消す必要があります。']}),
+  S('「上書きします。よろしいですか？」で「OK」','',FX.ok,{sys:URL_AC}),
+  S('「(給与データ変更あり)」が消えて、仕訳が新しい金額になれば完了です','',FX.done,{sys:URL_AC,last:1})
+ ]},
+ ex:{n:'経費・債務支払',s:'クラウド経費など',end:'経費の仕訳が帳簿に入りました',steps:[
+  S('クラウド経費で、申請を「承認」します','会計に仕訳候補が届くのは、会社の設定によって「明細を作ったとき」か「申請が最終承認されたとき」などです。見本は、最終承認で届く設定です。',on=>EX.approve(on),{sys:URL_EX,chk:'この顧問先の「仕訳候補の作成単位」と、経費側の「仕訳の作成タイミング」を確かめて、この説明を合わせます。'}),
+  S('会計に切り替えて、左の「自動で仕訳」→「経費・債務支払から入力」','クラウド債務支払の支払依頼も、同じ画面に届きます。',EX.menu,{sys:URL_AC}),
+  S('上の「仕訳候補」タブを開きます','赤い数字は、まだ登録していない件数です。ほかのタブには、登録したあとに直されたもの・削除されたもの・対象外にしたものが出ます。',EX.tab,{sys:URL_AC}),
+  S('勘定科目・税区分・金額を確かめ、気になるものは右の「編集」','飲食代なら相手と人数、私用が混ざっていないかなど、1件ずつ見ます。',EX.check,{sys:URL_AC,chk:'貸方の科目（立て替えた人への未払金など）の出方は、経費側の設定で変わります。見本は「未払金（申請者）」にしています。実画面で確かめます。'}),
+  S('直して「保存」します','会社の経費でないものは、ここで「対象外」を押すと登録されません。「登録対象外の経費仕訳」タブに移り、「対象外解除」で戻せます。',EX.edit,{sys:URL_AC,mayou:['税区分は仕訳候補のうちに','10%か8%（軽減）か、インボイスがあるかで税区分が変わります。登録したあとより、ここで直すほうが簡単です。']}),
+  S('表の見出しのチェックボックスで、全部を選びます','1件ずつ右の「登録」を押してもかまいません。',EX.tick,{sys:URL_AC}),
+  S('左下の「チェックした候補を全て登録」','',EX.reg,{sys:URL_AC}),
+  S('「仕訳帳」で、種類「経費・債務支払」を選んで「検索」','左のメニュー「会計帳簿」の中です。経費から来た仕訳だけが出ます。',EX.search,{sys:URL_AC}),
+  S('取引日の下の「経費・債務支払」から、元の申請も見られます','並んでいれば完了です。元の申請は、経費側で見る権限がある人だけが開けます。',EX.done,{sys:URL_AC,last:1})
+ ]},
+ iv:{n:'請求書',s:'クラウド請求書',end:'売上と入金が、二重にならずに帳簿に入りました',steps:[
+  S('クラウド請求書の「帳票設定」→「会計連動」を確かめます','最初に一度だけです。2つとも「作成する」にチェックが入っていれば、そのままで大丈夫です。変えたときは「変更を保存」を押します。',on=>IV.setting(on),{sys:URL_IV}),
+  S('いつもどおり請求書を作ります','「売上計上日」が売上の仕訳の日付に、「お支払期限」が入金予定の日付になります。',on=>IV.make(on),{sys:URL_IV,mayou:['「売上計上日」は請求日と違うことがあります','11月に納めた分を12月に請求するときは、売上計上日を11月の日付にします。迷ったらnotteにご相談ください。']}),
+  S('会計に切り替えて、左の「自動で仕訳」→「請求書から入力」','左のメニューの「自動で仕訳」にマウスを乗せると開きます。',IV.menu,{sys:URL_AC}),
+  S('仕訳候補を確かめます','取引日（売上計上日）、売掛金の取引先、金額、税区分を見ます。',IV.check,{sys:URL_AC}),
+  S('よければ「登録」','たくさんあるときは、左のチェックを入れて上の「一括登録」もできます。',IV.reg,{sys:URL_AC,mayou:['登録したあとに請求書を直しても、仕訳は変わりません','登録前なら、請求書の直しが仕訳候補にも反映されます。登録後に直したときは、仕訳のほうを直すかnotteにご連絡ください。']}),
+  S('入金があったら、「自動で仕訳」→「連携サービスから入力」','入金予定の仕訳は、仕訳帳に「未実現」でできています。銀行の入金明細と結びつけます。',IV.bank,{sys:URL_AC}),
+  S('入金の明細の「予定実現」にある「実現」にチェック','そのまま「売上高」で登録すると、売上が二重になります。',on=>IV.row(on,0),{sys:URL_AC,mayou:['入金を「売上高」で登録しない','請求書を作った時点で売上は入っています。入金は「売掛金」を減らすだけです。']}),
+  S('勘定科目が「未選択」に変わるので、押します','',on=>IV.row(on,1),{sys:URL_AC}),
+  S('この入金にあたる「振替予定」を選びます','日付・金額・請求書番号（「No.…」）で見分けます。',on=>IV.row(on,2),{sys:URL_AC}),
+  S('右の「登録」を押せば完了です','仕訳帳の取引日の欄に「請求書」と出て、請求書の入金ステータスも「入金済み」になります。',on=>IV.row(on,3),{sys:URL_AC,last:1,chk:'銀行の明細を連携していない顧問先は、仕訳帳で入金予定の仕訳の「実現」ボタンを押す方法になります。該当する先があれば別の手順を足します。'})
+ ]}
+};
+const $=id=>document.getElementById(id);
+let flow='pay',step=0,fin=false;
+const steps=()=>FLOWS[flow].steps;
+function drawTabs(){$('flows').innerHTML=Object.entries(FLOWS).map(([k,v])=>`<button class="tab" data-f="${k}" aria-pressed="${k===flow}">${v.n}<small>${v.s}</small></button>`).join('')}
+function draw(){
+ const F=FLOWS[flow],s=steps()[step];
+ $('sys').textContent=s.sys;
+ $('scr').className='scr';
+ $('scr').innerHTML=`<div class="addr"><span>🔒</span><b>${DOM[s.sys]||s.sys}</b></div><div class="pg">${s.scr(!fin)}</div>`+(fin?`<div class="done"><b style="font-size:20px">${F.end}</b><span style="color:#62777e;font-size:14px">迷ったところは、登録せずにnotteへご相談ください</span><span><span class="sb" id="again">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ const chk=s.chk?`<div class="chk2">${s.chk}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${steps().length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}${chk}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=steps().map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=steps().map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin){h.addEventListener('click',next);const w=h.closest('.tw');if(w){const a=h.getBoundingClientRect(),b=w.getBoundingClientRect();w.scrollLeft+=a.left-b.left-(w.clientWidth-a.width)/2}}
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]'),c=e.target.closest('[data-i]');
+ if(f){flow=f.dataset.f;step=0;fin=false;drawTabs();draw()}
+ if(c){step=+c.dataset.i;fin=false;draw()}
+});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+const hs={'#keihi':'ex','#seikyu':'iv','#kyuyo':'pay'};if(hs[location.hash])flow=hs[location.hash];
+drawTabs();draw();
+}
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

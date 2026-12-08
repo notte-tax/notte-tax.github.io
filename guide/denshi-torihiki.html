@@ -1,0 +1,366 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>電子取引データ保存ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for clients unsure what to do with emailed PDFs
+   IDEA the HP "TRY IT" section: receive a PDF, then save it in freee or in a folder, press by press
+   PICTURE mock mail / shop / freee / folder screens with one orange "ここを押す" spot
+   COLOUR light teal-washed ground, ink #0C2E38, notte teal #1CAAC3, orange #FF7A00 only for the spot to press, amber for 迷いやすい / 要確認
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (two tab rows + screen + step card), then 4 迷いやすいこと, then one-time setup, then freee vs folder */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.chk-tag{display:inline-block;background:var(--ambbg);color:var(--amb);font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mrow{display:flex;gap:10px;flex-wrap:wrap}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;flex:1 1 300px;max-width:520px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink)}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover .mt small{color:#fff}.mlink:hover .mq{background:#fff;color:var(--teal)}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}.mlink:hover .ma{color:#fff}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pg{padding:16px;min-height:380px}
+.hd{margin:-16px -16px 14px;padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff}
+.hd small{font-weight:400;font-size:11px;opacity:.9}
+.mail{background:#3a6ea5}.shop{background:#5b4b8a}.fr{background:#2864f0}.ex{background:#56636b}.paper{background:#8a7350}
+.lrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3ecef;padding:9px 6px;align-items:center}
+.lrow span:last-child{color:#62777e;white-space:nowrap}
+.unread{font-weight:700}
+.fld{display:grid;gap:3px;margin-bottom:10px}.fld label{font-size:11px;color:#62777e}
+.inp{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#fbfdfd;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;display:flex;justify-content:space-between;gap:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;background:#f5f9fa;border-radius:6px;padding:8px 10px;font-variant-numeric:tabular-nums;margin:0}
+.kv dt{color:#62777e;font-size:12px}.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid #d7e2e6;border-radius:8px;padding:8px 12px;background:#f8fbfc;margin-top:10px}
+.att .ic{background:#d9443b;color:#fff;font-size:10px;font-weight:700;border-radius:3px;padding:1px 4px}
+.sb{display:inline-block;padding:6px 16px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700}
+.sb.o{background:#fff;color:#2f5d8a;border:1px solid #9fb6c9}
+/* 模擬画面の共通（本物の業務画面に寄せる：白地・細い罫線・小さめの文字） */
+.scr{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;font-size:12.5px;line-height:1.55;color:#222}
+.hd{padding:8px 16px;font-size:13px}
+/* freee会計（白いヘッダー＋細いグレー線、白い細サイドバー、選択中は薄い青、主色の青 #2864F0、角丸4px・影なし） */
+.hd.fr{background:#fff;color:#1f2a3c;border-bottom:1px solid #e1e4ea;padding:7px 12px}
+.hd.fr>span{color:#2864f0;font-weight:800;letter-spacing:.01em}.hd.fr small{color:#555;opacity:1}
+.fr-wrap{display:grid;grid-template-columns:96px 1fr;margin:-16px;min-height:396px}
+.fr-nav{background:#fff;border-right:1px solid #e1e4ea;padding:6px 0;font-size:12px}
+.fr-nav div{padding:6px 10px;color:#3c4350;white-space:nowrap}.fr-nav .on{background:#e8f0fe;color:#2864f0;font-weight:700}
+.fr-nav i{display:inline-block;width:14px;margin-right:5px;color:#7a8394;font-style:normal;text-align:center}.fr-nav .on i{color:#2864f0}
+.fr-nav .sub{padding:4px 6px 4px 29px;font-size:11px;line-height:1.35;position:relative;white-space:normal}
+.fr-main{padding:10px 12px;background:#fff}
+.fr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e1e4ea;padding-bottom:7px;margin-bottom:8px;font-weight:700;font-size:14px}
+.fbtn{display:inline-block;border:1px solid #c5cad3;color:#333;background:#fff;border-radius:4px;padding:3px 10px;font-size:12px;font-weight:400;position:relative}
+.fbtn.p{background:#2864f0;border-color:#2864f0;color:#fff;font-weight:700}
+.ftabs{display:flex;gap:2px;border-bottom:1px solid #e1e4ea;margin-bottom:8px}.ftabs span{padding:4px 12px;font-size:12px;position:relative;color:#555}.ftabs .on{border-bottom:2px solid #2864f0;color:#2864f0;font-weight:700}
+.thumb{width:30px;height:38px;border:1px solid #d5dae2;border-radius:2px;background:repeating-linear-gradient(#fff 0 6px,#eceff4 6px 7px);flex:none}
+.stat{font-size:11px;border-radius:2px;padding:0 6px;white-space:nowrap;border:1px solid}.stat.n{background:#fff;color:#e0343a;border-color:#e0343a}.stat.y{background:#f3f4f6;color:#555;border-color:#cfd3da}
+.fr-main .lrow{border-bottom:1px solid #e9ebef;padding:6px 4px}
+.fr-main .fld label{color:#444}
+.fr-main .inp{border-color:#c5cad3;border-radius:4px;background:#fff;padding:4px 8px}
+.ex-wrap{display:grid;grid-template-columns:110px 1fr;margin:-16px;min-height:396px}
+.ex-tree{background:#f4f6f7;border-right:1px solid #dfe4e6;padding:10px 0;font-size:12px}
+.ex-tree div{padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}.ex-tree .in{padding-left:22px}.ex-tree .on{background:#dbe7ee;font-weight:700}
+.ex-main{padding:12px 14px}
+.fn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.old{color:#9aa8ad;text-decoration:line-through}
+.paperdoc{border:1px solid #d9d2c3;background:#fffdf7;border-radius:4px;padding:14px;box-shadow:2px 3px 0 #e8e1d0;max-width:320px;margin:0 auto}
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:3px;border-radius:6px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-11px;right:6px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:2;text-decoration:none}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px;letter-spacing:.04em}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.band.alt .kcard{background:var(--bg)}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard p{margin:6px 0 0;color:var(--sub)}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px;background:var(--paper);border-radius:12px;overflow:hidden;min-width:520px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--sub);font-weight:500;background:var(--tint)}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+#mdlg{border:none;border-radius:16px;padding:0;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#mdlg[open]{display:flex;flex-direction:column}
+#mdlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--deep)}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 22px}
+.dlg-foot{display:flex;justify-content:center;margin-top:18px}
+.yn{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
+.yn>div{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.yn>div.y{border-color:var(--teal)}
+.yn ul{margin:6px 0 0;padding-left:1.2em}.yn li{margin:4px 0}
+.src{font-size:13px;color:var(--sub);padding-left:18px;columns:2 320px}.src a{color:var(--deep)}
+@media(max-width:600px){.pickrow>span{width:100%}.pg{min-height:340px}.fr-wrap,.ex-wrap{grid-template-columns:78px 1fr;min-height:356px}}
+</style>
+
+
+
+<dialog id="mdlg" aria-labelledby="mdlgT"><div class="dlg-head"><span id="mdlgL"></span><button class="btn" id="mdlgX" aria-label="閉じる">閉じる ✕</button></div><div class="dlg-in"><div id="mdlgB"></div><div class="dlg-foot"><button class="btn pri" id="mdlgOk">わかった、体験に戻る</button></div></div></dialog>
+
+<template id="dA"><h2 id="mdlgT">データで受け取ったものは「電子取引」です</h2>
+  <p class="lead">紙を通さずに、データでやり取りした請求書・領収書などのことです。データのまま残す決まりがあります。</p>
+  <div class="yn">
+    <div class="y"><h3>データのまま残すもの</h3><ul>
+      <li>メールに付いてきたPDFの請求書・領収書</li>
+      <li>ネットショップでダウンロードした領収書（画面に出るだけなら、その画面の保存でも可）</li>
+      <li>請求書のクラウドサービスで受け取った請求書</li>
+      <li>カード・交通系IC・スマホ決済の利用明細のデータ</li>
+      <li>ご自身がPDFで送った請求書の控え</li>
+    </ul></div>
+    <div><h3>紙のままでよいもの</h3><ul>
+      <li>郵便や手渡しで届いた紙の請求書・領収書</li>
+      <li>お店でもらった紙のレシート</li>
+      <li>紙で出てくるふつうのFAX（紙を使わない複合機で受けたものはデータです）</li>
+    </ul></div>
+  </div>
+  <p class="note">見積書・契約書・注文書なども同じです。メールの本文に金額などが書いてあるときは、そのメールも残します。</p></template>
+
+<template id="dB"><h2 id="mdlgT">印刷して紙で残すだけでは、足りません</h2>
+  <p class="lead">2024年1月から、データで受け取ったものは<b>データが原本</b>です。印刷した紙は、ただの写しになります。</p>
+  <div class="yn">
+    <div class="y"><h3>こうします</h3><ul><li>PDFなどのデータを、freeeかパソコンのフォルダに残す</li><li>印刷して綴じるのは、見やすくするためならかまいません</li><li>印刷したあとも、データは消さない</li></ul></div>
+    <div><h3>こうしないでください</h3><ul><li>印刷して紙だけを残し、メールやPDFは消す</li><li>保存したPDFを、あとから書き換える</li></ul></div>
+  </div>
+  <p class="note">同じ請求書が紙とPDFの両方で届いたときは、紙を正式なものと取引先と決めていれば紙だけで足ります。PDFにしか書いていないことがあれば両方残します。</p></template>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>メールやネットで受け取った請求書の残し方を、画面で体験できます</h1>
+  <p class="lead">受け取り方と残す場所を選んで、光っているところを押してください。受け取ってから、あとで探せる形で残すまでを1つずつ進めます。</p>
+  <div class="pick">
+    <div class="pickrow"><span>受け取り方</span><div class="pickrow" id="cases"></div></div>
+    <div class="pickrow"><span>残す場所</span><div class="pickrow" id="meths"></div></div>
+    <div class="mrow">
+      <button class="mlink" data-d="dA" data-l="電子取引とは" type="button"><span class="mq">?</span><span class="mt"><b>どれがデータで残すもの？</b><small>メール・ネット・カード明細など、当てはまるものの一覧</small></span><span class="ma">›</span></button>
+      <button class="mlink" data-d="dB" data-l="印刷について" type="button"><span class="mq">?</span><span class="mt"><b>印刷して紙で残すのはだめ？</b><small>紙とPDFの両方で届いたときも</small></span><span class="ma">›</span></button>
+    </div>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面</span><span id="sys"></span></div><div class="scr" id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は実物に似せて作ったイメージです。社名・番号・金額はすべて見本です。ボタンの名前や位置は、システムの更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">迷いやすいところ</div>
+  <h2>よくいただくご質問4つ</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　印刷</div><h3>印刷して綴じても、データは消さない</h3><p>データで受け取ったものは、データが原本です。紙に印刷しただけでは残したことになりません。</p></div>
+    <div class="kcard"><div class="n">02　紙とPDFの両方</div><h3>紙を正式なものと決めていれば、紙だけでOK</h3><p>PDFにしか書いていないこと（明細など）があるときは、両方を残します。</p></div>
+    <div class="kcard"><div class="n">03　メールの本文</div><h3>本文に金額が書いてあるメールは、メールごと残す</h3><p>添付がなく、本文に注文内容や金額があるときは、メールそのものをファイルで残します。freeeに転送した場合に本文まで残るかは<span class="chk-tag">要確認</span></p></div>
+    <div class="kcard"><div class="n">04　残す期間</div><h3>7年。赤字（欠損金）が出た年は10年</h3><p>法人は申告期限の翌日から数えます。freeeを解約・削除すると見られなくなるので、ご注意ください。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">はじめに一度だけ</div>
+  <h2>最初にご準備いただくこと</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">社内ルール</div><h3>「データを勝手に直したり消したりしない」ルールを1枚</h3><p>国税庁がひな形を出している「事務処理規程」です。freeeに入れる場合も、ダウンロードしたPDFは書き換えられるため、このルールが要ります（freeeのヘルプより）。会社に合わせた文面はnotteがご用意します。<span class="chk-tag">要確認</span></p></div>
+    <div class="kcard"><div class="n">探せるようにする</div><h3>「日付・金額・取引先」で探せる形に</h3><p>freeeなら発行元・発行日・金額で探せます。フォルダなら、ファイル名を「日付_金額_取引先」にそろえます。2期前の売上高が5,000万円以下で、税務署に求められたらデータを出せる会社は、この決まりはありません。それでも名前はそろえておくと楽です。</p></div>
+    <div class="kcard"><div class="n">見る道具</div><h3>画面で見られて、印刷できること</h3><p>ふだんのパソコンで足ります。プリンタがなくても、求められたときにすぐ近くで印刷できれば大丈夫です。</p></div>
+  </div>
+  <h2 style="margin-top:44px">freeeとフォルダ、どちらで残す？</h2>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th></th><th>freeeで残す（おすすめ）</th><th>パソコンのフォルダで残す</th></tr></thead>
+    <tbody>
+      <tr><td>手間</td><td>メールを転送するか、アップロードするだけ。日付・金額は自動で読み取ります</td><td>ファイル名を1つずつ付け直します</td></tr>
+      <tr><td>探し方</td><td>発行元・発行日・金額で絞り込めます</td><td>フォルダの検索でファイル名から探します</td></tr>
+      <tr><td>書き換え防止</td><td>直した・消した記録がfreeeに残ります。社内ルールも置きます</td><td>社内ルールを決めて守ります</td></tr>
+      <tr><td>費用</td><td>freeeの料金の中で使えます（全プラン）</td><td>かかりません</td></tr>
+      <tr><td>記帳</td><td>そのまま仕訳に紐づけられ、notteの記帳も早くなります</td><td>月に一度、notteへお送りいただきます</td></tr>
+    </tbody>
+  </table></div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月4日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/r0807denshi/01.htm">国税庁 電子帳簿保存法一問一答【電子取引関係】Ⅰ通則</a></li>
+    <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/r0807denshi/02.htm">国税庁 電子帳簿保存法一問一答【電子取引関係】Ⅱ適用要件</a></li>
+    <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/pdf/0023006-085_01.pdf">国税庁 電子取引データの保存方法をご確認ください</a></li>
+    <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/pdf/0024011-003_02.pdf">国税庁 電子取引データ保存要件チェックシート</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/4413886154649">freee 取引先とやり取りした帳票類をファイルボックスで管理する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203524410">freee レシートや請求書の書類データを取り込む</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/4410254921497">freee 電子帳簿保存法の概要・手続について</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/23961434511897">freee 請求書などの受発注書類を電子保存する</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const H=on=>on?' data-hot':'';
+const D={
+ mail:{from:'株式会社サンプル商事',subj:'【請求書送付】11月分のご請求について',file:'請求書_202611.pdf',date:'2026/11/30',d8:'20261130',amt:'110,000',a:'110000',who:'(株)サンプル商事'},
+ shop:{from:'○○ストア',subj:'',file:'領収書_注文番号1234.pdf',date:'2026/11/18',d8:'20261118',amt:'8,580',a:'8580',who:'○○ストア'},
+ sent:{from:'株式会社みほん食品 様',subj:'12月分のご請求書をお送りします',file:'請求書_みほん食品_202612.pdf',date:'2026/12/01',d8:'20261201',amt:'165,000',a:'165000',who:'(株)みほん食品'}
+};
+/* ---------- mail ---------- */
+const M={
+ inbox:(on,sent)=>`<div class="hd mail"><span>メール</span><small>${sent?'送信済み':'受信トレイ'}</small></div>${sent?`<div class="lrow"${H(on)}><span><b>宛先：株式会社みほん食品 様</b><br>12月分のご請求書をお送りします 📎</span><span>12/01</span></div><div class="lrow"><span>宛先：顧問 notte<br>11月分の資料です</span><span>11/28</span></div>`:`<div class="lrow unread"${H(on)}><span>株式会社サンプル商事<br>【請求書送付】11月分のご請求について 📎</span><span>11/30</span></div><div class="lrow"><span>○○ストア<br>ご注文ありがとうございます</span><span>11/18</span></div><div class="lrow"><span>北海道○○協会<br>年末のご案内</span><span>11/15</span></div>`}`,
+ open:(on,st,k)=>{const d=D[k],s=k==='sent';return `<div class="hd mail"><span>${s?'送信済みメール':'メール'}</span><span style="display:flex;gap:6px"><span class="sb o" style="padding:2px 10px;font-size:12px">返信</span><span class="sb o" style="padding:2px 10px;font-size:12px"${st==='fwd'?H(on):''}>転送</span></span></div><dl class="kv"><dt>${s?'宛先':'差出人'}</dt><dd>${s?d.from:d.from}</dd><dt>件名</dt><dd>${d.subj}</dd></dl><p style="margin:12px 0 0">${s?'いつもお世話になっております。<br>12月分のご請求書をお送りします。':'いつもお世話になっております。<br>11月分の請求書を添付にてお送りします。<br>ご確認のほど、よろしくお願いいたします。'}</p><div><span class="att"${st==='att'?H(on):''}><span class="ic">PDF</span><span>${d.file}</span><span style="color:#62777e;padding-left:6px;${st==='dl'?'':'opacity:.6'}"${st==='dl'?H(on):''}>⤓ 保存</span></span></div>`},
+ fwd:on=>`<div class="hd mail"><span>転送</span></div><div class="fld"><label>宛先</label><div class="inp">（freeeでコピーした会社専用のアドレス）</div></div><div class="fld"><label>件名</label><div class="inp">Fw: 【請求書送付】11月分のご請求について</div></div><div><span class="att"><span class="ic">PDF</span>${D.mail.file}</span></div><div style="text-align:right;margin-top:16px"><span class="sb"${H(on)} style="background:#3a6ea5">送信</span></div>`
+};
+/* ---------- shop ---------- */
+const S={
+ hist:on=>`<div class="hd shop"><span>○○ストア</span><small>注文履歴</small></div><div style="border:1px solid #e0dcea;border-radius:8px;padding:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f4f2f8;margin:-12px -12px 10px;padding:8px 12px;font-size:12px;color:#5a5670"><span>注文日 2026年11月18日</span><span>合計 8,580円</span><span>注文番号 1234</span></div><div style="display:flex;gap:10px;align-items:center"><div class="thumb" style="width:46px;height:46px;background:#ece8f4"></div><span>事務用品セット ほか2点</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="sb o"${H(on)}>領収書／購入明細書</span><span class="sb o">注文の詳細</span></div></div>`,
+ rcpt:on=>`<div class="hd shop"><span>○○ストア</span><small>領収書</small></div><div class="paperdoc" style="max-width:none"><b style="font-size:16px">領収書</b><dl class="kv" style="margin-top:8px"><dt>宛名</dt><dd>株式会社サンプル商事</dd><dt>発行日</dt><dd>2026年11月18日</dd><dt>金額</dt><dd>8,580円（うち消費税 780円）</dd><dt>登録番号</dt><dd>T0000000000000</dd></dl></div><div style="text-align:right;margin-top:14px"><span class="sb" style="background:#5b4b8a"${H(on)}>PDFで保存</span></div>`
+};
+/* ---------- freee ---------- */
+const nav=(o,hot)=>`<div class="fr-nav"><div><i>⌂</i>ホーム</div><div class="${o?'on':''}"><i>⇄</i>取引</div>${o?`<div class="sub">取引の一覧・登録</div><div class="sub"${hot?H(true):''}>ファイルボックス</div>`:''}<div><i>▤</i>口座</div><div><i>▥</i>レポート</div><div><i>⚙</i>設定</div></div>`;
+const frHd=`<div class="hd fr" style="margin:0"><span>freee会計</span><small>株式会社サンプル商事</small></div>`;
+const F={
+ menu:on=>frHd+`<div class="fr-wrap" style="margin:0">${nav(1,on)}<div class="fr-main"><div class="fr-top"><span>ホーム</span></div><p style="color:#62777e;margin:0">左のメニューの「取引」を開くと、「ファイルボックス」があります。</p></div></div>`,
+ box:(on,st,k)=>frHd+`<div class="fr-wrap" style="margin:0">${nav(1,0)}<div class="fr-main"><div class="fr-top"><span>ファイルボックス</span><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="fbtn"${st==='mail'?H(on):''}>メールでfreeeにファイルを送る</span><span class="fbtn p"${st==='up'?H(on):''}>ファイルをアップロード</span></span></div><div class="ftabs"><span class="on">ファイル一覧</span><span${st==='tab'?H(on):''}>電子保存項目</span></div>${st==='tab'&&k?`<div class="lrow"><span style="display:flex;gap:8px;align-items:center"><span class="thumb"></span>${D[k].file}</span><span class="stat n">未登録</span></div>`:''}<div class="lrow"><span style="display:flex;gap:8px;align-items:center"><span class="thumb"></span>請求書_202610.pdf</span><span class="stat y">登録済み</span></div><div class="lrow"><span style="display:flex;gap:8px;align-items:center"><span class="thumb"></span>領収書_駐車場.pdf</span><span class="stat y">登録済み</span></div></div></div>`,
+ items:(on,k)=>{const d=D[k],s=k==='sent';return frHd+`<div class="fr-wrap" style="margin:0">${nav(1,0)}<div class="fr-main"><div class="fr-top"><span>ファイルボックス</span><span class="fbtn p"${H(on)}>保存</span></div><div class="ftabs"><span>ファイル一覧</span><span class="on">電子保存項目</span></div><div style="font-size:11px;color:#62777e;margin-bottom:6px">☑ 未入力のファイルのみ表示</div><div style="display:flex;gap:10px"><span class="thumb" style="width:52px;height:66px"></span><div style="flex:1"><div class="fld"><label>発行元</label><div class="inp">${s?'（確かめ中）':d.from}<span>✎</span></div></div><div class="fld"><label>発行日</label><div class="inp">${d.date}<span>✎</span></div></div><div class="fld"><label>金額</label><div class="inp">${d.amt}円<span>✎</span></div></div></div></div></div></div>`},
+ saved:(on,k)=>{const d=D[k];return frHd+`<div class="fr-wrap" style="margin:0">${nav(1,0)}<div class="fr-main"><div class="fr-top"><span>ファイルボックス</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px"><span class="inp" style="padding:2px 8px">発行元：${d.from.replace(' 様','')}</span><span class="inp" style="padding:2px 8px">発行日：2026/11/01〜2026/12/31</span></div><div class="lrow"${H(on)}><span style="display:flex;gap:8px;align-items:center"><span class="thumb"></span><span>${d.file}<br><small style="color:#62777e">${d.date}　${d.amt}円</small></span></span><span class="stat y">登録済み</span></div></div></div>`}
+};
+/* ---------- folder ---------- */
+const exHd=t=>`<div class="hd ex" style="margin:0"><span>${t}</span></div>`;
+const X={
+ rename:(on,k)=>{const d=D[k];return exHd('ダウンロード')+`<div class="ex-wrap" style="margin:0"><div class="ex-tree"><div class="on">ダウンロード</div><div>電子取引</div><div class="in">2025年</div><div class="in">2026年</div></div><div class="ex-main"><div style="font-size:11px;color:#62777e;margin-bottom:6px">名前を変えるファイル</div><div class="fn old">${d.file}</div><div style="margin:8px 0 4px;font-size:11px;color:#62777e">新しい名前（日付_金額_取引先）</div><div class="inp fn"${H(on)}>${d.d8}_${d.a}_${d.who}.pdf</div><dl class="kv" style="margin-top:14px"><dt>日付</dt><dd>${d.d8}（請求書・領収書の日付）</dd><dt>金額</dt><dd>${d.a}（カンマなし）</dd><dt>取引先</dt><dd>${d.who}</dd></dl></div></div>`},
+ folder:(on,k)=>{const d=D[k];return exHd('電子取引')+`<div class="ex-wrap" style="margin:0"><div class="ex-tree"><div>ダウンロード</div><div class="on">電子取引</div><div class="in">2025年</div><div class="in"${H(on)}>2026年</div></div><div class="ex-main"><div class="lrow"><span class="fn">${d.d8}_${d.a}_${d.who}.pdf</span><span>→ 2026年へ</span></div><p style="font-size:12px;color:#62777e">ファイルを「2026年」のフォルダに入れます。フォルダは1年に1つ作るだけです。</p></div></div>`},
+ search:(on,k)=>{const d=D[k];return exHd('電子取引 › 2026年')+`<div class="ex-wrap" style="margin:0"><div class="ex-tree"><div>ダウンロード</div><div>電子取引</div><div class="in on">2026年</div></div><div class="ex-main"><div class="inp" style="margin-bottom:10px">🔍 ${d.who.replace(/\(株\)/,'')}</div><div class="lrow"${H(on)}><span class="fn">${d.d8}_${d.a}_${d.who}.pdf</span><span>PDF</span></div><div class="lrow"><span class="fn" style="color:#62777e">${d.d8.slice(0,6)}05_33000_${d.who}.pdf</span><span>PDF</span></div></div></div>`}
+};
+/* ---------- paper ---------- */
+const P={
+ env:on=>`<div class="hd paper"><span>郵便で届いた書類</span></div><div class="paperdoc"${H(on)}><b>請求書</b><dl class="kv" style="margin-top:8px;background:#f7f2e6"><dt>宛名</dt><dd>株式会社サンプル商事 御中</dd><dt>金額</dt><dd>55,000円</dd><dt>発行元</dt><dd>有限会社みほん印刷</dd></dl></div><p style="text-align:center;color:#62777e;font-size:12px">紙で受け取った請求書</p>`,
+ file:on=>`<div class="hd paper"><span>紙の書類</span></div><div style="display:flex;gap:14px;justify-content:center;align-items:flex-end;padding-top:20px"><div style="width:90px;height:130px;background:#4a6d8c;border-radius:4px;color:#fff;font-size:11px;padding:8px;box-shadow:3px 3px 0 #2f4a61"${H(on)}>2026年<br>請求書</div><div style="width:90px;height:130px;background:#7f8f9a;border-radius:4px;color:#fff;font-size:11px;padding:8px;opacity:.7">2026年<br>領収書</div></div><p style="text-align:center;color:#62777e;font-size:12px;margin-top:14px">いつもどおり、月ごとに綴じておきます</p>`
+};
+/* ---------- step builders ---------- */
+const st=(t,d,scr,url,extra={})=>Object.assign({t,d,scr,url},extra);
+const RULE70=['登録した情報を直せるのは70日まで','保存した日から70日を過ぎると、発行元・発行日・金額を直せなくなります。届いたら早めに入れてください。'];
+const frIn=(k,how)=>{
+ const up=how==='up';
+ return [
+  st('freeeで「取引」→「ファイルボックス」を開きます','左のメニューの「取引」の中にあります。',F.menu,'freee会計'),
+  ...(up?[st('「ファイルをアップロード」を押して、保存したPDFを選びます','ファイルを画面に引っぱって落としても入ります。',on=>F.box(on,'up'),'freee会計 ファイルボックス')]:[]),
+  st('「電子保存項目」のタブを開きます','届いたファイルが「未登録」で並んでいます。',on=>F.box(on,'tab',k),'freee会計 ファイルボックス'),
+  st(k==='sent'?'相手・日付・金額を確かめて「保存」':'発行元・発行日・金額を確かめて「保存」','freeeが自動で読み取って入れてくれます。違っていたら、えんぴつのマークを押して直します。',on=>F.items(on,k),'freee会計 ファイルボックス',{mayou:k==='sent'?['送った請求書の入れ方','送った請求書で、どの欄に相手の会社名を入れるかは、notteで確かめてからご案内します。<span class="chk-tag">要確認</span>']:RULE70}),
+  st('「登録済み」になったか確かめます','発行元・発行日・金額で絞り込むと、すぐ出てきます。これで保存は終わりです。ファイルは消さないでください。',on=>F.saved(on,k),'freee会計 ファイルボックス',{last:1})];
+};
+const exIn=k=>[
+ st('ファイル名を「日付_金額_取引先」に変えます','国税庁の例と同じ並びです。日付は請求書や領収書に書いてある日付です。',on=>X.rename(on,k),'エクスプローラー',{mayou:['半角の「_」でつなぐ','例：'+D[k].d8+'_'+D[k].a+'_'+D[k].who+'.pdf　金額にカンマは入れません。']}),
+ st('「電子取引」の中の、その年のフォルダに入れます','全員が同じフォルダに入れると、あとで探しやすくなります。共有のフォルダなら、会社のパソコンが壊れても安心です。',on=>X.folder(on,k),'エクスプローラー'),
+ st('探せるか、試してみます','取引先の名前や日付で検索すると出てきます。これで保存は終わりです。',on=>X.search(on,k),'エクスプローラー',{last:1,mayou:['入れたあとは書き換えない','中身を直したり消したりしないことを、社内ルールに書いておきます（下の「はじめに一度だけ」）。']})
+];
+const FLOWS={
+ mail:{
+  fr:[st('メールを開きます','請求書のPDFが付いたメールです。',on=>M.inbox(on),'メール'),
+   st('添付のPDFを確かめます','請求書・領収書・見積書などが付いていれば、残す対象です。',on=>M.open(on,'att','mail'),'メール',{mayou:['本文に金額が書いてあるときは','添付がなく、本文に金額や注文内容があるときは、メールそのものを残します。']}),
+   st('「転送」を押します','freeeの会社専用アドレスに送ると、freeeに入ります。',on=>M.open(on,'fwd','mail'),'メール'),
+   st('宛先にfreeeのアドレスを入れて「送信」','PDFを保存してアップロードしなくても、これでfreeeに入ります。',M.fwd,'メール',{mayou:['アドレスはfreeeで確認','「ファイルボックス」右上の「メールでfreeeにファイルを送る」に出ます。freeeに登録しているメールアドレスから送ってください。']}),
+   ...frIn('mail','mail')],
+  ex:[st('メールを開きます','請求書のPDFが付いたメールです。',on=>M.inbox(on),'メール'),
+   st('添付のPDFを保存します','パソコンの「ダウンロード」に入ります。',on=>M.open(on,'dl','mail'),'メール',{mayou:['本文に金額が書いてあるときは','添付がなく、本文に金額や注文内容があるときは、メールそのものをファイルで保存します。']}),
+   ...exIn('mail')]
+ },
+ shop:{
+  fr:[st('ネットショップの「注文履歴」を開きます','買ったものの横に「領収書」のボタンがあります。',S.hist,'○○ストア',{mayou:['ダウンロードできないときは','画面に出るだけの領収書は、その画面を保存（スクリーンショットやPDFで保存）すれば大丈夫です。']}),
+   st('宛名と金額を確かめて「PDFで保存」','宛名は会社名にしておきます。',S.rcpt,'○○ストア'),
+   ...frIn('shop','up')],
+  ex:[st('ネットショップの「注文履歴」を開きます','買ったものの横に「領収書」のボタンがあります。',S.hist,'○○ストア',{mayou:['ダウンロードできないときは','画面に出るだけの領収書は、その画面を保存（スクリーンショットやPDFで保存）すれば大丈夫です。']}),
+   st('宛名と金額を確かめて「PDFで保存」','宛名は会社名にしておきます。',S.rcpt,'○○ストア'),
+   ...exIn('shop')]
+ },
+ sent:{
+  fr:[st('「送信済み」から、請求書を送ったメールを開きます','送った側も、控えを残す決まりです。',on=>M.inbox(on,1),'メール',{mayou:['freeeで作って送った請求書は不要','freeeの請求書機能で作ってメールで送ったものは、送った時点のPDFがfreeeに自動で残ります。この手順はいりません。']}),
+   st('送ったPDFを保存します','ほかのソフトやExcelで作って送った請求書の場合です。',on=>M.open(on,'dl','sent'),'メール'),
+   ...frIn('sent','up')],
+  ex:[st('「送信済み」から、請求書を送ったメールを開きます','送った側も、控えを残す決まりです。',on=>M.inbox(on,1),'メール'),
+   st('送ったPDFを保存します','パソコンに元のファイルがあれば、それでもかまいません。送ったものと同じ中身か確かめてください。',on=>M.open(on,'dl','sent'),'メール'),
+   ...exIn('sent')]
+ },
+ paper:{
+  fr:[st('紙で届いた請求書です','郵便や手渡しで届いた紙は、データで残す決まりの対象ではありません。',P.env,'郵便'),
+   st('紙のまま、いつもどおり綴じておきます','これで大丈夫です。7年間残します。',P.file,'紙の書類',{last:1,mayou:['freeeに写真で入れてもOK','スマホで撮ってファイルボックスに入れると、記帳が早くなります。紙を捨ててよいかは、決まりがあるのでnotteにご相談ください。']})],
+  ex:[st('紙で届いた請求書です','郵便や手渡しで届いた紙は、データで残す決まりの対象ではありません。',P.env,'郵便'),
+   st('紙のまま、いつもどおり綴じておきます','これで大丈夫です。7年間残します。',P.file,'紙の書類',{last:1,mayou:['同じ請求書がPDFでも届いたら','紙を正式なものと取引先と決めていれば、紙だけで足ります。']})]
+ }
+};
+const CASE={mail:{n:'メールでPDFが届いた'},shop:{n:'ネットで買った',s:'領収書をダウンロード'},sent:{n:'自分がPDFで送った'},paper:{n:'紙で届いた'}};
+const METH={fr:{n:'freee',s:'おすすめ'},ex:{n:'パソコンのフォルダ'}};
+const $=id=>document.getElementById(id);
+let cs='mail',meth='fr',step=0,fin=false,steps=[];
+function build(){steps=FLOWS[cs][meth]}
+function drawTabs(){
+ $('cases').innerHTML=Object.entries(CASE).map(([k,v])=>`<button class="tab" data-c="${k}" aria-pressed="${k===cs}">${v.n}${v.s?`<small>${v.s}</small>`:''}</button>`).join('');
+ $('meths').innerHTML=Object.entries(METH).map(([k,v])=>`<button class="tab" data-m="${k}" aria-pressed="${k===meth}">${v.n}${v.s?`<small>${v.s}</small>`:''}</button>`).join('');
+}
+/* アドレス欄は本物のドメイン風に（見本。実際のURLの細部とは違います）。メール・フォルダ・紙は今の表示のまま */
+const URL_OF=u=>u==='freee会計'?'https://secure.freee.co.jp/':u.startsWith('freee会計')?'https://secure.freee.co.jp/receipts':u;
+const wrapS=h=>/fr-wrap|ex-wrap/.test(h)?`<div style="margin:-16px">${h}</div>`:h;
+function draw(){
+ const s=steps[step];
+ $('sys').textContent=CASE[cs].n+'　｜　'+METH[meth].n;
+ $('scr').innerHTML=`<div class="addr"><span>🔒</span><b>${URL_OF(s.url)}</b></div><div class="pg">${wrapS(s.scr(!fin))}</div>`+(fin?`<div class="done"><b style="font-size:20px">保存の手順はここまでです</b><span style="color:#62777e;font-size:14px">${cs==='paper'?'紙は紙のままで大丈夫です':'データは7年間、消さずに残します'}</span><span><span class="sb" id="again" style="cursor:pointer">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${steps.length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}<div class="press">${fin?'おつかれさまでした':'画面の「ここを押す」を押してください'}</div>`;
+ $('dots').innerHTML=steps.map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=steps.map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps.length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+const dlg=$('mdlg');
+const openD=(id,l)=>{$('mdlgB').innerHTML=$(id).innerHTML;$('mdlgL').textContent=l;dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
+const closeD=()=>{dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]'),m=e.target.closest('[data-m]'),i=e.target.closest('[data-i]'),d=e.target.closest('[data-d]');
+ if(c){cs=c.dataset.c;step=0;fin=false;build();drawTabs();draw()}
+ if(m){meth=m.dataset.m;step=0;fin=false;build();drawTabs();draw()}
+ if(i){step=+i.dataset.i;fin=false;draw()}
+ if(d)openD(d.dataset.d,d.dataset.l);
+});
+$('mdlgX').onclick=closeD;$('mdlgOk').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+build();drawTabs();draw();
+}
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

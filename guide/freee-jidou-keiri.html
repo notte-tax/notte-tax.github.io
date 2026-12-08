@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>freee 自動で経理ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for clients who keep their own books in freee
+   IDEA the HP "TRY IT" section: pick the kind of statement line, then press through the real 自動で経理 screens
+   PICTURE a browser (or phone) drawn like freee's 自動で経理: statement on the left, freee's guess on the right, one orange spot to press
+   COLOUR same as the freee upload guide: teal-washed ground, ink #0C2E38, notte teal #1CAAC3; orange only for "press here"; amber for 要確認
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (tabs + screen + step card), step list, then 3 迷いやすい cards, then first-time setup, link to the upload guide, sources */
+
+
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6}
+.scr.phone{max-width:340px;margin:0 auto;border-radius:26px;border:8px solid #1d2428}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sbar{display:flex;justify-content:space-between;padding:6px 16px 2px;font-size:11px;font-weight:700;color:#1f2d33;background:#fff}
+.pg{padding:16px;min-height:380px;position:relative}
+.phone .pg{min-height:470px;padding:12px}
+/* freee-like app look */
+.fh{background:#2864f0;color:#fff;margin:-12px -12px 12px;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fh small{font-weight:400;font-size:11px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{border:1px solid #dbe3f0;border-radius:10px;padding:12px 10px;text-align:center;background:#fff;font-weight:700;color:#1f3b78}
+.tile i{display:block;font-style:normal;font-size:20px;line-height:1.2;margin-bottom:4px;color:#2864f0}
+.tile small{display:block;font-weight:400;color:#62777e;font-size:11px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e3e8ef;background:#fff;font-size:11px;text-align:center;color:#62777e}
+.tabbar span{padding:7px 2px}.tabbar span.on{color:#2864f0;font-weight:700}
+.cam{background:#1b1f23;margin:-12px;min-height:494px;position:relative;color:#fff}
+.cam .top{display:flex;justify-content:space-between;padding:10px 14px;font-size:11px;opacity:.85}
+.rcpt{position:absolute;left:50%;top:64px;transform:translateX(-50%) rotate(-2deg);width:150px;background:#fdfdf8;color:#333;font-size:9px;line-height:1.5;padding:12px 10px;box-shadow:0 4px 14px rgba(0,0,0,.4);font-family:monospace}
+.rcpt b{display:block;text-align:center;font-size:11px;margin-bottom:4px}
+.rcpt .tt{border-top:1px dashed #999;margin-top:6px;padding-top:4px;font-weight:700;display:flex;justify-content:space-between}
+.guide{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:186px;height:250px;border:2px solid #4aa3ff;border-radius:6px}
+.cbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 22px}
+.shut{width:58px;height:58px;border-radius:50%;background:#fff;border:5px solid #9aa3ab;display:block}
+.cnt{width:42px;height:42px;border-radius:6px;background:#fdfdf8;color:#333;display:grid;place-items:center;font-weight:900;font-size:15px}
+.up{background:#2864f0;color:#fff;border-radius:6px;padding:6px 12px;font-weight:700;font-size:12px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.sheet>div{background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px 14px 20px}
+.sheet p{margin:0 0 10px;font-weight:700;text-align:center}
+.opt{display:block;border:1px solid #dbe3f0;border-radius:8px;padding:9px 10px;margin-top:8px;text-align:center;color:#1f3b78;font-weight:700}
+.opt small{display:block;color:#62777e;font-weight:400;font-size:11px}
+.fbtabs{display:flex;gap:4px;margin-bottom:8px}.fbtabs span{border:1px solid #dbe3f0;border-radius:99px;padding:2px 10px;font-size:11px}.fbtabs span.on{background:#2864f0;color:#fff;border-color:#2864f0}
+.fitem{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e9eef4;padding:8px 2px}
+.thumb{flex:none;width:34px;height:42px;border-radius:3px;background:#f3f1e8;border:1px solid #ddd;display:grid;place-items:center;font-size:9px;color:#8a7f5a;font-weight:700}
+.thumb.pdf{background:#fdeaea;color:#c0392b;border-color:#f0c4c4}
+.fitem div{flex:1}.fitem small{display:block;color:#62777e;font-size:11px}
+.st{font-size:10px;border-radius:3px;padding:0 6px;background:#fff3d6;color:#8a5a00;white-space:nowrap}
+.new{font-size:10px;border-radius:3px;padding:0 6px;background:#2864f0;color:#fff;margin-left:4px}
+/* freee web look */
+.web{display:grid;grid-template-columns:118px minmax(0,1fr);margin:-16px;min-height:412px}
+.side{background:#16244a;color:#c9d3ea;font-size:12px;padding:10px 0}
+.side b{display:block;color:#fff;padding:2px 12px 10px;font-size:13px}
+.side span{display:block;padding:5px 12px}.side span.sub{padding-left:22px;font-size:11.5px}.side span.on{background:#2864f0;color:#fff}
+.main{padding:14px;position:relative}
+.wtitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15px;border-bottom:1px solid #e3e8ef;padding-bottom:8px;margin-bottom:10px}
+.wb{display:inline-block;border:1px solid #2864f0;color:#2864f0;border-radius:5px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff}
+.wb.f{background:#2864f0;color:#fff}
+.drop{border:2px dashed #b8c7e6;border-radius:8px;padding:14px;text-align:center;color:#62777e;font-size:12px;margin-bottom:10px}
+.modal{position:absolute;inset:0;background:rgba(20,30,50,.45);display:grid;place-items:center;padding:12px}
+.modal>div{background:#fff;border-radius:10px;padding:16px;width:100%;max-width:380px}
+.modal b.t{display:block;margin-bottom:8px}
+.addrbox{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#f7f9fc;font-size:12px;overflow-wrap:anywhere;margin:6px 0 10px;color:#4c6168}
+.chk{display:flex;gap:8px;align-items:center;padding:5px 0}
+.chk i{flex:none;width:16px;height:16px;border:1.5px solid #62777e;border-radius:3px;display:inline-block}
+.chk i.on{background:#2864f0;border-color:#2864f0}
+.memo{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#fbfdfd;margin:4px 0 10px 24px}
+/* mail look (generic) */
+.mh{background:#f1f3f4;margin:-16px -16px 12px;padding:9px 14px;display:flex;justify-content:space-between;font-weight:700;color:#3c4043}
+.mail{border:1px solid #e3e8ef;border-radius:8px;padding:10px 12px}
+.mail .from{font-size:12px;color:#5f6368}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid #dadce0;border-radius:6px;padding:6px 10px;margin:10px 0;font-size:12px}
+.mbtns{display:flex;gap:8px;margin-top:6px}
+.mb{border:1px solid #dadce0;border-radius:99px;padding:4px 14px;font-size:12px;color:#3c4043}
+.mb.s{background:#0b57d0;color:#fff;border-color:#0b57d0}
+.mf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:12px}
+.mf span:nth-child(odd){color:#5f6368}
+.mf .in{border-bottom:1px solid #dadce0;padding:3px 4px;overflow-wrap:anywhere}
+.picker{border:1px solid #c7ced6;border-radius:8px;overflow:hidden}
+.picker .ph{background:#eceff2;padding:6px 10px;font-size:12px;font-weight:700}
+.picker .row{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px;border-top:1px solid #eef1f4}
+.picker .row.sel{background:#dce8ff}
+/* press here */
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:3px;border-radius:6px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:4px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:3;font-style:normal;letter-spacing:0}
+.shut[data-hot],.cnt[data-hot]{border-radius:50%}.cnt[data-hot]{border-radius:6px}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px;z-index:5}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700;cursor:pointer}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.chk2{margin-top:10px;border:1.5px dashed var(--amb);color:var(--amb);border-radius:10px;padding:8px 12px;font-size:13px}
+.chk2::before{content:"要確認（notte社内） ";font-weight:700}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.kcard td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.kcard td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink)}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover small{color:#fff}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}
+#dlg{border:none;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;color:var(--deep)}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 22px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block;color:var(--deep);margin-bottom:2px}
+.src{font-size:13px;color:var(--sub);padding-left:18px}.src a{color:var(--deep)}
+.ff{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0;font-size:12px;border-top:1px solid #e9eef4}
+.ff>span{padding:6px 4px;border-bottom:1px solid #e9eef4}.ff>span:nth-child(odd){color:#62777e}
+.ff b{font-weight:700;color:#1f2d33}
+.gs{font-size:10px;background:#e6efff;color:#2864f0;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid #2864f0;border-radius:5px;overflow:hidden;font-size:11px}.seg i{font-style:normal;padding:1px 10px;color:#2864f0}.seg i.on{background:#2864f0;color:#fff}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid #dbe3f0;margin-bottom:10px}.dtabs span{padding:4px 12px;font-size:12px;color:#62777e}.dtabs span.on{color:#2864f0;border-bottom:2px solid #2864f0;font-weight:700}
+.st.ok{background:#e3f5ea;color:#1b7a43}
+.course{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:720px}
+.cbtn{all:unset;cursor:pointer;box-sizing:border-box;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.cbtn b{font-size:16px}.cbtn small{color:var(--sub);font-size:13px}
+.cbtn[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;background:var(--tint)}
+.cbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.pickrow>span{width:100%}.web{grid-template-columns:86px minmax(0,1fr)}.side{font-size:10.5px}.side span.sub{padding-left:14px;font-size:10px}}
+/* 自動で経理 (web) */
+.acc{border:1px solid #dbe3f0;border-radius:8px;overflow:hidden;margin-top:12px}
+.acc div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #e9eef4;font-size:12.5px}
+.acc div:first-child{border-top:0;background:#f5f7fb;font-weight:700;color:#62777e;font-size:11px}
+.cnum{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:#ff8a1f;color:#fff;font-weight:700;font-size:12px}
+.ar{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);border:1px solid #e3e8ef;border-radius:7px;margin-bottom:8px;background:#fff}
+.al{padding:8px 9px;border-right:1px solid #e3e8ef;display:flex;flex-direction:column;gap:1px}
+.al .ad{font-size:10.5px;color:#62777e}
+.al b{font-size:11.5px;overflow-wrap:anywhere;font-weight:700}
+.amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.out{color:#d23b3b}.amt.in{color:#2864f0}
+.aright{padding:7px 9px;display:flex;flex-direction:column;gap:3px;font-size:11.5px;position:relative}
+.kind{align-self:flex-start;font-size:10px;font-weight:700;border-radius:3px;padding:0 6px;background:#eef3ff;color:#2864f0}
+.fl{display:flex;gap:6px;justify-content:space-between;border-bottom:1px solid #f0f3f7;padding:1px 0}
+.fl span:first-child{color:#62777e;white-space:nowrap}.fl b{font-weight:700;text-align:right}
+.fl b.empty{color:#b0bac2;font-weight:400}
+.abtn{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.abtn .wb{padding:2px 10px;font-size:11px}
+.ftop{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px}
+.ftop span{border:1px solid #dbe3f0;border-radius:4px;padding:1px 8px;background:#fff}
+.ftop span.on{border-color:#2864f0;color:#2864f0;font-weight:700}
+.dmod{position:absolute;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:hidden}
+.dmod>div{background:#fff;border-radius:10px;padding:12px 14px;width:100%;max-width:440px}
+.dhead{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#62777e;border-bottom:1px solid #e9eef4;padding-bottom:6px;margin-bottom:8px}
+.dhead b{color:#1f2d33}
+.dt{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:10px}
+.dt span{padding:4px 8px;font-size:11px;color:#62777e;border:1px solid #dbe3f0;border-radius:5px}
+.dt span.on{color:#fff;background:#2864f0;border-color:#2864f0;font-weight:700}
+.sel{border:1px solid #b9c9ce;border-radius:4px;padding:1px 8px;background:#fff;display:inline-block}
+.fileadd{display:flex;gap:8px;align-items:center;border:1px dashed #b8c7e6;border-radius:6px;padding:6px 8px;margin:8px 0;font-size:11.5px;color:#2864f0;font-weight:700}
+.fileadd.has{border-style:solid;color:#1f2d33;font-weight:400}
+.alert{font-size:11px;font-weight:700;border-radius:4px;padding:3px 8px;display:inline-block}
+.alert.ng{background:#fff0f0;color:#c0392b}.alert.ok{background:#e3f5ea;color:#1b7a43}
+.cand{display:flex;gap:8px;align-items:center;border:1px solid #e3e8ef;border-radius:6px;padding:6px 8px;font-size:11.5px;margin-bottom:6px}
+.cand i{flex:none;width:14px;height:14px;border:1.5px solid #62777e;border-radius:3px}.cand i.on{background:#2864f0;border-color:#2864f0}
+.cand div{flex:1}.cand small{display:block;color:#62777e;font-size:10.5px}
+.toast{background:#1b7a43;color:#fff;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
+/* 自動で経理 (phone) */
+.todo{border:1px solid #dbe3f0;border-radius:10px;padding:10px;margin-top:10px;background:#fff}
+.todo b{display:block;font-size:12px;color:#62777e;margin-bottom:6px}
+.todo span{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-top:1px solid #eef1f4;font-weight:700;color:#1f3b78}
+.mcard{border:1px solid #dbe3f0;border-radius:12px;padding:12px;background:#fff;box-shadow:0 2px 8px rgba(30,60,120,.08)}
+.mcard .mode{font-size:11px;font-weight:700;color:#2864f0;border:1px solid #2864f0;border-radius:99px;padding:1px 10px;display:inline-block}
+.mcard .big{font-size:22px;font-weight:900;color:#d23b3b;margin:6px 0 2px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #eef1f4;font-size:12.5px}
+.prow span:first-child{color:#62777e}
+.sw{width:34px;height:20px;border-radius:99px;background:#2864f0;position:relative;flex:none}.sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.swipe{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#62777e;margin:8px 2px}
+.pbtn{display:block;text-align:center;background:#2864f0;color:#fff;border-radius:8px;padding:9px;font-weight:700;margin-top:10px}
+.ptag{display:block;text-align:center;border:1px solid #2864f0;color:#2864f0;border-radius:8px;padding:7px;font-weight:700;margin-top:8px;font-size:12.5px}
+.judge{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+.judge th,.judge td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.judge th{font-size:12.5px;color:var(--sub)}
+.judge td:first-child{font-weight:700;width:38%}
+.scroll{overflow-x:auto}
+a.mlink{text-decoration:none}
+@media(max-width:600px){.ar{grid-template-columns:minmax(0,1fr)}.al{border-right:0;border-bottom:1px solid #e3e8ef;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:baseline}.judge td:first-child{width:auto}}
+/* v2: 実画面（FR_01 ホーム・FR_02 自動で経理）に寄せる */
+.web{grid-template-columns:112px minmax(0,1fr);background:#fff}
+.side{background:#f3f6fa;color:#2b3a40;border-right:1px solid #e1e7ee;font-size:11px;padding:8px 0}
+.side .logo{display:flex;align-items:baseline;gap:3px;padding:2px 10px 10px;color:#2864f0}
+.side .logo i{font-weight:900;font-size:14px;letter-spacing:.3px}
+.side .logo small{color:#2b3a40;font-size:10px}
+.side span{display:flex;justify-content:space-between;padding:5px 10px;color:#2b3a40}
+.side span:not(.logo):not(.home)::after{content:"›";color:#8a99a0}
+.side em{display:block;font-style:normal;font-size:9.5px;color:#7a8a90;padding:8px 10px 2px;border-top:1px solid #e1e7ee;margin-top:4px}
+.side span.on{background:#dfe8f6;border-radius:6px;margin:0 4px;padding:5px 6px;color:#1f2d33;font-weight:700}
+.main{padding:12px}
+.topb{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;background:#eef3fa;margin:-12px -12px 10px;padding:5px 12px;font-size:10px;color:#2b3a40}
+.ptitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ptitle b{font-size:14.5px}
+.seg{display:inline-flex;border:1px solid #2864f0;border-radius:4px;overflow:hidden;font-size:10px}
+.seg span{padding:1px 7px;color:#2864f0;font-weight:700}.seg span.on{background:#2864f0;color:#fff}
+.rulebtn{margin-left:auto;border:1px solid #9aa9b0;border-radius:5px;padding:2px 8px;font-size:10px;background:#fff;font-weight:700}
+.jt{border:1px solid #e1e7ee;font-size:11px}
+.jh,.jr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.jh{background:#f3f4f6;font-weight:700;font-size:9.5px;color:#4c5a60}
+.jh span{padding:4px 8px}
+.jr{border-top:1px solid #e1e7ee}
+.jl{background:#fdeee8;padding:7px 8px;display:flex;flex-direction:column;gap:1px}
+.jl .top{display:flex;gap:6px;align-items:center;font-size:10.5px}
+.jl .top .amt{margin-left:auto;font-size:12px}
+.mi{border:1px solid #d23b3b;color:#d23b3b;border-radius:3px;font-size:9px;padding:0 4px;white-space:nowrap;line-height:1.5}
+.jl small{color:#6b7a80;font-size:9.5px;margin-top:2px}
+.jl b{font-weight:400;font-size:11px;overflow-wrap:anywhere}
+.amt.out{color:#d23b3b}.amt.in{color:#1f2d33}
+.jrt{padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.jrt .lab{font-size:9.5px;color:#4c5a60}
+.ins{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.inp{border:1px solid #c5ced4;border-radius:4px;padding:1px 6px;background:#fff;font-size:10.5px;min-width:6em;color:#1f2d33}
+.inp.ph{color:#9aa5ab}
+.inp.sl{min-width:7em}.inp.sl::after{content:"  ⇕";color:#8a99a0;font-size:9px}
+.tq{font-size:10px;display:inline-flex;gap:3px;align-items:center}.tq i{width:10px;height:10px;border:1px solid #62777e;border-radius:2px;display:inline-block}
+.warn{font-size:9.5px;color:#4c5a60}
+.jbtn{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.bd{border:1px solid #c5ced4;border-radius:4px;padding:1px 10px;font-size:10px;background:#fff;font-weight:700}
+.br{background:#2864f0;color:#fff;border-radius:4px;padding:1px 14px;font-size:10px;font-weight:700}
+.br.dis{background:#9db5ec}
+.bv{background:#2864f0;color:#fff;border-radius:4px;padding:1px 4px;font-size:9px}
+.pv{margin-top:8px;border-top:1px solid #e1e7ee;padding-top:5px;font-size:10px;color:#4c5a60;font-weight:700}
+.hm{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px}
+.sync{font-size:9.5px;color:#4c5a60;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sync .br{padding:4px 8px}
+.kz{border:1px solid #e1e7ee;border-radius:8px;padding:8px;margin-bottom:8px}
+.kz>b{display:block;font-size:12px}
+.kz .tot{text-align:right;font-weight:700;font-size:14px;margin:2px 0 4px}
+.ka{border:1px solid #e1e7ee;border-radius:6px;padding:6px 7px;font-size:9.5px;margin-top:4px}
+.ka .an{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.ka .an u{color:#2864f0;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{background:#c97a1e;color:#fff;font-weight:700;border-radius:3px;padding:0 5px;font-size:11px}
+.ka .bal{text-align:right;color:#4c5a60;margin-top:2px}.ka .bal b{color:#1f2d33}
+.yr{font-weight:700;font-size:12px;margin-bottom:6px}
+.yk{background:#f3f4f6;border-radius:8px;padding:6px}
+.yi{background:#fff;border:1px solid #e1e7ee;border-radius:6px;padding:7px 8px;display:flex;align-items:center;gap:5px;font-size:10px;flex-wrap:wrap}
+.yi .tg{background:#2864f0;color:#fff;font-size:9px;border-radius:3px;padding:0 5px;white-space:nowrap}
+.yi .n{color:#c97a1e;font-weight:900;font-size:14px}
+.yi .ch{margin-left:auto;font-weight:700}
+.toast{background:#e3f5ea;color:#1b7a43;font-size:11px;padding:4px 8px}
+@media(max-width:600px){.web{grid-template-columns:78px minmax(0,1fr)}.side{font-size:9.5px}.side span{padding:4px 6px}.side em{padding:6px 6px 2px}.jh span:last-child{display:none}.jh,.jr{grid-template-columns:minmax(0,1fr)}.hm{grid-template-columns:minmax(0,1fr)}.rulebtn{margin-left:0}}
+/* v3: 本物UI指定書（2026-12-05）に寄せる。白地・細いグレー罫線・12px前後・影なし */
+.scr .pg{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;font-size:12px;color:#323a45}
+.addr b{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+.web{min-height:400px}
+.side{background:#fff;border-right:1px solid #e3e6ea;color:#323a45}
+.side .logo{border-bottom:1px solid #eef0f3;margin-bottom:4px}
+.side span.on{background:#e8f0fe;color:#2864f0;border-radius:4px}
+.topb{background:#fff;border-bottom:1px solid #e3e6ea;color:#5d6873}
+.ptitle b{font-size:14px;color:#323a45}
+.rulebtn{border-color:#c9cfd6;border-radius:4px;font-weight:400;color:#323a45}
+.jt{border-color:#dfe3e8;border-radius:0}
+.jh{background:#f5f6f8;color:#5d6873;border-bottom:1px solid #dfe3e8}
+.jr{border-top:1px solid #dfe3e8}
+.jl{background:#fdf1ea;border-right:1px solid #e8ddd5}
+.jl.in{background:#e9f3fb;border-right-color:#d3e2ee}
+.jl .cb{flex:none;width:11px;height:11px;border:1px solid #9aa4ae;border-radius:2px;background:#fff;display:inline-block}
+.mi{border-color:#e0383e;color:#e0383e;background:#fff;border-radius:2px}
+.amt.out{color:#323a45}.amt.in{color:#323a45}
+.jrt .lab{font-weight:700;color:#323a45;font-size:10px}
+.inp{border-color:#c9cfd6;border-radius:4px;padding:2px 6px}
+.inp.sl::after{content:" ▾";color:#7a848e}
+.yel{color:#e5a100;font-size:10px;margin-right:2px}
+.bd{border-color:#c9cfd6;border-radius:4px;font-weight:400;color:#323a45}
+.br,.bv{border-radius:4px}
+.pvt{width:100%;border-collapse:collapse;margin-top:4px;font-size:10px;font-weight:400;color:#323a45}
+.pvt th{background:#f5f6f8;border:1px solid #dfe3e8;padding:2px 6px;text-align:left;font-weight:700;color:#5d6873}
+.pvt td{border:1px solid #dfe3e8;padding:2px 6px}
+.pvt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.kz,.ka,.yi{border-radius:4px;border-color:#dfe3e8}
+.yk{border-radius:4px;background:#f5f6f8}
+.dmod{background:rgba(30,40,55,.35)}
+.dmod>div{border-radius:4px;box-shadow:none;border:1px solid #dfe3e8}
+.dt span{border-radius:4px}
+.ff{border-top-color:#dfe3e8}.ff>span{border-bottom-color:#dfe3e8}
+.wb{border-radius:4px}
+.toast{border-radius:0}
+/* スマホアプリ：白地・青の主ボタン・下部タブ */
+.fh{background:#fff;color:#323a45;border-bottom:1px solid #e3e6ea;font-size:13px}
+.fh small{color:#7a848e;opacity:1}
+.fh span:first-child{color:#2864f0}
+.phone .pg{background:#fff}
+.todo,.mcard{border-radius:6px;box-shadow:none;border-color:#e3e6ea}
+.todo span{color:#323a45}
+.tabbar span::before{display:block;font-size:14px;line-height:1.1;content:"⌂"}
+.tabbar span:nth-child(2)::before{content:"≡"}.tabbar span:nth-child(3)::before{content:"▤"}.tabbar span:nth-child(4)::before{content:"…"}
+.pbtn{border-radius:6px}.ptag{border-radius:6px}
+.mcard .big{color:#323a45}
+</style>
+
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg-head"><span>どの処理を選ぶか</span><button class="btn" id="dlgX" aria-label="閉じる">閉じる ✕</button></div><div class="dlg-in">
+  <h2 id="dlgT">明細の種類ごとの選び方</h2>
+  <p class="lead">「自動で経理」では、明細ごとに処理の種類を選びます。たいていはfreeeが推測してくれるので、合っているかだけ確かめてください。</p>
+  <div class="scroll"><table class="judge">
+    <thead><tr><th>こんな明細</th><th>選ぶ処理</th></tr></thead>
+    <tbody>
+      <tr><td>経費の支払い（口座・カード）</td><td>「取引を登録」。勘定科目を確かめて登録します。</td></tr>
+      <tr><td>カード代金の引き落とし</td><td>「口座振替・カード引き落とし」。振替先はカードの口座です。経費として登録しないでください。</td></tr>
+      <tr><td>現金の引き出し・預け入れ</td><td>「口座振替・カード引き落とし」で、相手の口座を「現金」にします。</td></tr>
+      <tr><td>会社の口座どうしの移動</td><td>出金した側で「口座振替・カード引き落とし」。入金した側の明細は「無視」します。</td></tr>
+      <tr><td>請求書を出した売上の入金</td><td>「未決済取引の消込」。請求書の取引と結びつけます。</td></tr>
+      <tr><td>社長個人の支払いを会社の口座・カードで払った</td><td>「登録」の横の「▼」→「プライベートな出金として処理」。役員貸付金になるので、notteにもひとことお知らせください。</td></tr>
+      <tr><td>何の入出金か分からない</td><td>登録も無視もせず、そのまま残してください。notteが確認します。</td></tr>
+    </tbody>
+  </table></div>
+  <div style="display:flex;justify-content:center;margin-top:18px"><button class="btn pri" id="dlgOk">わかった、体験に戻る</button></div>
+</div></dialog>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>口座とカードの明細を、freeeの「自動で経理」で帳簿に登録する方法</h1>
+  <p class="lead">会社の口座やカードをfreeeにつなぐと、入出金の明細が自動で届きます。その明細を確かめて「登録」を押していくのが「自動で経理」です。自社で経理をされている会社向けのガイドです。明細の種類を選び、光っているところを押して進んでください。</p>
+  <div class="pick">
+    <div class="pickrow"><span>明細の種類</span><div class="pickrow" id="flows"></div></div>
+    <button class="mlink" id="dopen" type="button"><span class="mq">?</span><span class="mt"><b>どの処理を選べばいいか迷ったら</b><small>明細の種類ごとの選び方の早見表</small></span><span class="ma">›</span></button>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面</span><span id="sys"></span></div><div id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は実物に似せて作ったイメージです。社名・金額・口座名はすべて見本です。ボタンの名前や位置は、freeeの更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">迷いやすいところ</div>
+  <h2>登録する前に知っておいてほしい3つのこと</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　無視</div><h3>「無視」は、分からないときに押すボタンではありません</h3>
+      <p class="lead">無視した明細は帳簿に載らないので、freeeの残高と通帳の残高がずれます。使うのは、口座どうしの移動で入金した側の明細や、取り消された支払いなど、決まった場面だけです。</p>
+      <p class="note">分からない明細は、登録も無視もせずに残しておいてください。明細は消せないので、残しておいても困ることはありません。</p></div>
+    <div class="kcard"><div class="n">02　領収書との関係</div><h3>同じ支払いを2回登録しないように</h3>
+      <table><tr><td>口座・カード払い</td><td>「自動で経理」で明細から登録し、領収書は「ファイルを添付」でつなぎます。</td></tr><tr><td>現金払い</td><td>明細は来ないので、ファイルボックスの領収書から登録します。</td></tr></table>
+      <p class="note">ファイルボックスから取引を登録した支払いが、あとで明細としても届くことがあります。そのときは、明細の右に「既存取引と重複」の推測が出ます。内容を見て「登録」を押すと、二重にならずに済みます。</p>
+      <div class="chk2">口座・カード払いの領収書の扱い（明細に添付してもらうか、上げるだけにしてもらうか）を、書類アップロードガイドの「登録まで」コースとそろえて決めます。いまは両方のガイドで「明細に添付」の前提で書いています。</div></div>
+    <div class="kcard"><div class="n">03　自動登録ルール</div><h3>毎月同じ支払いは、ルールにすると楽になります</h3>
+      <table><tr><td>推測する</td><td>勘定科目などを入れてくれます。確かめてから「登録」を押します。</td></tr><tr><td>登録する</td><td>確かめずに、自動で登録までします。</td></tr></table>
+      <p class="note">はじめは「推測する」にしておくと、間違いに気づけます。家賃や電気代など、毎月同じ内容のものから作るのがおすすめです。</p>
+      <div class="chk2">「登録する」ルールを顧問先に作ってもらってよいか（notteで作るか）を決めます。</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">はじめに一度だけ</div>
+  <h2>最初にご準備いただくこと</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">口座とカード</div><h3>会社の口座・カードをfreeeにつなぐ</h3><p class="lead">つないだ口座とカードは、ホーム画面に一覧で出ます。口座名の右のオレンジの数字が、まだ処理していない明細の数です。つなぎ方はnotteと一緒に設定します。</p>
+      <div class="chk2">連携の設定をnotteが代わりに行うか、画面共有で一緒に行うかを決めて書き換えます。</div></div>
+    <div class="kcard"><div class="n">ペース</div><h3>月に一度は、オレンジの数字を0にする</h3><p class="lead">ためると思い出せない明細が増えます。週に一度など、決まった日に処理すると楽です。月末の締めの日までに処理が終わっていると、notteの確認が早く進みます。</p>
+      <div class="chk2">締めの日（毎月何日までに処理してもらうか）を決めて書き換えます。</div></div>
+    <div class="kcard"><div class="n">請求書</div><h3>売上の請求書は、先にfreeeで作る</h3><p class="lead">請求書をfreeeで作ると、売掛金の取引ができます。入金の明細が届くと、freeeがその取引と結びつけてくれます。</p>
+      <div class="chk2">請求書をfreee以外で作っている顧問先の入金をどう登録してもらうか（売上として直接登録するか）を決めて書き換えます。</div></div>
+  </div>
+  <a class="mlink" style="margin-top:28px" href="freee-upload.html#toroku"><span class="mq">→</span><span class="mt"><b>領収書の上げ方は、こちらのガイドで</b><small>freee 書類アップロードガイド（「登録まで」コース）</small></span><span class="ma">›</span></a>
+  <div class="chk2" style="max-width:560px">顧問先にお送りするときは、このリンクを公開用のアドレスに差し替えます。</div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月5日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/115005326706">freee 「自動で経理」</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/12750920357657">freee データ連携（同期）して「自動で経理」を使いましょう</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203317600">freee 未決済取引の決済（消込）</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/202847670">freee クレジットカード利用時の処理を登録する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/360000956286">freee 【iOS】明細を取引として登録する（自動で経理）</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/204681124">freee 【Android】自動で経理の操作</a></li>
+  </ol>
+</div></section>
+<script>
+{
+const H=on=>on?' data-hot':'';
+const URL='secure.freee.co.jp/wallet_txns/stream';
+/* ---------- sample statement lines ---------- */
+const BANK=[
+ {acc:'サンプル銀行 普通',d:'2026-12-01',t:'ｶ)ｻﾝﾌﾟﾙﾃﾞﾝｷ',a:'−8,800',io:'out',k:'取引',f:[['勘定科目','水道光熱費'],['税区分','課対仕入10%'],['取引先','サンプル電気']]},
+ {acc:'サンプル銀行 普通',d:'2026-12-02',t:'ﾌﾘｺﾐ ｶ)ｻﾝﾌﾟﾙｼｮｳｼﾞ',a:'109,670',io:'in',k:'消込',f:[['未決済取引','売掛金　サンプル商事'],['金額','110,000円'],['差額','330円']]},
+ {acc:'サンプル銀行 普通',d:'2026-12-05',t:'ｶｰﾄﾞ ｻﾝﾌﾟﾙｶｰﾄﾞ',a:'−45,210',io:'out',k:'口座振替',f:[['振替先口座','サンプルカード']]}
+];
+const CARD=[
+ {acc:'サンプルカード',d:'2026-12-03',t:'ｻﾝﾌﾟﾙｼｮﾃﾝ',a:'−3,520',io:'out',k:'取引',f:[['勘定科目','新聞図書費'],['税区分','課対仕入10%'],['取引先','サンプル書店']]},
+ {acc:'サンプルカード',d:'2026-12-04',t:'ｻﾝﾌﾟﾙｾｷﾕ',a:'−5,480',io:'out',k:'取引',f:[['勘定科目','',1],['税区分','課対仕入10%'],['取引先','サンプル石油']]}
+];
+/* ---------- web parts (実画面 FR_01 / FR_02 に寄せた) ---------- */
+const side=a=>`<div class="side"><span class="logo"><i>freee</i><small>会計</small></span><span class="home${a==='home'?' on':''}">ホーム</span><em>経理</em><span>請求・入金</span><span>発注・経費・支払</span><em>会計</em><span class="${a==='tori'?'on':''}">取引入力</span><span>会計帳簿</span><span>分析・レポート</span><span>決算申告</span></div>`;
+const web=(a,inner)=>`<div class="web">${side(a)}<div class="main"><div class="topb"><span>2026-01-01 〜 2026-12-31</span><span>株式会社サンプル商事</span></div>${inner}</div></div>`;
+const row=(r,hot,on,fix)=>{
+ const v=i=>fix&&fix[i]!=null?fix[i]:(r.f[i]?r.f[i][1]:'');
+ let body,ok=true;
+ if(r.k==='取引'){const k=v(0);ok=!!k;
+  body=`<div class="ins"><span class="inp${k?'':' ph'}"${hot==='kamoku'?H(on):''}>${k?'<span class="yel">▲</span>'+k:'勘定科目'}</span><span class="tq"><i></i>適格</span><span class="inp sl">${v(1)}</span></div><div class="ins"><span class="inp${v(2)?'':' ph'}">${v(2)||'取引先・品目・部門・メモタグ'}</span><span class="inp ph">備考</span></div>`}
+ else if(r.k==='消込'){body=`<div class="ins"><span class="inp">${r.f[0][1]}</span><span class="inp">${r.f[1][1]}</span></div><span class="warn">差額 ${r.f[2][1]}</span>`}
+ else body=`<div class="ins"><span class="warn">振替先口座</span><span class="inp sl">${r.f[0][1]}</span></div>`;
+ return `<div class="jr"><div class="jl ${r.io}"><div class="top"><i class="cb"></i><span class="mi">未処理</span><span>${r.d}</span><span class="amt ${r.io}">${r.a}</span></div><small>${r.acc}</small><b>${r.t}</b></div><div class="jrt"${hot==='right'?H(on):''}><span class="lab">⊖ ${r.k==='取引'?'取引登録':r.k}</span>${body}${ok?'':'<span class="warn">⚠ 適切な取引内容が推測されませんでした</span>'}<div class="jbtn"><span class="bd"${hot==='det'?H(on):''}>詳細</span><span class="br${ok?'':' dis'}"${hot==='reg'?H(on):''}>登録</span><span class="bv">▾</span></div></div></div>`};
+const pvt=r=>{if(!r)return '';const n=r.a.replace('−','');const bank=r.acc.includes('カード')?'サンプルカード':'普通預金';
+ const [dr,cr]=r.k==='取引'?[r.f[0][1]||'（未選択）',bank]:r.k==='消込'?['普通預金','売掛金']:['サンプルカード','普通預金'];
+ const body=r.k==='消込'&&r.f[2]?`<tr><td>普通預金</td><td class="n">${n}</td><td>売掛金</td><td class="n">${r.f[1][1].replace('円','')}</td></tr><tr><td>支払手数料</td><td class="n">${r.f[2][1].replace('円','')}</td><td></td><td class="n"></td></tr>`:`<tr><td>${dr}</td><td class="n">${n}</td><td>${cr}</td><td class="n">${n}</td></tr>`;
+ return `<table class="pvt"><tr><th>借方勘定科目</th><th>借方金額</th><th>貸方勘定科目</th><th>貸方金額</th></tr>${body}</table>`};
+const list=(rows,acc,o={})=>web('tori',`<div class="ptitle"><b>✎ 自動で経理</b><span class="seg"><span class="on">個別入力</span><span>まとめて入力</span></span><span class="rulebtn">自動登録ルールの設定 ›</span></div>${o.toast?`<div class="toast">${o.toast}</div>`:''}<div class="jt"><div class="jh"><span>取引日・口座名・取引内容・金額</span><span>登録内容</span></div>${rows.map((r,i)=>row(r,i===(o.i||0)?o.hot:'',o.on,i===(o.i||0)?o.fix:null)).join('')}</div><div class="pv">⌄ 仕訳プレビュー${pvt(rows[o.i||0])}</div>`);
+const home=(on,which)=>web('home',`<div class="hm"><div><div class="sync"><span>最終同期日時<br>2026-12-05 08:30</span><span class="br">全口座を同期</span></div><div class="kz"><b>銀行口座</b><div class="tot">1,234,567 円</div><div class="ka"><div class="an"><u>サンプル銀行 普通</u><span class="cnt"${which==='bank'?H(on):''}>3</span></div><div class="bal">登録残高 <b>1,234,567</b> 円<br>同期残高 1,290,227 円</div></div></div><div class="kz"><b>クレジットカード</b><div class="ka"><div class="an"><u>サンプルカード</u><span class="cnt"${which==='card'?H(on):''}>2</span></div></div></div></div><div><div class="yr">やること</div><div class="yk"><div class="yi"><span class="tg">自動で経理</span><span class="n">5件</span><span>が登録待ちです</span><span class="ch">›</span></div></div></div></div>`);
+const TABS=['取引を登録','口座振替・カード引き落とし','未決済取引の消込','既存取引と重複として処理'];
+const chk=(lbl,c,hot,on)=>`<div class="chk"${hot?H(on):''}><i class="${c?'on':''}"></i>${lbl}</div>`;
+const modal=(r,tab,body,o)=>web('tori',`<div class="ptitle"><b>✎ 自動で経理</b></div><div class="dmod"><div><div class="dhead"><span>${r.d}　${r.t}</span><b class="amt ${r.io}">${r.a}</b></div><div class="dt">${TABS.map((t,i)=>`<span class="${i===tab?'on':''}"${o.hot==='tab'+i?H(o.on):''}>${t}</span>`).join('')}</div>${body}</div></div>`);
+const regBtn=(o,lbl='登録')=>`<div style="text-align:right;margin-top:8px"><span class="wb f"${o.hot==='reg'?H(o.on):''}>${lbl}</span></div>`;
+/* 取引を登録 tab */
+const dReg=(r,o)=>modal(r,0,`<div class="ff"><span>発生日</span><span><b>${r.d}</b></span><span>勘定科目</span><span><b>${o.kamoku||r.f[0][1]||'選択してください'}</b></span><span>税区分</span><span><b>課対仕入10%</b></span><span>取引先</span><span><b>${r.f[2]?r.f[2][1]:''}</b></span></div><div class="fileadd${o.file?' has':''}"${o.hot==='add'?H(o.on):''}>${o.file?'<span class="thumb pdf">PDF</span><span>領収書_サンプル書店_1203.pdf<br><small style="color:#62777e">添付済み</small></span>':'＋ ファイルを添付'}</div>${chk('自動登録ルールとして設定',o.rule,o.hot==='rule',o.on)}${regBtn(o)}`,o);
+const pickFile=(r,on)=>modal(r,0,`<div class="picker"><div class="ph">ファイルボックスから選ぶ</div><div class="row sel">📄 領収書_サンプル書店_1203.pdf<span class="st" style="margin-left:auto">未登録</span></div><div class="row">📄 請求書_サンプル通信_202611.pdf</div><div class="row">🖼 レシート_サンプル石油.jpg</div><div class="row" style="justify-content:flex-end;gap:8px"><span class="wb">キャンセル</span><span class="wb f"${H(on)}>添付</span></div></div><p style="font-size:11px;color:#62777e;margin:8px 0 0">新しいファイルを選ぶときは「ファイルをアップロード」</p>`,{});
+/* 口座振替 tab */
+const dFuri=(r,o)=>modal(r,1,`<div class="ff"><span>振替日</span><span><b>${r.d}</b></span><span>振替元口座</span><span><b>サンプル銀行 普通</b></span><span>振替先口座</span><span${o.hot==='to'?H(o.on):''}><span class="sel">${o.to?'サンプルカード':'選択してください'}</span></span><span>金額</span><span><b>45,210円</b></span><span>手数料</span><span><b>0円</b></span></div>${chk('自動登録ルールとして設定',o.rule,o.hot==='rule',o.on)}${regBtn(o)}`,o);
+/* 消込 tab */
+const dKeshi=(r,o)=>modal(r,2,`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span style="font-size:11.5px;font-weight:700">未決済取引を探す</span>${o.adj?'<span class="alert ok">金額が一致しています</span>':`<span class="alert ng"${o.hot==='adj'?H(o.on):''}>330円 不足　差額を調整</span>`}</div><div class="cand"${o.hot==='cand'?H(o.on):''}><i class="${o.picked?'on':''}"></i><div>サンプル商事　売掛金<small>請求書 No.1124　発生日 2026/11/30　110,000円</small></div></div><div class="cand"><i></i><div>サンプル工業　売掛金<small>請求書 No.1125　発生日 2026/11/30　55,000円</small></div></div>${o.adj?'<div class="ff"><span>差額</span><span><b>330円</b></span><span>勘定科目</span><span><b>支払手数料</b></span><span>税区分</span><span><b>課対仕入10%</b></span></div>':''}${regBtn(o)}`,o);
+/* ---------- phone (iOS app) ---------- */
+const pHome=on=>`<div class="fh"><span>freee会計</span><small>株式会社サンプル商事</small></div><div class="todo"><b>今日やること</b><span${H(on)}>未処理の明細処理<span class="cnum">5</span></span><span>未登録のファイル<span style="color:#62777e;font-weight:400">1</span></span></div><div class="tabbar"><span class="on">ホーム</span><span>取引</span><span>レポート</span><span>その他</span></div>`;
+const pCard=(o)=>`<div class="fh"><span>‹ 自動で経理</span><small>5件中 ${o.n||1}件目</small></div><div class="swipe"><span>‹ 前の明細</span><span${o.hot==='swipe'?H(o.on):''}>次の明細 ›</span></div><div class="mcard"><span class="mode">取引登録</span><div style="font-size:11px;color:#62777e;margin-top:8px">サンプルカード　2026/12/04</div><div style="font-weight:700">ｻﾝﾌﾟﾙｾｷﾕ</div><div class="big">−5,480円</div><div class="prow"${o.hot==='kamoku'?H(o.on):''}><span>勘定科目</span><b>${o.kamoku?'旅費交通費':'選択してください'}</b></div><div class="prow"><span>適格請求書等</span><span class="sw"></span></div><div class="prow"><span>任意項目を表示</span><span>›</span></div><span class="ptag"${o.hot==='att'?H(o.on):''}>${o.file?'✓ レシートを変更':'レシートを添付'}</span><span class="pbtn"${o.hot==='reg'?H(o.on):''}>登録</span></div>`;
+const pSheet=on=>`<div class="cam" style="background:#eef2f8">${''}<div class="sheet"><div><p>レシートを添付</p><span class="opt">カメラで撮る</span><span class="opt">アルバムから読み込む</span><span class="opt"${H(on)}>ファイルボックスから選ぶ<small>上げておいた写真・PDFから選びます</small></span></div></div></div>`;
+const pDone=on=>`<div class="fh"><span>‹ 自動で経理</span><small>残り 4件</small></div><div class="toast"${H(on)}>登録しました</div><div class="mcard"><span class="mode">取引登録</span><div style="font-size:11px;color:#62777e;margin-top:8px">サンプル銀行 普通　2026/12/01</div><div style="font-weight:700">ｶ)ｻﾝﾌﾟﾙﾃﾞﾝｷ</div><div class="big">−8,800円</div><div class="prow"><span>勘定科目</span><b>水道光熱費</b></div></div>`;
+/* ---------- flows ---------- */
+const S=(t,d,scr,extra={})=>Object.assign({t,d,scr,url:URL},extra);
+const bank1=BANK.slice(1),cardRest=CARD.slice(1);
+const KANREN='どの科目か分からないときは、登録せずにそのまま残してください。notteが確認します。';
+const FLOWS={
+ pay:{n:'経費の支払い',s:'口座から出金',sys:'freee会計（パソコン）',end:'明細が帳簿に登録されました',steps:[
+  S('ホームで、口座名の右のオレンジの数字を押します','まだ処理していない明細の数です。押すと、その口座の明細だけが並んだ「自動で経理」が開きます。右の「やること」の「自動で経理」や、左のメニューの「取引入力」→「自動で経理」からも開けます。',on=>home(on,'bank')),
+  S('左の明細と、右の推測を見比べます','左が通帳やカードの明細、右の「登録内容」がfreeeの推測です。赤い金額は出金です。推測が出ないときは、勘定科目が空のままになります。',on=>list(BANK,'bank',{hot:'right',on})),
+  S('勘定科目が違うときは、押して選び直します','推測が空のときや違うときは、ここを押して正しい科目を選びます。取引先も必要に応じて入れてください。',on=>list(BANK,'bank',{hot:'kamoku',on}),{mayou:['迷ったら残しておく',KANREN]}),
+  S('毎月同じ支払いなら「詳細」を押します','電気代や家賃のように毎月来る支払いは、ルールにしておくと次から科目が自動で入ります。',on=>list(BANK,'bank',{hot:'det',on})),
+  S('「自動登録ルールとして設定」にチェックを入れます','ルールの内容を確かめる画面が出ます。はじめは「推測する」を選んでおくと安心です。',on=>dReg(BANK[0],{hot:'rule',on})),
+  S('「登録」を押します','',on=>dReg(BANK[0],{rule:1,hot:'reg',on})),
+  S('一覧から消えれば、登録できています','処理した明細は一覧から消え、オレンジの数字が1つ減ります。',on=>list(bank1,'bank',{toast:'取引を登録しました',hot:'right',on}),{last:1})
+ ]},
+ card:{n:'カードの利用',s:'領収書もつなぐ',sys:'freee会計（パソコン）',end:'カードの明細に領収書をつないで登録しました',steps:[
+  S('ホームで、カードの右のオレンジの数字を押します','カードの利用明細は、カード会社から数日遅れて届きます。',on=>home(on,'card')),
+  S('推測を確かめて「詳細」を押します','領収書をつなぐときは、詳細の画面から行います。',on=>list(CARD,'card',{hot:'det',on})),
+  S('「＋ ファイルを添付」を押します','ファイルボックスに上げておいた領収書から選べます。',on=>dReg(CARD[0],{hot:'add',on}),{chk:'口座・カード払いの領収書を「明細に添付」してもらう前提です。決まったら書き換えます。'}),
+  S('その支払いの領収書を選んで「添付」','添付しても、日付や金額の自動読み取りはしません。金額が明細と合っているか、目で確かめてください。',pickFile.bind(null,CARD[0])),
+  S('「登録」を押します','領収書つきの取引になり、ファイルボックスの領収書は「登録済み」に移ります。',on=>dReg(CARD[0],{file:1,hot:'reg',on}),{mayou:['同じ領収書から、もう一度登録しない','明細から登録した支払いを、ファイルボックスの「取引登録」からも登録すると二重になります。']}),
+  S('一覧から消えれば完了です','',on=>list(cardRest,'card',{toast:'取引を登録しました',hot:'right',on}),{last:1})
+ ]},
+ hikiotoshi:{n:'カード代金の引き落とし',s:'口座振替',sys:'freee会計（パソコン）',end:'カード代金の引き落としを登録しました',steps:[
+  S('引き落としの明細で「詳細」を押します','銀行の明細に、カード会社の名前で出金が届きます。',on=>list(BANK.slice(2).concat(BANK.slice(0,2)),'bank',{hot:'det',on}),{mayou:['経費として登録しない','カードで使った分は、カードの明細ですでに経費になっています。引き落としも経費にすると二重になります。']}),
+  S('上のタブの「口座振替・カード引き落とし」を押します','銀行からカードへ、お金が移っただけという処理です。',on=>modal(BANK[2],0,'<div class="ff"><span>発生日</span><span><b>2026-12-05</b></span><span>勘定科目</span><span><b>選択してください</b></span></div><p style="font-size:11px;color:#62777e;margin:8px 0 0">このまま経費として登録しないでください</p>',{hot:'tab1',on})),
+  S('「振替先口座」で、カードの口座を選びます','振替元は引き落とされた銀行口座です。最初から入っています。',on=>dFuri(BANK[2],{hot:'to',on})),
+  S('毎月のことなので、ルールにしておきます','「自動登録ルールとして設定」にチェックを入れると、来月から振替先が自動で入ります。',on=>dFuri(BANK[2],{to:1,hot:'rule',on})),
+  S('「登録」を押します','',on=>dFuri(BANK[2],{to:1,rule:1,hot:'reg',on})),
+  S('一覧から消えれば完了です','',on=>list(BANK.slice(0,2),'bank',{toast:'口座振替を登録しました',hot:'right',on}),{last:1})
+ ]},
+ nyukin:{n:'売上の入金',s:'消込',sys:'freee会計（パソコン）',end:'入金を請求書の取引と結びつけました',steps:[
+  S('入金の明細の推測を確かめます','freeeで作った請求書の取引と、自動で結びつけようとしています。取引先と金額を見ます。',on=>list(BANK.slice(1).concat(BANK[0]),'bank',{hot:'right',on}),{chk:'請求書をfreee以外で作っている顧問先の入金は、このやり方では消し込めません。扱いを決めて書き換えます。'}),
+  S('金額が合わないので「詳細」を押します','振込手数料を引かれて入金されると、請求額より少なくなります。',on=>list(BANK.slice(1).concat(BANK[0]),'bank',{hot:'det',on})),
+  S('入金に当たる請求書にチェックを入れます','「未決済取引の消込」のタブで、候補が並びます。見つからないときは、上の条件を変えて探します。',on=>dKeshi(BANK[1],{hot:'cand',on})),
+  S('右上の「差額を調整」を押します','足りない分を、支払手数料などの科目で登録します。',on=>dKeshi(BANK[1],{picked:1,hot:'adj',on}),{mayou:['手数料以外の差額は、notteへ','源泉所得税が引かれている、一部だけ入金された、などのときは、登録せずにnotteにお知らせください。']}),
+  S('「金額が一致しています」を確かめて「登録」','不足や超過の表示が出ている間は、登録できません。',on=>dKeshi(BANK[1],{picked:1,adj:1,hot:'reg',on})),
+  S('一覧から消えれば完了です','請求書の取引が「決済済み」になります。',on=>list([BANK[0],BANK[2]],'bank',{toast:'消込を登録しました',hot:'right',on}),{last:1})
+ ]},
+ phone:{n:'スマホで登録',s:'iPhoneの例',sys:'freee会計アプリ（スマホ）',phone:1,end:'スマホで明細を登録しました',steps:[
+  S('ホームの「未処理の明細処理」を押します','「今日やること」の中にあります。',pHome,{chk:'Androidの入口の名前は、ヘルプに書かれていません。実機で確かめます。'}),
+  S('左右にスワイプして、登録する明細を出します','1件ずつカードのように表示されます。',on=>pCard({hot:'swipe',on})),
+  S('「勘定科目」を押して選びます','左上が「取引登録」になっていることも確かめます。',on=>pCard({n:2,hot:'kamoku',on}),{mayou:['迷ったら残しておく',KANREN]}),
+  S('「レシートを添付」を押します','',on=>pCard({n:2,kamoku:1,hot:'att',on})),
+  S('「ファイルボックスから選ぶ」','上げておいた領収書から選びます。その場で撮るなら「カメラで撮る」です。',pSheet),
+  S('「登録」を押します','',on=>pCard({n:2,kamoku:1,file:1,hot:'reg',on}),{mayou:['金額が合わない消込は、パソコンで','スマホでは、手数料などの差額がある消込は登録できません。パソコンのfreeeで行ってください。']}),
+  S('次の明細に進めば完了です','登録した明細は消え、次の明細が出ます。',pDone,{last:1})
+ ]}
+};
+const $=id=>document.getElementById(id);
+let flow=({'#card':'card','#hikiotoshi':'hikiotoshi','#nyukin':'nyukin','#phone':'phone'})[location.hash]||'pay',step=0,fin=false;
+const steps=()=>FLOWS[flow].steps;
+function drawTabs(){$('flows').innerHTML=Object.entries(FLOWS).map(([k,v])=>`<button class="tab" data-f="${k}" aria-pressed="${k===flow}">${v.n}<small>${v.s}</small></button>`).join('')}
+function draw(){
+ const F=FLOWS[flow],s=steps()[step];
+ $('sys').textContent=F.sys;
+ const top=F.phone?`<div class="sbar"><span>9:41</span><span>●●● 100%</span></div>`:`<div class="addr"><span>🔒</span><b>${s.url}</b></div>`;
+ $('scr').className='scr'+(F.phone?' phone':'');
+ $('scr').innerHTML=top+`<div class="pg">${s.scr(!fin)}</div>`+(fin?`<div class="done"><b style="font-size:20px">${F.end}</b><span style="color:#62777e;font-size:14px">ほかの明細も、同じように進めてください</span><span><span class="sb" id="again">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ const chk=s.chk?`<div class="chk2">${s.chk}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${steps().length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}${chk}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=steps().map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=steps().map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]'),c=e.target.closest('[data-i]');
+ if(f){flow=f.dataset.f;step=0;fin=false;drawTabs();draw()}
+ if(c){step=+c.dataset.i;fin=false;draw()}
+});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+drawTabs();draw();
+const d=$('dlg');const op=()=>{d.showModal?d.showModal():d.setAttribute('open','')};const cl=()=>{d.close?d.close():d.removeAttribute('open')};
+$('dopen').onclick=op;$('dlgX').onclick=cl;$('dlgOk').onclick=cl;d.addEventListener('click',e=>{if(e.target===d)cl()});
+}
+
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

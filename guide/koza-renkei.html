@@ -1,0 +1,603 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>口座連携のつなぎ直し</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+.scr.phone{max-width:340px;margin:0 auto;border-radius:26px;border:8px solid #1d2428}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sbar{display:flex;justify-content:space-between;padding:6px 16px 2px;font-size:11px;font-weight:700;color:#1f2d33;background:#fff}
+.pg{padding:16px;min-height:380px;position:relative}
+.phone .pg{min-height:470px;padding:12px}
+/* freee-like app look */
+.fh{background:#2864f0;color:#fff;margin:-12px -12px 12px;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fh small{font-weight:400;font-size:11px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{border:1px solid #dbe3f0;border-radius:10px;padding:12px 10px;text-align:center;background:#fff;font-weight:700;color:#1f3b78}
+.tile i{display:block;font-style:normal;font-size:20px;line-height:1.2;margin-bottom:4px;color:#2864f0}
+.tile small{display:block;font-weight:400;color:#62777e;font-size:11px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e3e8ef;background:#fff;font-size:11px;text-align:center;color:#62777e}
+.tabbar span{padding:7px 2px}.tabbar span.on{color:#2864f0;font-weight:700}
+.cam{background:#1b1f23;margin:-12px;min-height:494px;position:relative;color:#fff}
+.cam .top{display:flex;justify-content:space-between;padding:10px 14px;font-size:11px;opacity:.85}
+.rcpt{position:absolute;left:50%;top:64px;transform:translateX(-50%) rotate(-2deg);width:150px;background:#fdfdf8;color:#333;font-size:9px;line-height:1.5;padding:12px 10px;box-shadow:0 4px 14px rgba(0,0,0,.4);font-family:monospace}
+.rcpt b{display:block;text-align:center;font-size:11px;margin-bottom:4px}
+.rcpt .tt{border-top:1px dashed #999;margin-top:6px;padding-top:4px;font-weight:700;display:flex;justify-content:space-between}
+.guide{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:186px;height:250px;border:2px solid #4aa3ff;border-radius:6px}
+.cbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 22px}
+.shut{width:58px;height:58px;border-radius:50%;background:#fff;border:5px solid #9aa3ab;display:block}
+.cnt{width:42px;height:42px;border-radius:6px;background:#fdfdf8;color:#333;display:grid;place-items:center;font-weight:900;font-size:15px}
+.up{background:#2864f0;color:#fff;border-radius:6px;padding:6px 12px;font-weight:700;font-size:12px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.sheet>div{background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px 14px 20px}
+.sheet p{margin:0 0 10px;font-weight:700;text-align:center}
+.opt{display:block;border:1px solid #dbe3f0;border-radius:8px;padding:9px 10px;margin-top:8px;text-align:center;color:#1f3b78;font-weight:700}
+.opt small{display:block;color:#62777e;font-weight:400;font-size:11px}
+.fbtabs{display:flex;gap:4px;margin-bottom:8px}.fbtabs span{border:1px solid #dbe3f0;border-radius:99px;padding:2px 10px;font-size:11px}.fbtabs span.on{background:#2864f0;color:#fff;border-color:#2864f0}
+.fitem{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e9eef4;padding:8px 2px}
+.thumb{flex:none;width:34px;height:42px;border-radius:3px;background:#f3f1e8;border:1px solid #ddd;display:grid;place-items:center;font-size:9px;color:#8a7f5a;font-weight:700}
+.thumb.pdf{background:#fdeaea;color:#c0392b;border-color:#f0c4c4}
+.fitem div{flex:1}.fitem small{display:block;color:#62777e;font-size:11px}
+.st{font-size:10px;border-radius:3px;padding:0 6px;background:#fff3d6;color:#8a5a00;white-space:nowrap}
+.new{font-size:10px;border-radius:3px;padding:0 6px;background:#2864f0;color:#fff;margin-left:4px}
+/* freee web look */
+.web{display:grid;grid-template-columns:118px minmax(0,1fr);margin:-16px;min-height:412px}
+.side{background:#16244a;color:#c9d3ea;font-size:12px;padding:10px 0}
+.side b{display:block;color:#fff;padding:2px 12px 10px;font-size:13px}
+.side span{display:block;padding:5px 12px}.side span.sub{padding-left:22px;font-size:11.5px}.side span.on{background:#2864f0;color:#fff}
+.main{padding:14px;position:relative}
+.wtitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15px;border-bottom:1px solid #e3e8ef;padding-bottom:8px;margin-bottom:10px}
+.wb{display:inline-block;border:1px solid #2864f0;color:#2864f0;border-radius:5px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff}
+.wb.f{background:#2864f0;color:#fff}
+.drop{border:2px dashed #b8c7e6;border-radius:8px;padding:14px;text-align:center;color:#62777e;font-size:12px;margin-bottom:10px}
+.modal{position:absolute;inset:0;background:rgba(20,30,50,.45);display:grid;place-items:center;padding:12px}
+.modal>div{background:#fff;border-radius:10px;padding:16px;width:100%;max-width:380px}
+.modal b.t{display:block;margin-bottom:8px}
+.addrbox{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#f7f9fc;font-size:12px;overflow-wrap:anywhere;margin:6px 0 10px;color:#4c6168}
+.chk{display:flex;gap:8px;align-items:center;padding:5px 0}
+.chk i{flex:none;width:16px;height:16px;border:1.5px solid #62777e;border-radius:3px;display:inline-block}
+.chk i.on{background:#2864f0;border-color:#2864f0}
+.memo{border:1px solid #b9c9ce;border-radius:5px;padding:6px 9px;background:#fbfdfd;margin:4px 0 10px 24px}
+/* mail look (generic) */
+.mh{background:#f1f3f4;margin:-16px -16px 12px;padding:9px 14px;display:flex;justify-content:space-between;font-weight:700;color:#3c4043}
+.mail{border:1px solid #e3e8ef;border-radius:8px;padding:10px 12px}
+.mail .from{font-size:12px;color:#5f6368}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid #dadce0;border-radius:6px;padding:6px 10px;margin:10px 0;font-size:12px}
+.mbtns{display:flex;gap:8px;margin-top:6px}
+.mb{border:1px solid #dadce0;border-radius:99px;padding:4px 14px;font-size:12px;color:#3c4043}
+.mb.s{background:#0b57d0;color:#fff;border-color:#0b57d0}
+.mf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:12px}
+.mf span:nth-child(odd){color:#5f6368}
+.mf .in{border-bottom:1px solid #dadce0;padding:3px 4px;overflow-wrap:anywhere}
+.picker{border:1px solid #c7ced6;border-radius:8px;overflow:hidden}
+.picker .ph{background:#eceff2;padding:6px 10px;font-size:12px;font-weight:700}
+.picker .row{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px;border-top:1px solid #eef1f4}
+.picker .row.sel{background:#dce8ff}
+/* press here */
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:3px;border-radius:6px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:4px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:3;font-style:normal;letter-spacing:0}
+.shut[data-hot],.cnt[data-hot]{border-radius:50%}.cnt[data-hot]{border-radius:6px}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px;z-index:5}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700;cursor:pointer}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.chk2{margin-top:10px;border:1.5px dashed var(--amb);color:var(--amb);border-radius:10px;padding:8px 12px;font-size:13px}
+.chk2::before{content:"要確認（notte社内） ";font-weight:700}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.kcard td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.kcard td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink)}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover small{color:#fff}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}
+#dlg{border:none;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;color:var(--deep)}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 22px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block;color:var(--deep);margin-bottom:2px}
+.src{font-size:13px;color:var(--sub);padding-left:18px}.src a{color:var(--deep)}
+.ff{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0;font-size:12px;border-top:1px solid #e9eef4}
+.ff>span{padding:6px 4px;border-bottom:1px solid #e9eef4}.ff>span:nth-child(odd){color:#62777e}
+.ff b{font-weight:700;color:#1f2d33}
+.gs{font-size:10px;background:#e6efff;color:#2864f0;border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid #2864f0;border-radius:5px;overflow:hidden;font-size:11px}.seg i{font-style:normal;padding:1px 10px;color:#2864f0}.seg i.on{background:#2864f0;color:#fff}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid #dbe3f0;margin-bottom:10px}.dtabs span{padding:4px 12px;font-size:12px;color:#62777e}.dtabs span.on{color:#2864f0;border-bottom:2px solid #2864f0;font-weight:700}
+.st.ok{background:#e3f5ea;color:#1b7a43}
+.course{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:720px}
+.cbtn{all:unset;cursor:pointer;box-sizing:border-box;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.cbtn b{font-size:16px}.cbtn small{color:var(--sub);font-size:13px}
+.cbtn[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;background:var(--tint)}
+.cbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.pickrow>span{width:100%}.web{grid-template-columns:86px minmax(0,1fr)}.side{font-size:10.5px}.side span.sub{padding-left:14px;font-size:10px}}
+/* additions for the reconnect guide */
+.mfside{background:#1e3a5c}
+.side span.on{color:#fff;font-weight:700}
+.errbar{background:#fdecec;border:1px solid #f2b8b8;color:#b42318;border-radius:6px;padding:8px 10px;font-size:12px;font-weight:700;margin-bottom:10px;display:block}
+.okbar{background:#e3f5ea;border:1px solid #b6e2c6;color:#1b7a43;border-radius:6px;padding:8px 10px;font-size:12px;font-weight:700;margin-bottom:10px;display:block}
+.acct{border:1px solid #e3e8ef;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.acct b{display:block;font-size:13px}.acct small{color:#62777e}
+.acct .tog{display:inline-block;margin-top:4px;color:#2864f0;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th,.tbl td{border-bottom:1px solid #e9eef4;padding:6px 4px;text-align:left;vertical-align:middle}
+.tbl th{color:#62777e;font-weight:400;background:#f6f8fb}
+.tri{color:#d92d20;font-weight:900}
+.lnk{color:#2f6fd6;text-decoration:underline;display:inline-block}
+.bank{background:#f4f6f3;margin:-16px;min-height:412px}
+.bank .bh{background:#0b5f3a;color:#fff;padding:10px 14px;font-weight:700;font-size:13px}
+.bank .bb{max-width:330px;margin:18px auto;background:#fff;border:1px solid #d9e0d6;border-radius:8px;padding:14px}
+.fld{display:block;margin:6px 0 10px}.fld span{display:block;font-size:11px;color:#62777e}
+.fld i{display:block;font-style:normal;border:1px solid #c9d3d6;border-radius:4px;padding:5px 8px;background:#fbfcfc;letter-spacing:.08em}
+.gbtn{display:inline-block;background:#0b5f3a;color:#fff;border-radius:5px;padding:6px 18px;font-weight:700;font-size:12px}
+.bbtn{display:inline-block;background:#2864f0;color:#fff;border-radius:5px;padding:6px 18px;font-weight:700;font-size:12px}
+.mbtn{display:inline-block;background:#2f6fd6;color:#fff;border-radius:5px;padding:6px 18px;font-weight:700;font-size:12px}
+.perm{list-style:none;padding:0;margin:8px 0 12px;font-size:12px}.perm li{padding:4px 0;border-bottom:1px solid #eef1ee}.perm li::before{content:"☑ ";color:#0b5f3a}
+.tip2{position:absolute;background:#fff;border:1px solid #f2b8b8;box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:6px;padding:8px 10px;font-size:11.5px;z-index:4;max-width:230px}
+.radio{display:block;border:1px solid #dbe3f0;border-radius:6px;padding:6px 8px;margin:5px 0;font-size:12px}.radio.on{border-color:#2864f0;background:#f0f5ff;font-weight:700}
+.chkrow{display:flex;gap:8px;align-items:center;border:1px solid #e3e8ef;border-radius:6px;padding:6px 8px;margin:5px 0;font-size:12px}
+.chkrow i{width:13px;height:13px;border:1.5px solid #2864f0;border-radius:3px;display:inline-block;background:#2864f0}
+.causes{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+.causes th,.causes td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.causes th{background:var(--tint);font-size:13px;color:var(--deep)}
+.tblwrap{overflow-x:auto}
+.softpick .tab{font-size:13px;padding:4px 14px}
+.pg .web,.pg .bank{margin:-12px;min-height:470px}
+.bank .bb h4{margin:0 0 8px;font-size:14px}
+.bank .bb p{font-size:11.5px;color:#4c6168;margin:0 0 8px}
+.wmsg{font-size:12px;color:#4c6168;margin:0 0 10px}
+.datebox{display:inline-block;border:1px solid #c9d3d6;border-radius:4px;padding:4px 10px;background:#fbfcfc;font-weight:700}
+.rbtn{display:inline-block;border:1px solid #c7ced6;border-radius:4px;padding:2px 8px;font-size:11px;background:#fff;color:#1f2d33}
+.redbtn{display:inline-block;border:1px solid #d92d20;color:#d92d20;border-radius:5px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff}
+.sec{border:1px solid #e3e8ef;border-radius:8px;padding:10px;margin-bottom:10px}
+.sec>b{display:block;font-size:13px;margin-bottom:6px}
+.ng{background:var(--paper)}
+/* v2: closer to real screens (from official help images) */
+.fr{margin:-12px;min-height:470px;background:#f3f5f8;font-size:12px;color:#323232;position:relative}
+.fhd{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e2e6ec;padding:7px 12px}
+.fhd .lg{font-weight:900;color:#2864f0;font-size:16px;letter-spacing:-.02em}
+.fhd .lg small{font-size:11px;color:#323232;font-weight:700;margin-left:3px}
+.fhd .rt{margin-left:auto;display:flex;gap:9px;align-items:center;color:#62777e;font-size:11px;white-space:nowrap;overflow:hidden}
+.fbd{padding:12px}
+.ferr{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1.5px solid #f08a24;border-radius:4px;padding:8px 10px;color:#555;font-size:12px;margin-bottom:12px}
+.ferr i{flex:none;width:16px;height:16px;border-radius:50%;background:#f08a24;color:#fff;font-style:normal;font-weight:900;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+@media(max-width:620px){.fcols{grid-template-columns:1fr}}
+.fsync{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11px;color:#62777e;margin-bottom:8px}
+.fbtn{display:inline-block;background:#2864f0;color:#fff;border-radius:4px;padding:5px 12px;font-weight:700;font-size:12px;border:1px solid #2864f0;white-space:nowrap}
+.fbtn2{display:inline-block;background:#fff;color:#323232;border-radius:4px;padding:5px 12px;font-weight:700;font-size:12px;border:1px solid #c9ced6;white-space:nowrap}
+.fred{display:inline-block;background:#fff;color:#dc1e32;border:1px solid #dc1e32;border-radius:4px;padding:4px 10px;font-weight:700;font-size:11.5px}
+.fredf{display:inline-block;background:#dc1e32;color:#fff;border:1px solid #dc1e32;border-radius:4px;padding:5px 14px;font-weight:700;font-size:12px}
+.fcard{background:#fff;border:1px solid #e2e6ec;border-radius:6px;margin-bottom:10px;overflow:hidden}
+.fcard>.h{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-weight:700;border-bottom:1px solid #eef0f3}
+.facct{padding:8px 10px}
+.facct .nm{color:#2864f0;text-decoration:underline;font-weight:700;display:inline-block}
+.fbadge{display:inline-block;background:#f08a24;color:#fff;border-radius:9px;font-size:10px;font-weight:700;padding:0 6px;margin-left:5px;vertical-align:1px}
+.fkv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 0;font-size:11px}
+.fkv dt{color:#62777e}.fkv dd{margin:0;text-align:right}
+.fkv.l dd{text-align:left}
+.fbar{background:#f3f5f8;text-align:center;color:#62777e;font-size:11px;padding:1px;border-top:1px solid #eef0f3}
+.ftodo{padding:8px 10px;font-size:11.5px}
+.ftag{display:inline-block;border:1px solid #c9ced6;border-radius:3px;padding:0 4px;font-size:10px;margin-right:4px;color:#62777e;background:#fff}
+.ftitle{font-size:15px;font-weight:700;margin:2px 0 8px}
+.fwhy{background:#fff;border:1px solid #e2e6ec;border-radius:6px;padding:10px;margin-bottom:10px}
+.fsmall{font-size:10.5px;color:#62777e}
+.fdetail{background:#eaf2ff;padding:10px 12px;border-bottom:1px solid #d9e4f5}
+.fdetail .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.fdot{color:#1f9d55}
+.fchips{display:flex;flex-wrap:wrap;gap:5px}.fchips span{border:1px solid #c9ced6;border-radius:14px;padding:2px 9px;font-size:10.5px;background:#fff}
+.fflow{display:grid;gap:3px}
+.fstepcard{background:#fff;border:1px solid #e2e6ec;border-radius:6px;padding:10px}
+.fstepcard b.n{display:block;margin-bottom:6px}
+.farrow{text-align:center;color:#9aa5b1;font-size:13px;line-height:1.2}
+.finput{display:inline-block;border:1px solid #c9ced6;border-radius:4px;padding:3px 8px;background:#fff;font-size:11.5px}
+.fradio{display:flex;gap:6px;align-items:flex-start;padding:5px 0;font-size:12px}
+.fradio i{flex:none;width:13px;height:13px;box-sizing:border-box;border:1.5px solid #9aa5b1;border-radius:50%;margin-top:2px;background:#fff}
+.fradio i.on{border:4px solid #2864f0}
+.fosu{display:inline-block;background:#2864f0;color:#fff;font-size:10px;border-radius:3px;padding:0 5px;margin-left:4px;font-weight:700}
+.fstepper{display:flex;justify-content:space-between;gap:2px;padding:10px 6px 8px;background:#fff;border-bottom:1px solid #eef0f3}
+.fstepper div{flex:1;text-align:center;font-size:9.5px;color:#9aa5b1;line-height:1.3}
+.fstepper i{display:grid;place-items:center;width:18px;height:18px;box-sizing:border-box;border-radius:50%;margin:0 auto 3px;border:1.5px solid #c9ced6;font-style:normal;font-size:10px;background:#fff}
+.fstepper .cur{color:#2864f0;font-weight:700}.fstepper .cur i{background:#2864f0;border-color:#2864f0;color:#fff}
+.fstepper .dn{color:#2864f0}.fstepper .dn i{border-color:#2864f0;color:#2864f0}
+.fwzb{padding:14px 12px;min-height:250px}
+.fwzf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #eef0f3;background:#fff}
+.fopt{border:1px solid #c9ced6;border-radius:6px;padding:8px 10px;margin:6px 0}
+.fopt.on{border-color:#2864f0;background:#f3f7ff}
+.finfo{background:#f3f5f8;border-radius:4px;padding:8px 10px;font-size:11px;color:#555;margin:6px 0 8px}
+.fchk{display:flex;gap:6px;align-items:center;padding:7px 10px;font-size:11.5px}
+.fchk i{width:13px;height:13px;border-radius:3px;background:#2864f0;color:#fff;font-size:9px;display:grid;place-items:center;font-style:normal}
+/* v3: freee会計の実画面に寄せる（白いヘッダー・細いサイドバー・フラット・角丸4px） */
+.fr{background:#f5f6f8;line-height:1.5}
+.fwrap{display:grid;grid-template-columns:58px minmax(0,1fr);min-height:430px}
+.fsd{background:#fff;border-right:1px solid #e2e6ec;padding:6px 0;font-size:9.5px;color:#4a5560;text-align:center}
+.fsd span{display:block;padding:6px 2px;line-height:1.25}
+.fsd span i{display:block;font-style:normal;font-size:14px;color:#6b7785;margin-bottom:1px}
+.fsd span.on{background:#e8f0fe;color:#2864f0;font-weight:700}.fsd span.on i{color:#2864f0}
+.fcard,.fwhy,.fstepcard,.fopt{border-radius:4px}
+.fcard>.h{font-size:12px;background:#fafbfc}
+.fbtn,.fbtn2,.fred,.fredf{font-size:12px;padding:4px 12px}
+.fstepper{padding:8px 6px 6px}
+.ftitle{font-size:14px}
+/* sample bank (generic, modeled on a bank's external-service consent page) */
+.bk{margin:-12px;min-height:470px;background:#fff;font-size:12px;color:#222}
+.bkh{padding:8px 12px;border-bottom:1px solid #ddd}
+.bkh b{color:#1b2f6e;font-size:15px;letter-spacing:.06em}
+.bkband{background:#1b2f6e;color:#fff;padding:5px 12px;font-weight:700;font-size:12px}
+.bkb{padding:12px}
+.bkt{display:flex;justify-content:space-between;gap:6px;border-bottom:2px solid #1b2f6e;padding-bottom:4px;margin-bottom:8px;font-weight:700;font-size:13px}
+.bkt small{color:#888;font-weight:400;font-size:10px}
+.bkb p{margin:0 0 6px;font-size:11.5px}
+.bktbl{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0 14px}
+.bktbl th,.bktbl td{border:1px solid #c8ccd6;padding:6px;text-align:left}
+.bktbl th{background:#eef0f6;width:36%;font-weight:700}
+.bkbtns{display:flex;justify-content:center;gap:12px}
+.bkbtn{display:inline-block;border:1px solid #8a93a8;background:linear-gradient(#fff,#e6e9f0);border-radius:3px;padding:5px 16px;font-weight:700;font-size:12px;color:#222}
+.bkbtn.go{background:linear-gradient(#3d5fbf,#1b2f6e);color:#fff;border-color:#1b2f6e}
+/* v3: 一般的な法人IBの作り（白地・紺の細いヘッダー・表形式・角丸の主ボタン） */
+.bkh{background:#1b2f6e;border-bottom:0;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
+.bkh b{color:#fff;font-size:13px}
+.bkh small{color:#c9d2ea;font-size:10px}
+.bkband{background:#fff;color:#1b2f6e;border-bottom:1px solid #d5d9e3;padding:6px 12px;font-size:11.5px}
+.bktbl th{background:#f2f4f8;font-weight:400;color:#333}
+.bkbtn{background:#fff;border:1px solid #9aa2b4;border-radius:6px;padding:6px 20px;color:#1b2f6e}
+.bkbtn.go{background:#1b2f6e;border-color:#1b2f6e;color:#fff;padding:6px 28px}
+/* Money Forward */
+.mf2{display:grid;grid-template-columns:118px minmax(0,1fr);margin:-12px;min-height:470px;font-size:12px;color:#333;position:relative}
+@media(max-width:620px){.mf2{grid-template-columns:80px minmax(0,1fr)}.ms{font-size:10px}}
+.ms{background:#f6f8fb;border-right:1px solid #e1e6ee;padding:8px 0;font-size:11px;color:#33475b}
+.ms b{display:block;padding:2px 10px 8px;font-size:12px;color:#1b2b3c}
+.ms span{display:block;padding:4px 10px}
+.ms span.sub{padding-left:18px;font-size:.95em}
+.ms span.on{background:#e3edfb;color:#1d5fbf;font-weight:700}
+.mm{padding:10px;min-width:0}
+.mblk{border:1px solid #dfe3e8;border-radius:3px;background:#f2f3f5;padding:6px}
+.mlk{display:inline-block;color:#3b73c8;font-size:10.5px;margin-right:8px}
+.mtbl{width:100%;border-collapse:collapse;background:#fff;font-size:10.5px}
+.mtbl th{background:#f7f7f7;font-weight:700;border:1px solid #e3e3e3;padding:5px 3px;text-align:center}
+.mtbl td{border:1px solid #e3e3e3;padding:6px 3px;text-align:center;vertical-align:middle;position:relative}
+.mtbl td.l{text-align:left}
+.mlink{color:#3b73c8}
+.mre{display:inline-block;background:#b5aa86;color:#fff;border:1px solid #a3976f;border-radius:3px;padding:2px 7px;font-size:10.5px;white-space:nowrap}
+.mre.off{background:#eee;color:#aaa;border-color:#ddd}
+.mdots{color:#3b73c8;font-weight:900}
+.mtri{color:#c8352b;font-size:12px;line-height:1}
+.mpop{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.2);width:180px;font-size:11px;z-index:3;text-align:left}
+.mpop .h{display:flex;justify-content:space-between;padding:5px 9px;border-bottom:1px solid #eee;background:#f7f7f7}
+.mpop .b{padding:7px 9px}
+.mpop .f{text-align:right;padding:0 9px 7px}
+.mgold{display:inline-block;background:linear-gradient(#dcc062,#c4a240);color:#fff;border-radius:3px;padding:5px 26px;font-weight:700;font-size:12px}
+.mblue{display:inline-block;background:linear-gradient(#80b3e2,#4f8fcf);color:#fff;border:1px solid #3d7bbd;border-radius:2px;padding:6px 22px;font-weight:700;font-size:12px}
+.mpage{margin:-12px;min-height:470px;background:#fff;font-size:12px;color:#333}
+.mph{padding:8px 12px;border-bottom:1px solid #e3e3e3;font-weight:900;color:#1d5fbf;font-size:13px}
+.mph small{color:#333;font-weight:700;margin-left:3px}
+.mpb{padding:12px 14px}
+.mpb h4{font-size:14px;font-weight:700;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #eee}
+.mlbl{font-size:11px;margin:8px 0 3px}
+.mh5{border-left:3px solid #4f8fcf;padding-left:6px;font-weight:700;margin:12px 0 6px}
+.minp{display:block;border:1px solid #ccc;border-radius:3px;min-height:22px;padding:2px 6px;background:#fff;font-size:11px}
+.modal>div.mbox{padding:0;max-width:360px;border-radius:4px;font-size:11.5px;max-height:100%;overflow:auto}
+.mbox .h{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #e3e3e3;font-size:13px}
+.mbox .g{padding:6px 10px 0;font-weight:700;font-size:11px}
+.mgrp{background:#f4f4f4;border-radius:3px;padding:8px;margin:4px 10px 8px}
+.mrow{display:grid;grid-template-columns:6.5em 1fr;gap:6px;align-items:center;margin:4px 0}
+.mrow>span:first-child{text-align:right;color:#666;font-size:10.5px}
+.mcb{display:flex;gap:5px;align-items:center;font-size:10.5px;margin:3px 0 3px 7.3em}
+.mcb i{width:11px;height:11px;border:1px solid #bbb;background:#fff;display:inline-block}
+/* v3: マネーフォワード クラウド会計の実画面に寄せる（青いサイドメニュー・薄い青の見出し行・黄土色のボタン） */
+.mf2{background:#eef0f4;line-height:1.5}
+.ms{background:#3a6eb5;border-right:0;color:#fff;padding:0}
+.ms b{background:#33609f;color:#fff;padding:8px 10px;font-size:11px;margin-bottom:0}
+.ms span{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ms span.sub{background:#346199}
+.ms span.on{background:#fff;color:#2c4f8f}
+.mm{background:#eef0f4}
+.mblk{background:#fff;border-color:#dfe3ea}
+.mtbl th{background:#e8f0fb;border-color:#cfdcec;color:#444}
+.mtbl td{border-color:#e1e6ee}
+.mre{background:#8f969e;border-color:#7d848c}
+.mgold{background:#c8a200;border:1px solid #ad8c00;padding:4px 24px}
+.mblue{background:#3b7dd8;border-color:#2f6fc4;border-radius:3px}
+.mph{font-size:12.5px}
+.mf2 .mlink,.mpage .mlink{display:inline;width:auto;max-width:none;padding:0;border:0;background:none;color:#3b73c8;font-size:inherit}
+</style>
+
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>銀行・カードの連携が切れたときの直し方を、実際の画面で体験できます</h1>
+  <p class="lead">銀行やカードの明細は、freeeやマネーフォワードが自動で取り込んでいます。ただ、銀行側の許可には期限があるため、ときどき「つなぎ直し」が必要になります。お使いのソフトと起きていることを選び、光っているところを押して進んでください。</p>
+  <div class="pick">
+    <div class="pickrow softpick"><span>お使いのソフト</span><div class="pickrow" id="softs"></div></div>
+    <div class="pickrow"><span>起きていること</span><div class="pickrow" id="flows"></div></div>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面</span><span id="sys"></span></div><div id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は公式ヘルプの画面例をもとに作った見本です。会社名・銀行名・金額・IDはすべて見本です。ボタンの名前や位置は、ソフトや銀行の更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">気づき方</div>
+  <h2>こうなっていたら、連携が切れています</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">freee会計</div><h3>ホームの上のほうに、赤いエラーが出ます</h3>
+      <p class="lead">エラーを押すと、直し方の画面が開きます。エラーが出ていなくても、口座の「最終同期」の日付が何日も前のままなら、取り込みが止まっています。</p></div>
+    <div class="kcard"><div class="n">マネーフォワード</div><h3>「登録済一覧」の取得状態に、赤い三角が出ます</h3>
+      <p class="lead">メニューの「データ連携」→「登録済一覧」で、銀行・カードごとの「取得状態」を見られます。うまく取れていれば「正常」と表示されます。赤い三角にマウスを合わせると、理由が表示されます。</p>
+      <div class="chk2">スマホでは三角にマウスを合わせられません。スマホでの見え方と操作は、実機で確かめてから書き足します。</div></div>
+    <div class="kcard"><div class="n">どちらも</div><h3>月に一度は、明細が増えているかを見てください</h3>
+      <p class="lead">通帳やカードの利用明細と比べて、最近の入出金が入っていなければ、どこかで止まっています。</p>
+      <div class="chk2">連携が切れたときにメールで知らせてくれる設定があるかどうか、両方のソフトで確かめてから書き足します。</div></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:44px">よくある原因</div>
+  <h2>切れる理由と、直し方</h2>
+  <div class="tblwrap"><table class="causes">
+    <tr><th>原因</th><th>画面の様子</th><th>直し方</th></tr>
+    <tr><td><b>銀行の許可の期限が切れた</b><br><small>freeeは多くの銀行で1〜2か月、マネーフォワードは30〜100日ごと</small></td><td>「ID/パスワードの再入力」や「再認証」を求められる</td><td>銀行の画面でログインし直します（体験「許可の期限が切れた」）。期限は銀行が決めていて、設定でなくすことはできません。</td></tr>
+    <tr><td><b>銀行のパスワードを変えた</b></td><td>freee：ログインし直しても直らない<br>マネーフォワード：「設定エラー」</td><td>freeeは「連携し直す」、マネーフォワードは「パスワードを変えた」を体験してください。</td></tr>
+    <tr><td><b>ワンタイムパスワードなど、追加の確認が要る</b></td><td>マネーフォワード：「要追加認証」「要ワンタイムパスワード」など</td><td>「追加認証を行う」から入力します（体験「追加の確認を求められた」）。</td></tr>
+    <tr><td><b>電子証明書を別のパソコンで使った</b></td><td>ログインし直しても直らない</td><td>ふだん銀行に使っているパソコンで、連携し直します。</td></tr>
+    <tr><td><b>銀行のメンテナンス</b></td><td>「一時停止中」「メンテナンス中」</td><td>故障ではありません。時間をおいて「再取得」または「同期」を押します。</td></tr>
+    <tr><td><b>カードの明細がまだ確定していない</b></td><td>最近使った分だけ出てこない</td><td>故障ではありません。カード会社で確定すると、自動で入ります。</td></tr>
+    <tr><td><b>長く止まっていた</b></td><td>古い期間の明細が抜けている</td><td>銀行がさかのぼって出せる期間を過ぎると、自動では取れません。notteにご連絡ください。</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">ご注意</div>
+  <h2>つなぎ直すときに、気をつけてほしいこと</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　手入力しない</div><h3>切れている間の入出金を、手で入れないでください</h3>
+      <p class="lead">つなぎ直すと、止まっていた間の明細も自動で入ってきます。先に手で入れていると、同じ入出金が二重になります。</p></div>
+    <div class="kcard"><div class="n">02　同じIDで</div><h3>前と同じ、銀行のIDでログインしてください</h3>
+      <p class="lead">freeeでは、別のIDで許可すると、別の口座の明細が混ざり、あとから消せません。どのIDか分からないときは、ログインする前にnotteにご連絡ください。</p></div>
+    <div class="kcard"><div class="n">03　開始日</div><h3>「明細を取り込み始める日」は、迷ったら相談を</h3>
+      <p class="lead">freeeで連携し直すと、いつからの明細を取り込むかを聞かれます。取り込み済みの日と重なると、二重になることがあります。</p>
+      <div class="chk2">開始日をどう選んでもらうか（最後に取り込めた日の翌日にするか、notteが決めて伝えるか）、notteの方針を決めて書き換えます。</div></div>
+    <div class="kcard"><div class="n">04　権限</div><h3>マネーフォワードの「編集」は、オーナーだけ</h3>
+      <p class="lead">連携の「編集」ができるのは、マネーフォワードで「オーナー」の権限を持っている方だけです。ボタンが出ないときは、オーナーの方にお願いしてください。</p>
+      <div class="chk2">各顧問先で、どなたがオーナー権限をお持ちか確かめます。無料で使っている状態では「再取得」が使えないため、プランもあわせて確かめます。</div></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:44px">直らないとき</div>
+  <h2>こんなときは、notteにご連絡ください</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">ご連絡いただきたいとき</div>
+      <table><tr><td>手順どおりでも</td><td>赤いエラーや三角が消えない</td></tr><tr><td>止まっていた</td><td>1か月以上、明細が入っていなかった</td></tr><tr><td>分からない</td><td>エラーの意味や、どのIDか分からない</td></tr></table></div>
+    <div class="kcard"><div class="n">一緒に教えてください</div>
+      <table><tr><td>1</td><td>会社名と、お使いのソフト</td></tr><tr><td>2</td><td>銀行名・カード名</td></tr><tr><td>3</td><td>表示されている文言（画面の写真があれば一番助かります）</td></tr><tr><td>4</td><td>いつごろから止まっているか</td></tr></table>
+      <p class="note">銀行のパスワードやワンタイムパスワードは、notteにも送らないでください。</p>
+      <div class="chk2">連絡先（Slack・LINE・メールのどれにするか）を決めて書き足します。</div></div>
+    <div class="kcard"><div class="n">銀行ごとの違い</div><h3>メインバンクのログイン画面</h3>
+      <p class="lead">ログインのしかたは銀行によって違います。ID・パスワードで入る銀行と、電子証明書が要る銀行があります。</p>
+      <div class="chk2">顧問先のメインバンク（北洋銀行・北海道銀行・信用金庫など）について、再認証の画面と、電子証明書・管理者の権限が要るかを確かめて書き足します。公式ヘルプには銀行ごとの画面はありませんでした。</div></div>
+  </div>
+
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月4日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203327720">freee 口座が連携（同期）できない時の対処方法</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/10957454687257">freee ID/パスワード情報の再入力が求められている場合</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/217519126">freee 銀行と連携（同期）する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/202847120">freee ヘルプ（明細をファイルで取り込む方法）</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/204524174">freee ヘルプ（手入力した取引と明細の二重登録について）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/guide/linkage-financial/lf02.html">マネーフォワード クラウド会計 ヘルプ（「登録済一覧」画面）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/faq/error/aggre-error.html">マネーフォワード クラウド会計 ヘルプ（データ連携のエラー表示と対処）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/account/faq/specificinformation/sp06.html">マネーフォワード クラウド会計 ヘルプ（API連携の許可の期限）</a></li>
+  </ol>
+
+</div></section>
+<script>
+{
+const H=on=>on?' data-hot':'';
+const IF=(c,on)=>c?H(on):'';
+/* ---------- freee（公式ヘルプの画面例をもとにした見本） ---------- */
+const FH=`<div class="fhd"><span class="lg">freee<small>会計</small></span><span class="rt">🏢 見本株式会社 ▾ <span>👤</span><span>？</span><span>⋮⋮</span></span></div>`;
+const FSD=cur=>`<div class="fsd">${[['⌂','ホーム'],['¥','請求・入金'],['⇄','取引'],['▤','会計帳簿'],['▥','レポート'],['▣','決算申告'],['🏦','口座']].map(([ic,n])=>`<span class="${n===cur?'on':''}"><i>${ic}</i>${n}</span>`).join('')}</div>`;
+const fr=(b,cur='ホーム')=>`<div class="fr">${FH}<div class="fwrap">${FSD(cur)}<div class="fbd">${b}</div></div></div>`;
+const WS=['連携先選択','接続確認','連携対象選択','取得期間設定','詳細設定'];
+const wz=(n,body,on,nx='次へ')=>`<div class="fr">${FH}<div class="fstepper">${WS.map((w,i)=>`<div class="${i+1<n?'dn':i+1===n?'cur':''}"><i>${i+1<n?'✓':i+1}</i>${w}</div>`).join('')}</div><div class="fwzb">${body}</div><div class="fwzf"><span class="fsmall" style="color:#2864f0">キャンセル</span><span style="display:flex;gap:6px"><span class="fbtn2">戻る</span><span class="fbtn"${H(on)}>${nx}</span></span></div></div>`;
+const F={
+ home(on,m){const err=m==='err'||m==='name',sy=m==='synced';
+  return fr(`${err?`<div class="ferr"${IF(m==='err',on)}><i>!</i><span><b style="color:#323232">見本銀行</b> のID/パスワードの再入力が必要です。こちらをクリックしてください。</span></div>`:''}
+<div class="fcols"><div>
+<div class="fsync"><span${IF(sy,on)}>最終同期日時：${sy?'たった今':'2026/10/27 09:12'}</span><span class="fbtn"${IF(m==='all',on)}>全口座を同期</span></div>
+<div class="fcard"><div class="facct"><span class="nm"${IF(m==='name',on)}>見本銀行 普通預金</span>${err?'<span class="fbadge">要対応</span>':sy?'<span class="fbadge">未処理 12</span>':''}<dl class="fkv"><dt>登録残高</dt><dd>1,234,567円</dd><dt>同期残高</dt><dd>${sy?'1,298,400円':'1,234,567円'}</dd></dl></div><div class="fbar">⌄</div></div>
+<div class="fcard"><div class="facct"><span class="nm">見本カード</span><dl class="fkv"><dt>登録残高</dt><dd>-45,600円</dd><dt>同期残高</dt><dd>-45,600円</dd></dl></div><div class="fbar">⌄</div></div>
+</div><div>
+<div class="fcard"><div class="h">やること</div><div class="ftodo"><span class="ftag">登録</span>未処理の明細があります</div><div class="ftodo"><span class="ftag">確認</span>口座の残高を確かめましょう</div></div>
+</div></div>`)},
+ trouble:on=>fr(`<div class="ftitle">見本銀行でID/パスワードの再入力が求められています</div>
+<div class="fwhy"><b>以下の原因によって更新が停止しています</b><ul style="margin:4px 0 0 1.2em;padding:0"><li>銀行側の連携の許可の期限が切れた</li></ul></div>
+<div class="fwhy"><b>対象の銀行口座</b><div>・見本銀行 本店 普通 ***4567</div></div>
+<div class="fwhy"><b>対応方法</b><p style="margin:4px 0 8px">認証ページで、銀行のIDとパスワードを入れ直してください。</p><span class="fbtn"${H(on)}>認証ページへ ›</span></div>
+<p class="fsmall">※ 認証ページを押すと、銀行のサイトに移ります。</p>`,'口座'),
+ acct(on,w){const fin=w==='fin',cut=w==='cut'||w==='modal';
+  return `<div class="fr">${FH}<div class="fwrap">${FSD('口座')}<div><div class="fdetail"><div class="fsmall">‹ 口座一覧</div><div class="top"><div><b style="font-size:14px">🏦 見本銀行 普通預金</b><div class="fsmall">最終同期日時：${fin?`たった今　<span class="fdot"${H(on)}>● 同期済み</span>`:'2026/10/27 09:12'}</div></div><div style="display:flex;gap:4px"><span class="fbtn2">⟳ 同期</span><span class="fbtn2"${IF(w==='set',on)}>設定</span><span class="fbtn2">…</span></div></div></div>
+<div class="fbd"><div class="fcard"><div class="h">残高</div><dl class="fkv" style="padding:0 10px 8px"><dt>登録残高</dt><dd>1,234,567円</dd><dt>同期残高</dt><dd>${fin?'1,298,400円':'1,234,567円'}</dd></dl></div>
+<div class="fcard"><div class="h">関連する操作</div><div class="fchips" style="padding:8px 10px"><span>明細一覧</span><span>取引の登録</span><span>残高の確認</span></div></div>
+<div class="fcard"><div class="h">連携情報</div><dl class="fkv l" style="padding:0 10px 8px"><dt>連携先</dt><dd>${cut||fin?'見本銀行':'—'}</dd><dt>状態</dt><dd>${cut?'再入力が必要':fin?'連携中':'連携なし'}</dd></dl></div>
+${cut?`<div style="text-align:center"><span class="fred"${IF(w==='cut',on)}>連携解除</span></div>`:''}</div></div></div>
+${w==='modal'?`<div class="modal"><div><b>確認</b><ul style="font-size:12px;margin:8px 0 8px 1.2em;padding:0"><li>連携を解除すると、明細の自動取得が止まります。</li><li>取り込み済みの明細は消えません。</li></ul><p class="fsmall" style="margin:0"><span style="color:#2864f0;text-decoration:underline">認証の解除について</span></p><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:12px"><span class="fbtn2">キャンセル</span><span class="fredf"${H(on)}>解除する</span></div></div></div>`:''}</div>`},
+ how:(on,m)=>fr(`<div class="ftitle">口座の設定</div><div class="fflow">
+<div class="fstepcard"><b class="n">① 口座の種類と名前</b><span class="finput">見本銀行 普通預金</span></div><div class="farrow">↓</div>
+<div class="fstepcard"><b class="n">② 明細を取り込む方法を選びましょう</b>
+<div class="fradio"${IF(m==='pick',on)}><i class="${m==='go'?'on':''}"></i><span>オンラインサービスと同期する<span class="fosu">おすすめ</span><br><span class="fsmall">銀行とつないで、明細を自動で取り込みます</span></span></div>
+<div class="fradio"><i></i><span>明細ファイルをアップロードまたは手動で取引を作成</span></div>
+<p class="fsmall" style="margin:4px 0 0">電子決済等代行業に関するご案内（見本の文言）</p></div><div class="farrow">↓</div>
+<div class="fstepcard"><b class="n">③ 連携の設定</b>${m==='go'?`<span class="fbtn"${H(on)}>見本銀行の連携設定へ ›</span>`:'<span class="fsmall">②で「オンラインサービスと同期する」を選ぶと出てきます</span>'}</div></div>`,'口座'),
+ ask:on=>wz(2,`<div class="ftitle">見本銀行と連携しますか？</div><p class="fsmall" style="margin:0 0 6px">見本銀行のアカウントがすでにfreeeに登録されています</p>
+<div class="fopt on"><div class="fradio" style="padding:0"><i class="on"></i><span><b>登録済みのアカウントで連携</b><br><span class="fsmall">本店 普通 ***4567　アカウントコード：（見本）</span></span></div></div>
+<div class="fopt"><div class="fradio" style="padding:0"><i></i><span>別のアカウントで連携する</span></div></div>`,on),
+ pickAcct:on=>wz(3,`<div class="ftitle">連携する銀行口座を選択してください</div><div class="fcard"><div class="fchk" style="background:#f7f8fa;font-weight:700;border-bottom:1px solid #eef0f3"><i>✓</i>口座</div><div class="fchk"><i>✓</i>見本銀行 本店 普通 ***4567</div><div class="fchk"><i style="background:#fff;border:1.5px solid #9aa5b1"></i>見本銀行 本店 定期 ***8901</div></div>`,on),
+ start:on=>wz(4,`<div class="ftitle">明細の取得を開始する日を設定してください</div><div class="finfo">すでに取り込んだ明細と重ならないように、「日付を指定」を選んで開始日を決めてください。（見本の文言）</div>
+<div class="fradio"><i></i>会計期間の開始日</div><div class="fradio"><i></i>明細を取得できる最初の日</div><div class="fradio"><i class="on"></i><span>日付を指定　<span class="finput">2026/10/28 📅</span></span></div>`,on)
+};
+/* ---------- 銀行（どこの銀行でもない見本） ---------- */
+const BK=b=>`<div class="bk"><div class="bkh"><b>見本銀行</b><small>法人インターネットバンキング</small></div><div class="bkband">見本ビジネスWEB</div><div class="bkb">${b}</div></div>`;
+const B={
+ login:(on,to)=>BK(`<div class="bkt">ログイン<small>${to}との連携</small></div><p>ログインIDとログインパスワードを入力してください。</p><table class="bktbl"><tr><th>ログインID</th><td><span class="finput">sample-id</span></td></tr><tr><th>ログインパスワード</th><td><span class="finput">••••••••</span></td></tr></table><div class="bkbtns"><span class="bkbtn go"${H(on)}>ログイン ▶</span></div>`),
+ perm:(on,to)=>BK(`<div class="bkt">外部サービス連携用認証（メニュー選択）</div><p>${to}にて、ご利用の対象メニューを選択し、「次へ」ボタンを押してください。</p><table class="bktbl"><tr><th>認可対象</th><td>☑ 残高照会<br>☑ 入出金明細照会</td></tr></table><div class="bkbtns"><span class="bkbtn">◀ 中断</span><span class="bkbtn go"${H(on)}>次へ ▶</span></div>`)
+};
+/* ---------- マネーフォワード クラウド会計 ---------- */
+const MIT=[['ホーム',''],['自動で仕訳',''],['手動で仕訳',''],['会計帳簿',''],['レポート',''],['決算・申告',''],['データ連携',''],['新規登録','sub'],['登録済一覧','sub'],['各種設定','']];
+const MSIDE=(pg,on)=>`<div class="ms"><b>MFクラウド会計</b>${MIT.map(([t,c])=>{const sel=(pg==='home'&&t==='ホーム')||(pg==='list'&&t==='登録済一覧');return `<span class="${c}${sel?' on':''}"${t==='登録済一覧'&&pg==='home'?H(on):''}>${t}</span>`}).join('')}</div>`;
+const mw=(pg,on,body)=>`<div class="mf2">${MSIDE(pg,on)}<div class="mm">${body}</div></div>`;
+const MP=b=>`<div class="mpage"><div class="mph">Money Forward <small>クラウド</small></div><div class="mpb">${b}</div></div>`;
+const ST={api:'要再認証',pw:'設定エラー',otp:'要追加認証'};
+const POP={pw:'取得の完了方法によりログインエラーとします。詳細はよくあるご質問(FAQ)で確認をお願いします。',api:'金融機関サイトでの再認証が必要です。（見本の文言）',otp:'金融機関から追加の認証を求められています。（見本の文言）'};
+const PWM=on=>`<div class="modal"><div class="mbox"><div class="h"><b>登録情報の編集</b><span>✕</span></div><div class="g">連携サービス情報</div><div class="mgrp"><div class="mrow"><span>表示する連携サービス名</span><span class="minp">見本銀行</span></div><div class="mrow"><span>メモ</span><span class="minp"></span></div><div style="text-align:center;margin-top:6px"><span class="mgold">変更</span></div></div><div class="g">ログイン情報編集</div><div class="mgrp"><div class="mrow"><span>ID</span><span class="minp">sample-id</span></div><div class="mrow"><span>パスワード</span><span class="minp">••••••••</span></div><div class="mcb"><i></i>パスワードを表示する</div><div class="mcb"><i></i>ソフトウェアキーボードを利用する</div><div class="mrow"><span>自動取得対象の開始日</span><span><span class="fradio" style="padding:1px 0"><i class="on"></i>取得可能なデータをすべて取り込む</span><span class="fradio" style="padding:1px 0"><i></i>開始日以降のデータのみ取り込む</span></span></div><div style="text-align:center;margin-top:6px"><span class="mgold"${H(on)}>変更</span></div></div></div></div>`;
+const M={
+ home:on=>mw('home',on,`<div style="font-weight:700;font-size:14px;margin-bottom:8px">ホーム</div><div class="mblk" style="background:#fff;margin-bottom:8px"><b style="font-size:11.5px">口座残高</b><table class="mtbl" style="margin-top:4px"><tr><td class="l">見本銀行</td><td>1,234,567円</td></tr><tr><td class="l">見本カード</td><td>-45,600円</td></tr></table></div><p class="fsmall">左のメニューの「データ連携」の下にある「登録済一覧」を押します。</p>`),
+ list(on,k,w,ok,ov=''){const lab=ST[k];
+  const pop=w==='tip'?`<div class="mpop"><div class="h"><b>${lab}</b><span>×</span></div><div class="b">${POP[k]}</div><div class="f"><span class="mlink"${H(on)}>${k==='pw'?'再入力':'追加認証'}</span></div></div>`:'';
+  const stat=ok?`<span${H(on)}>正常</span>`:`<span class="mtri">▲</span><br><span class="mlink"${IF(w==='tri',on)}>${lab}</span>${pop}`;
+  const row=`<tr><td class="l"><b>見本銀行</b><br><span class="mlink" style="font-size:9.5px">（🗗連携サービスのサイト）</span><br><span style="font-size:9.5px;color:#888">ID：sa****</span></td><td>${ok?'たった今':'2026/10/27<br>08:55'}</td><td>${stat}</td><td><span class="mlink"${IF(w==='edit',on)}>✎ 編集</span></td><td><span class="mlink">閲覧</span></td><td><span class="mre${ok?'':' off'}">再取得</span></td><td class="mdots">⋮</td></tr>`;
+  const row2=`<tr><td class="l"><b>見本カード</b><br><span style="font-size:9.5px;color:#888">ID：sa****</span></td><td>2026/12/05<br>06:10</td><td>正常</td><td><span class="mlink">✎ 編集</span></td><td><span class="mlink">閲覧</span></td><td><span class="mre">再取得</span></td><td class="mdots">⋮</td></tr>`;
+  return mw('list',on,`<div style="font-weight:700;font-size:14px;margin-bottom:6px">登録済一覧</div><div class="mblk"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:11.5px">明細を自動取得する連携サービス</b><span class="mre">一括再取得</span></div><div style="margin-bottom:6px"><span class="mlk">▶ 証憑自動取得に対応しているサービスはこちら</span><span class="mlk">▶ メンテナンス中のサービスはこちら</span></div><table class="mtbl"><tr><th>連携サービス名</th><th>最終取得日時</th><th>取得状態</th><th>登録情報</th><th>明細一覧</th><th></th><th></th></tr>${row}${row2}</table></div><p class="fsmall" style="margin:6px 0 0">※ 見本では「資産」「登録日」「科目設定」などの列を省いています</p>`+ov)},
+ renk:on=>MP(`<h4>連携情報の編集</h4><div class="mlbl">連携するサービス</div><b>見本銀行</b><p style="margin:10px 0 6px;font-size:11.5px">金融機関サイトでの再ログイン・再認証が必要です。</p><div style="text-align:center;margin:8px 0 14px"><span class="mblue"${H(on)}>連携情報を更新する</span></div><div class="mh5">口座設定情報の変更</div><div class="mlbl">自動取得対象の開始日</div><div class="fradio"><i class="on"></i>取得可能なデータをすべて取り込む</div><div class="fradio"><i></i>開始日以降のデータのみ取り込む</div><div class="mlbl">表示名（任意）</div><span class="minp">見本銀行</span><div class="mlbl">メモ（任意）</div><span class="minp"></span><div style="margin-top:10px;display:flex;gap:10px;align-items:center"><span class="mblue" style="padding:4px 16px">保存する</span><span class="mlink">戻る</span></div>`),
+ kouza:on=>MP(`<h4>口座連携</h4><div class="mlbl">連携するサービス</div><b>見本銀行</b><p style="margin:10px 0;font-size:11.5px">連携には見本銀行のサイトで認証が必要です。これより先は外部ページに遷移します。</p><div style="text-align:right;margin-top:18px"><span class="mblue"${H(on)}>連携する</span></div>`),
+ otp:on=>M.list(on,'otp','',0,`<div class="modal"><div class="mbox"><div class="h"><b>追加認証</b><span>✕</span></div><div style="padding:10px 12px"><p style="margin:0 0 6px">見本銀行から届いたワンタイムパスワードを入力してください。（見本）</p><div class="mrow"><span>ワンタイムパスワード</span><span class="minp">••••••</span></div><div style="text-align:center;margin-top:10px"><span class="mgold"${H(on)}>送信</span></div></div></div></div>`)
+};
+const S=(t,d,scr,url,o={})=>Object.assign({t,d,scr,url},o);
+const FU='secure.freee.co.jp/（見本）',MU='accounting.moneyforward.com/（見本）',BU='www.sample-bank.example/（見本銀行）';
+const SAMEID=['前と同じIDで','以前つないだときと同じ、銀行のIDでログインしてください。freeeでは別のIDで許可すると、別の口座の明細が混ざり、あとから消せません。'];
+const CERT=['電子証明書の銀行','電子証明書でログインする銀行は、ふだん銀行に使っているパソコン・ブラウザで操作してください。スマホのアプリで銀行の画面に進めないときは、ブラウザ版で開きます。'];
+const BANKCHK='許可の画面は銀行ごとに違います。顧問先のメインバンクの画面で確かめて差し替えます。';
+const FLOWS={
+ freee:{n:'freee会計',sys:'freee会計（Web版）',flows:{
+  re:{n:'許可の期限が切れた',s:'まずはこちら',end:'つなぎ直しが終わりました',steps:[
+   S('ホームの「再入力が必要です」の表示を押します','銀行の許可の期限が切れると、ホームの上にこの表示が出ます。多くの銀行で1〜2か月ごとに出ます。',on=>F.home(on,'err'),FU,{chk:'表示の文言とバッジは、freeeヘルプの画面例をもとにした見本です。実機で確かめます。'}),
+   S('「認証ページへ」を押します','止まった理由と、直し方の画面が開きます。',F.trouble,FU),
+   S('銀行の画面でログインします','いつも使っている、銀行のIDとパスワードを入れます。freeeにパスワードは残りません。',on=>B.login(on,'freee会計'),BU,{mayou:SAMEID}),
+   S('2つにチェックが入っているのを確かめて「次へ」','「残高照会」「入出金明細照会」の2つです。お金を動かす許可ではありません。',on=>B.perm(on,'freee会計'),BU,{mayou:CERT,chk:BANKCHK}),
+   S('freeeに戻ったら「全口座を同期」を押します','止まっていた間の明細を取り込みます。口座の画面の「同期」でも取り込めます。',on=>F.home(on,'all'),FU),
+   S('最終同期日時が新しくなれば完了です','切れていた間の入出金も入ってきます。手で入れていたものがあれば、二重になっていないか見てください。',on=>F.home(on,'synced'),FU,{last:1})]},
+  redo:{n:'ログインし直しても直らない',s:'連携し直す',end:'連携し直しが終わりました',steps:[
+   S('ホームで口座の名前を押します','銀行でパスワードを変えた、電子証明書を別のパソコンで使った、などのときは、いったん解除してつなぎ直します。メニューの「マスタ・口座」→「口座」からも開けます。',on=>F.home(on,'name'),FU),
+   S('いちばん下の「連携解除」を押します','解除しても、取り込み済みの明細は消えません。',on=>F.acct(on,'cut'),FU,{chk:'freeeのヘルプには「右上の［認証を解除する］」と書かれた記事もあります。見本は画面例どおり下の［連携解除］にしています。実機で確かめます。'}),
+   S('「解除する」を押します','',on=>F.acct(on,'modal'),FU),
+   S('右上の「設定」を押します','',on=>F.acct(on,'set'),FU,{chk:'別の記事では「左上の［口座設定］」と書かれています。実機で確かめます。'}),
+   S('「オンラインサービスと同期する」を選びます','②「明細を取り込む方法を選びましょう」の中にあります。',on=>F.how(on,'pick'),FU),
+   S('「見本銀行の連携設定へ」を押します','実際の画面では「見本銀行」のところに、お使いの銀行の名前が出ます。',on=>F.how(on,'go'),FU),
+   S('「登録済みのアカウントで連携」を選んで「次へ」','前につないでいた銀行のアカウントです。次で銀行の画面に移ります。',F.ask,FU,{mayou:SAMEID}),
+   S('銀行の画面でログインします','',on=>B.login(on,'freee会計'),BU,{mayou:CERT}),
+   S('2つにチェックが入っているのを確かめて「次へ」','「残高照会」「入出金明細照会」の2つです。',on=>B.perm(on,'freee会計'),BU,{chk:BANKCHK}),
+   S('つなぐ口座にチェックを入れて「次へ」','前と同じ口座を選びます。',F.pickAcct,FU),
+   S('「日付を指定」を選び、開始日を入れて「次へ」','すでに取り込んだ明細と重ならないように、最後に取り込めた日の次の日を入れます。freeeのヘルプでも「日付を指定」がすすめられています。迷ったら、ここで止めてnotteにご連絡ください。',F.start,FU,{chk:'このあと「詳細設定」の画面が続きますが、ヘルプに画面例がなく見本では省いています。開始日の決め方も決めて書き換えます。'}),
+   S('「同期済み」になれば完了です','口座の画面で最終同期日時が新しくなっていれば、明細が入ってきています。',on=>F.acct(on,'fin'),FU,{last:1})]}
+ }},
+ mf:{n:'マネーフォワード',sys:'マネーフォワード クラウド会計（Web版）',flows:{
+  api:{n:'許可の期限が切れた',s:'再認証',end:'再認証が終わりました',steps:[
+   S('左のメニューの「データ連携」→「登録済一覧」を開きます','銀行・カードごとに、明細が取れているかを見られる画面です。',M.home,MU),
+   S('取得状態の表示を押します','赤い三角の下に理由が出ます。銀行の許可の期限切れは、30日から100日ごとに起きます。',on=>M.list(on,'api','tri'),MU,{chk:'期限切れのときの表示（見本では「要再認証」）は確かめられていません。実機で確かめます。'}),
+   S('登録情報の「編集」を押します','「編集」は、マネーフォワードで「オーナー」の権限を持っている方だけが押せます。',on=>M.list(on,'api','edit'),MU),
+   S('「連携情報を更新する」を押します','「金融機関サイトでの再ログイン・再認証が必要です。」の下にあります。',M.renk,MU),
+   S('右下の「連携する」を押します','ここから先は銀行の画面に移ります。',M.kouza,MU),
+   S('銀行の画面でログインします','',on=>B.login(on,'マネーフォワード クラウド'),BU,{mayou:CERT}),
+   S('2つにチェックが入っているのを確かめて「次へ」','画面の案内どおりに進めると、マネーフォワードに戻ります。',on=>B.perm(on,'マネーフォワード クラウド'),BU,{chk:BANKCHK}),
+   S('取得状態が「正常」になっていれば完了です','止まっていた間の明細も入ってきます。',on=>M.list(on,'api','',1),MU,{last:1})]},
+  pw:{n:'パスワードを変えた',s:'設定エラー',end:'パスワードの入れ直しが終わりました',steps:[
+   S('左のメニューの「データ連携」→「登録済一覧」を開きます','',M.home,MU),
+   S('取得状態の「設定エラー」を押します','「設定エラー」は、マネーフォワードに入っている銀行のIDかパスワードが、今のものと違うときに出ます。',on=>M.list(on,'pw','tri'),MU),
+   S('小窓の右下の「再入力」を押します','',on=>M.list(on,'pw','tip'),MU,{chk:'「再入力」から開く画面が、登録情報の「編集」と同じ画面かは確かめられていません。実機で確かめます。'}),
+   S('新しいIDとパスワードを入れて「変更」を押します','下の「ログイン情報編集」の「変更」です。半角・全角、前後の空白、Caps Lockに気をつけてください。',on=>M.list(on,'pw','',0,PWM(on)),MU,{mayou:['「一括再取得」では直りません','設定エラーのときは、上の「一括再取得」を押しても取れません。先にIDとパスワードを入れ直します。']}),
+   S('取得状態が「正常」になっていれば完了です','取り終わるまで少し時間がかかることがあります。無料で使っている状態では「再取得」が使えません。',on=>M.list(on,'pw','',1),MU,{last:1})]},
+  otp:{n:'追加の確認を求められた',s:'ワンタイムパスワードなど',end:'追加の確認が終わりました',steps:[
+   S('左のメニューの「データ連携」→「登録済一覧」を開きます','',M.home,MU),
+   S('取得状態の表示を押します','「要追加認証」などと出ていたら、銀行がもう一度確認を求めています。',on=>M.list(on,'otp','tri'),MU,{chk:'追加の確認を求められたときの表示（見本では「要追加認証」）は確かめられていません。実機で確かめます。'}),
+   S('小窓の右下の「追加認証」を押します','',on=>M.list(on,'otp','tip'),MU),
+   S('ワンタイムパスワードを入れて「送信」','銀行のアプリやメールに届いた番号を入れます。この番号は、notteを含め、だれにも伝えないでください。',M.otp,MU,{chk:'入力画面の見た目は見本です。顧問先のメインバンクで確かめて差し替えます。',mayou:['アプリで許可する銀行','スマホのアプリに届く通知で許可する銀行もあります。そのときはアプリで許可します。']}),
+   S('取得状態が「正常」になっていれば完了です','',on=>M.list(on,'otp','',1),MU,{last:1})]}
+ }}
+};
+const $=id=>document.getElementById(id);
+let soft=location.hash==='#mf'?'mf':'freee',flow=Object.keys(FLOWS[soft].flows)[0],step=0,fin=false;
+const cur=()=>FLOWS[soft].flows[flow];
+const steps=()=>cur().steps;
+function drawTabs(){
+ $('softs').innerHTML=Object.entries(FLOWS).map(([k,v])=>`<button class="tab" data-s="${k}" aria-pressed="${k===soft}">${v.n}</button>`).join('');
+ $('flows').innerHTML=Object.entries(FLOWS[soft].flows).map(([k,v])=>`<button class="tab" data-f="${k}" aria-pressed="${k===flow}">${v.n}<small>${v.s}</small></button>`).join('')}
+function draw(){
+ const s=steps()[step];
+ $('sys').textContent=s.url===BU?'銀行のサイト（見本）':FLOWS[soft].sys;
+ $('scr').className='scr';
+ $('scr').innerHTML=`<div class="addr"><span>🔒</span><b>${s.url}</b></div><div class="pg">${s.scr(!fin)}</div>`+(fin?`<div class="done"><b style="font-size:20px">${cur().end}</b><span style="color:#62777e;font-size:14px">直らないときは、表示されている文言とあわせてnotteにご連絡ください</span><span><span class="sb" id="again">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ const chk=s.chk?`<div class="chk2">${s.chk}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${steps().length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}${chk}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=steps().map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=steps().map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]'),c=e.target.closest('[data-i]'),k=e.target.closest('[data-s]');
+ if(k){soft=k.dataset.s;flow=Object.keys(FLOWS[soft].flows)[0];step=0;fin=false;drawTabs();draw()}
+ if(f){flow=f.dataset.f;step=0;fin=false;drawTabs();draw()}
+ if(c){step=+c.dataset.i;fin=false;draw()}
+});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+drawTabs();draw();
+}
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

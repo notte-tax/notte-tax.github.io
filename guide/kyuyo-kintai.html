@@ -1,0 +1,394 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>給与・勤怠 入力ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for client companies' staff and their payroll contact
+   IDEA the same TRY IT walkthrough as the 年末調整 guide: freee人事労務's screens, one glowing button at a time
+   PICTURE a drawn freee人事労務 screen that advances as the reader presses the glowing part
+   COLOUR light teal-washed ground, ink #0C2E38, notte teal #1CAAC3; orange only for "press here"; amber for 迷いやすい
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT month flow strip, then TRY IT band (scene tabs + screen + step card), then who-does-what, Q&A, sources */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:24px;counter-reset:f}
+.fstep{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.fstep .when{font-size:12px;font-weight:700;color:var(--deep)}
+.fstep b{display:block;font-size:15px;line-height:1.5;margin:2px 0}
+.fstep small{color:var(--sub);font-size:13px;line-height:1.6;display:block}
+.fstep .who{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-top:6px;background:var(--tint);color:var(--deep)}
+.fstep .who.co{background:var(--ambbg);color:var(--amb)}
+.pick{display:grid;gap:12px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scr{background:#fff;color:#2b2f36;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.55}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px;letter-spacing:.04em}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.mayou table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+.mayou td{padding:3px 4px;border-top:1px solid light-dark(#f0dfb6,#4a3c1c);vertical-align:top}
+.mayou td:first-child{font-weight:700;white-space:nowrap}
+.kaku{display:inline-block;background:light-dark(#fde2e2,#4a1f1f);color:light-dark(#a12a2a,#ffb4b4);font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard ul{margin:6px 0 0;padding-left:18px;font-size:14px}.kcard li{margin:3px 0}
+.ans{display:inline-block;background:var(--teal);color:#fff;font-weight:900;border-radius:6px;padding:1px 10px;margin-right:6px;font-size:14px}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px;background:var(--paper);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--sub);font-weight:500;background:var(--tint)}
+table.cmp td:first-child{font-weight:700}
+.src{font-size:13px;color:var(--sub);padding-left:18px;columns:2 320px}.src a{color:var(--deep)}
+/* app screen: drawn after freee人事労務's help screenshots (left menu, blue buttons, white cards) */
+.fr{container-type:inline-size;background:#fff;color:#323232;min-height:460px;display:flex;flex-direction:column;font:12.5px/1.55 "Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;position:relative}
+.fr .addr{display:flex;align-items:center;gap:6px;background:#f1f3f4;border-bottom:1px solid #dcdcdc;padding:5px 10px;font-size:11px;color:#5f6368}
+.fr .addr span{flex:1;background:#fff;border:1px solid #dcdcdc;border-radius:99px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid #dcdcdc;background:#fff}
+.fr .logo{font-weight:700;color:#2864F0;font-size:14px;white-space:nowrap}.fr .logo small{color:#2864F0;font-size:14px;font-weight:700;margin-left:1px}
+.fr .co{display:flex;gap:12px;align-items:center;font-size:11px;color:#555;white-space:nowrap}
+.fr .fb{display:flex;flex:1;min-height:0}
+.fr .side{width:116px;flex:none;background:#fff;padding:8px 6px;display:flex;flex-direction:column;gap:1px;border-right:1px solid #dcdcdc}
+.fr .it{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:4px;color:#323232;font-weight:400;font-size:12px;white-space:nowrap}
+.fr .it i{font-style:normal;width:15px;text-align:center;color:#767676;font-size:12px}
+.fr .it.on{background:#e8effd;color:#1f4fb0;font-weight:700}.fr .it.on i{color:#1f4fb0}
+.fr .mn{flex:1;padding:10px 12px;display:grid;gap:8px;align-content:start;background:#f7f8fa;min-width:0}
+.fr .pb{display:inline-block;background:#2864F0;color:#fff;font-weight:700;font-size:12px;border-radius:4px;padding:6px 14px;text-align:center;white-space:nowrap}
+.fr .pb.lg{font-size:14px;padding:9px 0;width:100%}
+.fr .wb{display:inline-block;background:#fff;color:#323232;border:1px solid #c8c8c8;font-weight:700;font-size:12px;border-radius:4px;padding:5px 11px;text-align:center;white-space:nowrap}
+.fr .wb.lg{font-size:14px;padding:8px 0;width:100%}
+.fr .rb{color:#d63b3b;font-weight:700}
+.fr .lk{color:#2864F0;font-weight:700;white-space:nowrap}
+.fr .cd{border:1px solid #dcdcdc;border-radius:4px;padding:10px;background:#fff}
+.fr .rowc{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fr .chip{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 8px;white-space:nowrap}
+.fr .chip.work{background:#1aa39a;color:#fff}.fr .chip.gray{background:#8a94a3;color:#fff}.fr .chip.blue{background:#2864F0;color:#fff}.fr .chip.lt{background:#eef1f5;color:#4a5568}.fr .chip.ng{background:#fde8e8;color:#c53030}
+.fr .hm{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:start}
+.fr .rcol{display:grid;gap:10px}.fr .rcol .cd{font-size:11.5px}.fr .rcol b{display:block;font-size:12px;margin-bottom:4px}
+.fr .clk{font-size:40px;font-weight:700;letter-spacing:.02em;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;color:#2b2f36}.fr .clk small{font-size:18px;color:#6b7686;margin-left:2px}
+.fr .pbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+.fr .il{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.fr .il span{color:#2864F0;font-weight:700;padding:2px 4px}
+.fr .memo{margin-top:8px;background:#f7f8fa;border-radius:4px;padding:6px 8px;font-size:11.5px;color:#4a5568}
+.fr .yn{display:flex;align-items:center;gap:2px;flex-wrap:wrap;font-size:11.5px;color:#3d4a5c}
+.fr .yn b{margin-right:6px;font-size:12.5px}
+.fr .yn span{display:inline-grid;place-items:center;min-width:28px;height:24px;border-radius:99px;padding:0 4px}
+.fr .yn span.on{background:#2864F0;color:#fff;font-weight:700}
+.fr .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));background:#f4f5f7;border-radius:6px;padding:8px;gap:6px;font-size:10.5px;color:#5b6b80}
+.fr .sum b{display:block;font-size:13px;color:#2b2f36}
+.fr .tg{display:inline-flex;border:1px solid #2864F0;border-radius:5px;overflow:hidden;font-size:11px;font-weight:700}
+.fr .tg span{padding:3px 10px;color:#2864F0;background:#fff}.fr .tg span.on{background:#2864F0;color:#fff}
+.fr .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid #e3e7ee;border-top:1px solid #e3e7ee}
+.fr .cal>div{border-right:1px solid #e3e7ee;border-bottom:1px solid #e3e7ee;min-height:58px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;position:relative;background:#fff}
+.fr .cal>div.h{min-height:0;text-align:center;color:#6b7686;font-weight:700;padding:2px 0;background:#fff}
+.fr .cal .n{padding:2px 4px 0;font-weight:700;font-size:12px;line-height:1.2}
+.fr .cal .tx{padding:0 4px;font-size:9.5px;line-height:1.3}
+.fr .cal .ab{background:#eceff3;color:#5b6b80;text-align:right;padding:1px 4px;font-size:9.5px}
+.fr .cal>div.ent{background:#2f80e6;color:#fff}.fr .cal>div.ent .ab{background:#1d5fbf;color:#fff}
+.fr .cal>div.sun .n{color:#e0533d}.fr .cal>div.sat .n{color:#4f86d9}.fr .cal>div.sun .tx{color:#e0533d}.fr .cal>div.sat .tx{color:#4f86d9}
+.fr .cal>div.al::before{content:"⚠";position:absolute;top:2px;right:3px;color:#f08c00;font-size:11px}
+.fr .ov{position:absolute;inset:0;background:rgba(30,40,55,.5);display:grid;place-items:start center;padding:22px 10px;z-index:3;overflow:auto}
+.fr .mdl{background:#fff;border-radius:8px;width:min(100%,470px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.fr .mdl h4{margin:0;padding:12px 14px;font-size:15px;font-weight:900}
+.fr .mdl .mb{padding:4px 14px 12px;display:grid;gap:8px}
+.fr .mdl .mf{padding:10px 14px;border-top:1px solid #e3e7ee;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fr .mtab{display:flex;border-bottom:1px solid #e3e7ee;padding:0 14px}.fr .mtab span{padding:6px 18px;font-weight:700;color:#5b6b80}.fr .mtab span.on{color:#2864F0;box-shadow:inset 0 -2px 0 #2864F0}
+.fr .opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:4px;border:1px solid #dcdcdc;padding:7px 12px;font-weight:700;background:#fff}
+.fr .opt::after{content:"›";color:#5b6b80;font-size:15px}
+.fr .opt small{display:block;font-weight:400;color:#5b6b80;font-size:11px;line-height:1.4}
+.fr .bc{font-size:11px;color:#2864F0}.fr .bc em{font-style:normal;color:#5b6b80}
+.fr .pt{font-size:15px;font-weight:900;margin:0}
+.fr .frm{display:grid;grid-template-columns:8.5em minmax(0,1fr);font-size:11.5px}
+.fr .frm>div{padding:7px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fr .frm>div{border-bottom:1px solid #e8e8e8}
+.fr .frm>div:nth-child(odd){background:#f5f6f8;font-weight:700}
+.fr .frm>div:nth-child(odd){color:#3d4a5c}
+.fr .req{color:#d63b3b;background:#fde8e8;font-size:9.5px;border-radius:3px;padding:0 4px;font-weight:700}
+.fr .inp{border:1px solid #c5ccd6;border-radius:4px;padding:4px 8px;background:#fff;min-height:27px;min-width:9em;font-weight:700;color:#1b3a7a;flex:1}
+.fr .sl{border:1px solid #c5ccd6;border-radius:4px;padding:4px 8px;background:#fff;min-height:27px;min-width:8em;display:flex;justify-content:space-between;gap:8px;color:#2b2f36}
+.fr .sl::after{content:"⌄";color:#5b6b80}
+.fr .sl.ph{color:#8a94a3}
+.fr .ck{display:inline-flex;align-items:center;gap:6px}.fr .ck i{width:14px;height:14px;border:1.5px solid #8a94a3;border-radius:3px;display:inline-grid;place-items:center;font-style:normal;font-size:10px;color:#fff;font-weight:900}
+.fr .ck.on i{background:#2864F0;border-color:#2864F0}.fr .ck.on i::before{content:"✓"}
+.fr .flt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.fr .seg{display:inline-flex;border:1px solid #c5ccd6;border-radius:5px;overflow:hidden;font-size:11px}.fr .seg span{padding:3px 9px;border-right:1px solid #c5ccd6}.fr .seg span:last-child{border:none}.fr .seg span.on{background:#2864F0;color:#fff;font-weight:700}
+.fr table.t{border-collapse:collapse;width:100%;font-size:11px;background:#fff}
+.fr table.t th{background:#f5f5f5;font-weight:700;color:#555;text-align:left;padding:4px 6px;border-bottom:1px solid #dcdcdc;white-space:nowrap}
+.fr table.t td{border-bottom:1px solid #e8e8e8;padding:5px 6px}
+.fr .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr .slip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fr .bx{border:1px solid #dde2ea;border-radius:6px;overflow:hidden}.fr .bx>b{display:block;background:#f4f5f7;padding:4px 8px;font-size:11.5px}
+.fr .bx table{width:100%;border-collapse:collapse;font-size:11px}.fr .bx td{padding:4px 8px;border-top:1px solid #eef0f4}
+.fr .tot{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2b2f36;padding:4px 2px;font-weight:700}.fr .tot span:last-child{font-size:20px;font-variant-numeric:tabular-nums}
+.fr .mail{background:#f4f5f7;padding:14px;display:grid;gap:8px}
+.fr .mail .mh{font-size:11px;color:#5b6b80}.fr .mail .ms{font-size:14px;font-weight:700;color:#2b2f36}
+.fr .mail .mbody{background:#fff;border-radius:6px;padding:14px;display:grid;gap:8px}
+.fr .lnk{color:#2864F0;text-decoration:underline;word-break:break-all;display:inline-block;padding:2px 4px}
+.fr .note2{font-size:11px;color:#666;background:#fff;border:1px solid #e5e5e5;border-radius:4px;padding:6px 8px}
+.fr .ok-big{background:#f2faf4;border:1px solid #bfe3cc;border-radius:4px;padding:12px;text-align:center;color:#1e7b34;font-weight:700;font-size:14px}
+.fr .tile{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:8px 12px}
+.fr .lg-in{max-width:300px;margin:18px auto;display:grid;gap:10px;width:100%}
+.fr .lg-in .logo{text-align:center;font-size:22px}
+.fr .fld label{display:block;font-size:11px;color:#4a5568;font-weight:700;margin-bottom:2px}
+@container (max-width:520px){.fr .side{width:38px;padding:8px 3px}.fr .it{justify-content:center;padding:7px 0}.fr .it .l{display:none}.fr .co .cn{display:none}.fr .hm{grid-template-columns:1fr}.fr .rcol{display:none}.fr .frm{grid-template-columns:1fr}.fr .frm>div:nth-child(odd){padding-bottom:0;background:none;border-bottom:none}.fr .frm>div:nth-child(even){background:none}.fr .mn{padding:10px}.fr .cal>div{min-height:50px}.fr .cal .tx{display:none}}
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:2px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:6px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:2}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;z-index:5;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:600px){.pickrow>span{width:100%}table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:7px 6px}}
+</style>
+
+
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT　freee人事労務</div>
+  <h1>お給料の計算のために、毎月していただくこと</h1>
+  <p class="lead">お給料は、freee人事労務に入った勤怠（出勤・退勤の時刻）をもとに計算します。従業員の方は毎日の打刻と月末の締め申請を、会社のご担当者さまは承認と変更のご連絡をお願いします。</p>
+  <div class="flow">
+    <div class="fstep"><span class="when">毎日</span><b>出勤・退勤を打刻</b><small>休憩の前後も押します</small><span class="who">従業員</span></div>
+    <div class="fstep"><span class="when">気づいたとき</span><b>打刻漏れ・まちがいを直す</b><small>修正か、勤務時間修正申請</small><span class="who">従業員</span></div>
+    <div class="fstep"><span class="when">締め日 <span class="kaku">要確認</span></span><b>月次勤怠締め申請</b><small>色のない日がないか見てから</small><span class="who">従業員</span></div>
+    <div class="fstep"><span class="when">締め日の翌日ごろ <span class="kaku">要確認</span></span><b>申請を承認して確定</b><small>未申請の人に声かけ</small><span class="who co">会社のご担当者</span></div>
+    <div class="fstep"><span class="when">支払日の前 <span class="kaku">要確認</span></span><b>給与計算・明細の公開</b><small>だれが行うかは相談中</small><span class="who co">notte または会社</span></div>
+    <div class="fstep"><span class="when">支払日</span><b>給与明細を確認</b><small>勤務日数や残業時間を見ます</small><span class="who">従業員</span></div>
+  </div>
+
+  <div class="pick">
+    <div class="pickrow"><span>従業員の方</span><div class="pickrow" id="tabsA"></div></div>
+    <div class="pickrow"><span>会社の担当者</span><div class="pickrow" id="tabsB"></div></div>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>freee人事労務の画面（再現イメージ）</span><span id="sys"></span></div><div class="scr" id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面は、freeeの公式ヘルプにある画面写真をもとに、左のメニューの並び・ボタンの名前と色・置き場所を似せて描いたものです。細かいところは実際の画面と違うことがあります。会社の設定（打刻のしかた・申請のルール）によって、出てくるボタンが変わります。スマホのアプリ「freee人事労務」でも同じ流れで操作できます。名前・時刻・金額はすべて見本です。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">だれが何をするか</div>
+  <h2>会社とnotteの分担（案）</h2>
+  <p class="lead">notteがお給料の計算をどこまでお引き受けするかは、いま社内で決めているところです。決まりしだい、この表を書き直します。</p>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>すること</th><th>従業員</th><th>会社のご担当者</th><th>notte</th></tr></thead>
+    <tbody>
+    <tr><td>毎日の打刻・打刻の修正</td><td>○</td><td>直すのを手伝う</td><td>－</td></tr>
+    <tr><td>月次勤怠締め申請</td><td>○</td><td>未申請の人に声かけ</td><td>－</td></tr>
+    <tr><td>締め申請の承認・勤怠の確定</td><td>－</td><td>○</td><td><span class="kaku">要確認</span></td></tr>
+    <tr><td>入社のときの情報入力</td><td>○</td><td>招待を送る</td><td>招待を送るか <span class="kaku">要確認</span></td></tr>
+    <tr><td>住所・口座・家族の変更</td><td>申請する</td><td>承認する</td><td><span class="kaku">要確認</span></td></tr>
+    <tr><td>基本給・手当・控除の設定</td><td>－</td><td>notteに連絡</td><td>設定する <span class="kaku">要確認</span></td></tr>
+    <tr><td>給与計算・明細の確定と公開</td><td>－</td><td>内容を確認</td><td><span class="kaku">要確認</span></td></tr>
+    <tr><td>給与明細の確認</td><td>○</td><td>－</td><td>－</td></tr>
+    </tbody></table></div>
+  <div class="kubun">
+    <div class="kcard"><div class="n">会社のご担当者さまへ</div><h3>次のことがあったら、早めにnotteへお知らせください <span class="kaku">要確認</span></h3>
+      <ul><li>入社する人・退職する人がいる（日付）</li><li>昇給、手当の追加や変更がある</li><li>休職・産休・育休に入る人がいる</li><li>賞与を支払う予定がある</li><li>締め日・支払日を変えたい</li></ul>
+      <p class="note">基本給・手当・控除・税・社会保険の欄は、従業員ご本人は直せません（freeeの仕様）。</p></div>
+    <div class="kcard"><div class="n">決めておくこと</div><h3>会社ごとに、最初に決めておく3つ <span class="kaku">要確認</span></h3>
+      <ul><li><b>打刻のしかた：</b>スマホ・パソコン、共有のタブレット、ICカードなど</li><li><b>直し方のルール：</b>本人が直してよいか、申請して承認か</li><li><b>締め日と承認する人：</b>月次勤怠締め申請の申請経路</li></ul>
+      <p class="note">打刻の修正や勤怠カレンダーでの入力は、管理者の設定でできる・できないが変わります。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">よくあるご質問</div>
+  <h2>迷いやすいところ</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">Q1</div><h3>打刻を忘れた日が、前の日より前です</h3>
+      <p style="margin:6px 0 0"><span class="ans">直せます</span>ホーム画面から直せるのは、今日と前の出勤日だけです。</p>
+      <ul><li>それより前は［勤怠］のカレンダーで入力するか、勤務時間修正申請を出します。</li><li>どちらを使うかは、会社のルールに従ってください。</li></ul></div>
+    <div class="kcard"><div class="n">Q2</div><h3>freeeからメールが届きません</h3>
+      <p style="margin:6px 0 0"><span class="ans">ログインIDの方は届きません</span>メールアドレスではなくログインIDで招待された方には、freeeからのメールは届きません。</p>
+      <ul><li>明細の公開や差し戻しは、会社のご担当者から直接お知らせします。</li><li>迷惑メールのフォルダも確かめてください。</li></ul></div>
+    <div class="kcard"><div class="n">Q3</div><h3>申請経路は「指定なし」でいいですか？</h3>
+      <p style="margin:6px 0 0"><span class="ans" style="background:light-dark(#c2410c,#f08a4b)">避けてください</span>住所や口座などの変更申請で「指定なし」を選ぶと、会社の全員がその申請を見られます。</p>
+      <ul><li>会社から言われた経路を選びます。</li></ul></div>
+  </div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月5日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/48633623645721">freee 打刻機能で勤怠を登録する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/35135463558297">freee 日々の勤怠を入力・打刻する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/360032604231">freee 勤怠の申請をする（従業員）</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/48990033325209">freee iOS版での勤怠申請・月次勤怠締め申請</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/35133135839769">freee 1か月分の勤怠を締める</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203309730">freee 入社時の情報を従業員自身が登録する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203072074">freee メールアドレスで従業員を招待する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/49374249664921">freee【従業員向け】身上変更の申請を行う</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/205936390">freee 従業員の情報を編集する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/202849570">freee 給与明細を確認・発行する</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const KAKU='<span class="kaku">要確認</span>';
+let cur='',done=new Set();
+const H=id=>id&&cur===id?' data-hot':'';
+const D=id=>done.has(id);
+const CO='サンプル商事株式会社';
+const MENU=[['ホーム','⌂'],['従業員情報','☺'],['勤怠','◷'],['申請','✎'],['給与','¥'],['賞与','★'],['年末調整','↗']];
+/* APP: the whole freee人事労務 window. on = active menu, hotMenu = id when a menu item is the thing to press */
+const ADDR='<div class="addr">🔒<span>p.secure.freee.co.jp</span></div>';
+const APP=(on,body,o={})=>`<div class="fr">${ADDR}<div class="hd"><span class="logo">freee<small>人事労務</small></span><span class="co"><span class="cn">🏢 ${CO}</span><span>👤</span><span>?</span></span></div><div class="fb"><nav class="side">${MENU.map(([l,i])=>`<span class="it${l===on?' on':''}"${o.hm&&l===o.hmL?H(o.hm):''}><i>${i}</i><span class="l">${l}</span></span>`).join('')}</nav><div class="mn">${body}</div></div>${o.ov||''}</div>`;
+const MOD=(title,body,foot,tabs='')=>`<div class="ov"><div class="mdl"><h4>${title}</h4>${tabs}<div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div></div>`;
+const PB=(id,l,c='')=>`<span class="pb ${c}"${H(id)}>${l}</span>`;
+const WB=(id,l,c='')=>`<span class="wb ${c}"${H(id)}>${l}</span>`;
+const RC=(t,b,id='')=>`<div class="cd rowc"><span>${t}</span>${WB(id,b+' ›')}</div>`;
+const RCOL=()=>`<div class="rcol"><div class="cd"><b>🔔 お知らせ</b>新しいお知らせはありません</div><div class="cd"><b>✉ メッセージ</b>あなたへのメッセージ<div style="margin-top:6px">${WB('','確認 ›')}</div></div></div>`;
+/* HOME: state 0 before 出勤, 1 勤務中, 2 休憩中, 3 勤務中(午後), 4 退勤済 */
+const HOME=(state,hot='',o={})=>{
+ const tm=[['09','00','03'],['12','00','10'],['13','00','05'],['18','00','02'],['18','00','40']][state];
+ const chip=state===0?'':state===2?'<span class="chip lt">休憩中</span>':state===4?'<span class="chip gray">退勤済</span>':'<span class="chip work">勤務中</span>';
+ const btn=state===0?PB(hot==='in'?'in':'','出勤','lg'):state===2?PB(hot==='be'?'be':'','休憩終了','lg'):state===4?'':PB(hot==='out'?'out':'','退勤','lg')+WB(hot==='bs'?'bs':'','休憩開始','lg');
+ const date=o.date||'2026年11月12日（木）';
+ const memo=o.memo?`<div class="memo">≡ メモ：${o.memo}</div>`:'';
+ const cards=o.join?RC('あなたの入社手続きを確認する','入社手続き',hot==='form'?'form':''):RC('あなたの従業員情報を確認する','従業員情報');
+ return APP('ホーム',`<div class="hm"><div style="display:grid;gap:10px"><div class="cd"><div class="rowc" style="justify-content:center;gap:8px"><b>${date}</b>${chip}${state===4?'<span class="lk" style="font-size:11px">🗑 取消し</span>':''}</div><div class="clk">${tm[0]}:${tm[1]}<small>:${tm[2]}</small></div>${btn?`<div class="pbtn">${btn}</div>`:''}<div class="il"><span${hot==='memo'?H('memo'):''}>≡ メモ</span><span${hot==='fix'?H('fix'):''}>🕐 修正</span><span${hot==='cal'?H('cal'):''}>📅 勤怠カレンダー</span></div>${memo}${o.extra||''}</div>${cards}${RC('あなたの勤怠を確認する','勤怠',hot==='kinc'?'kinc':'')}${RC('あなたの給与明細を確認する','給与明細',hot==='slipc'?'slipc':'')}</div>${RCOL()}</div>`,o.app||{});
+};
+/* KIN: the 勤怠 page with year nav, 締め申請 card, summary and calendar */
+const YN=(y,m,id='')=>`<div class="yn"><b>← ${y}年</b>${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<span class="${x===m?'on':''}"${x===m?H(id):''}>${x}月</span>`).join('')}<b style="margin-left:4px">→</b></div>`;
+const CAL=(o={})=>{let h=['日','月','火','水','木','金','土'].map(x=>`<div class="h">${x}</div>`).join('');
+ for(let d=1;d<=21;d++){const wd=(d-1)%7;const sun=wd===0,sat=wd===6,hol=d===3;
+  if(sun||sat||hol){h+=`<div class="${sun||hol?'sun':'sat'}"><span class="n">${d}</span><span class="tx">${hol?'祝日':sun?'法定休日':'所定休日'}</span><span class="ab">申請</span></div>`;continue}
+  const miss=d===12&&!o.fixed;const past=d<=(o.upto||21);
+  if(miss){h+=`<div class="al"${o.missId?H(o.missId):''}><span class="n">${d}</span><span class="tx" style="color:#c2410c">勤怠を登録してください</span><span class="ab"${o.apId?H(o.apId):''}>申請</span></div>`;continue}
+  h+=past?`<div class="ent"><span class="n">${d}</span><span class="tx">通常勤務<br>09:00〜18:00</span><span class="ab">申請</span></div>`:`<div><span class="n">${d}</span><span class="tx"></span><span class="ab">申請</span></div>`}
+ return `<div class="cal">${h}</div>`};
+const KIN=(o={})=>APP('勤怠',`${YN(2026,11,o.ymId||'')}<div class="rowc"><b style="font-size:14px">札幌 花子</b><span class="lk" style="font-size:11px">⬇ 日次データ出力</span></div><div class="cd rowc"><span><b>月次勤怠締め申請</b> <span class="chip ${o.applied?'blue':'lt'}">${o.applied?'申請中':'未申請'}</span></span>${o.applied?'':PB(o.mkId||'','申請を作成')}</div><div class="sum"><div>労働日数<b>${o.fixed?14:13}日</b></div><div>総勤務時間<b>${o.fixed?'112:00':'104:00'}</b></div><div>時間外労働<b>0:00</b></div><div>欠勤日数<b>0日</b></div><div>有休取得数<b>0日</b></div><div>有休残数<b>10日</b></div></div><div style="font-size:11px;color:#4a5568">2026年12月15日払い（2026年11月1日〜2026年11月30日 勤務分）</div><div><span class="tg"><span class="on">カレンダー</span><span>リスト</span><span>テーブル</span></span></div>${CAL(o)}`,{hm:o.hm,hmL:'勤怠',ov:o.ov});
+const DAYMOD=(id)=>MOD('11月12日(木)の勤怠',`<div class="frm"><div>勤怠</div><div><span class="sl">出勤</span></div><div>出退勤</div><div><span class="inp" style="flex:none;min-width:4.5em">09:00</span>〜<span class="inp" style="flex:none;min-width:4.5em">${D(id)?'18:00':''}</span></div><div>休憩</div><div><span class="inp" style="flex:none;min-width:4.5em">12:00</span>〜<span class="inp" style="flex:none;min-width:4.5em">13:00</span></div><div>勤怠メモ</div><div><span class="inp">退勤の押し忘れ</span></div></div>`,`${PB(id,'保存')}${WB('','閉じる')}<span class="ck"><i></i>続けて入力</span><span class="rb" style="margin-left:auto">未入力に戻す</span>`);
+const NEWMOD=(tab,body)=>MOD('申請の新規作成',body,WB('','キャンセル'),`<div class="mtab">${tab}</div>`);
+const OPT=(id,l,s='')=>`<div class="opt"${H(id)}><span>${l}${s?`<small>${s}</small>`:''}</span></div>`;
+const APPLY=(title,crumb,rows,sendId,after='')=>`<div class="bc">ホーム › ${crumb} › <em>申請作成</em></div><p class="pt">${title}</p><div class="frm">${rows}<div>申請経路 <span class="req">必須</span></div><div><span class="sl">承認者を指定</span><span style="font-size:11px">承認者</span><span class="sl">総務 一郎</span></div></div>${D(sendId)?after:`<div style="display:flex;gap:8px">${PB(sendId,'申請')}${WB('','キャンセル')}</div>`}`;
+const LIST=(o={})=>APP('申請',`<div class="rowc"><p class="pt">申請一覧</p><span class="lk" style="font-size:11px">freee全ての申請承認を確認 ↗</span></div><div class="mtab" style="padding:0"><span class="${o.tab==='承認'?'':'on'}">申請</span><span class="${o.tab==='承認'?'on':''}">承認</span></div><div class="flt"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="wb" style="padding:3px 8px;font-size:11px">フィルタ</span><span class="seg"><span class="on">申請中</span><span>差戻し</span><span>承認済</span><span>全て</span></span></span>${o.tab==='承認'?'':WB(o.newId||'','＋ 新規作成')}</div>${o.rows||'<div style="text-align:center;color:#6b7686;padding:22px 0">確認が必要な申請はありません。</div>'}`,{hm:o.hm,hmL:'申請',ov:o.ov});
+const MAIL=(sub,inner)=>`<div class="mail"><div class="mh">差出人：freee人事労務</div><div class="ms">${sub}</div><div class="mbody">${inner}</div></div>`;
+const SLIP=(o={})=>APP('給与',`${YN(2026,12,o.monId||'')}<div class="rowc"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">札幌 花子</b><span class="chip blue">2026年12月15日支払い</span></span><span class="lk"${H(o.prId||'')}>🖨 印刷</span></div><div style="font-size:11px;color:#4a5568">賃金計算期間　2026年11月1日〜2026年11月30日</div><div${H(o.chkId||'')} style="display:grid;gap:8px;padding:2px"><div class="tot"><span>差引総支給額</span><span>190,300</span></div><div class="slip"><div class="bx"><b>支給</b><table><tr><td>基本給</td><td class="num">220,000</td></tr><tr><td>残業手当</td><td class="num">10,400</td></tr><tr><td>通勤手当</td><td class="num">9,800</td></tr><tr><td><b>総支給額</b></td><td class="num"><b>240,200</b></td></tr></table></div><div class="bx"><b>控除</b><table><tr><td>健康保険・厚生年金</td><td class="num">34,200</td></tr><tr><td>雇用保険</td><td class="num">1,500</td></tr><tr><td>所得税・住民税</td><td class="num">14,200</td></tr><tr><td><b>控除合計</b></td><td class="num"><b>49,900</b></td></tr></table></div></div><div class="bx"><b>勤怠</b><table><tr><td>労働日数</td><td class="num">20日</td><td>時間外労働</td><td class="num">6:30</td></tr><tr><td>有休取得数</td><td class="num">1日</td><td>欠勤日数</td><td class="num">0日</td></tr></table></div></div>`,{hm:o.hm,hmL:'給与'});
+const S=(hot,t,d,scr,extra={})=>Object.assign({hot,t,d,scr},extra);
+
+const SC={
+ daily:{name:'毎日の打刻',sub:'毎日',g:'A',steps:[
+  S('l','freee人事労務にログインします','会社から届いた招待でパスワードを決めた方は、メールアドレスとパスワードで入ります。ログインIDをもらった方は、ログインIDで入ります。',()=>`<div class="fr">${ADDR}<div class="mn" style="background:#f7f8fa"><div class="lg-in"><span class="logo">freee<small>人事労務</small></span><div class="fld"><label>メールアドレス（またはログインID）</label><div class="inp">hanako@example.jp</div></div><div class="fld"><label>パスワード</label><div class="inp">●●●●●●●●</div></div>${PB('l','ログイン','lg')}</div></div></div>`),
+  S('in','ホーム画面の青い［出勤］を押します','ログインすると、ホーム画面の左上に今日の日付と時計が出ます。そのとき押せるボタンだけが表示されます。',()=>HOME(0,'in'),{mayou:['ボタンが出てこないとき','パソコン・スマホでの打刻は、会社が許可したときだけ使えます。共有のタブレットやICカードで打刻する会社もあります。会社のご担当者にお尋ねください。']}),
+  S('bs','お昼休みに入るときは、白い［休憩開始］を押します','「勤務中」の印がつき、青い［退勤］と白い［休憩開始］が並びます。休憩も打刻します。',()=>HOME(1,'bs'),{mayou:['休憩の長さの目安','<table><tr><td>6時間を超えて働く日</td><td>45分以上</td></tr><tr><td>8時間を超えて働く日</td><td>1時間以上</td></tr></table>']}),
+  S('be','休憩が終わったら［休憩終了］を押します','押し忘れると、ずっと休憩中のままになります。',()=>HOME(2,'be'),{}),
+  S('memo','伝えたいことがあれば、時計の下の［メモ］に書きます','遅れた理由などを書いておくと、会社のご担当者が見られます。何もなければ空けたままで大丈夫です。',()=>HOME(3,'memo')),
+  S('out','帰るときに青い［退勤］を押します','残業した日も、実際に帰る時刻に押します。',()=>HOME(3,'out',{memo:'電車遅延のため9:10着'})),
+  S('cal','［勤怠カレンダー］で今日の記録を確かめます','「退勤済」の印がつけば今日の打刻はおわりです。押しまちがえたときは、すぐ横の［取消し］で直せます。',()=>D('cal')?KIN({fixed:true,upto:12}):HOME(4,'cal',{memo:'電車遅延のため9:10着'}),{last:1})
+ ]},
+ fix:{name:'打刻を直す',sub:'忘れた・まちがえた',g:'A',steps:[
+  S('fix','今日か前の出勤日なら、時計の下の［修正］を押します','ホーム画面から直せるのは、今日と前の出勤日だけです。見本は、きのう（11月12日）の退勤を押し忘れたところです。',()=>HOME(0,'fix',{date:'2026年11月13日（金）'}),{mayou:['［修正］が出ないとき','打刻の修正は、会社が許可したときだけ使えます。出ないときは、カレンダーか申請で直します（このあとの手順）。']}),
+  S('fx','直したい時刻と、理由を入れて登録します','変更前の時刻も記録に残ります。',()=>HOME(0,'',{date:'2026年11月13日（金）',app:{ov:MOD('打刻の修正',`<div class="frm"><div>対象日</div><div>2026年11月12日（木）</div><div>打刻</div><div><span class="sl">退勤</span></div><div>修正後の時刻</div><div><span class="inp">18:30</span></div><div>理由</div><div><span class="inp">退勤の押し忘れ</span></div></div>`,`${PB('fx','登録')}${WB('','キャンセル')}`)}})),
+  S('kin','それより前の日は、左のメニューの［勤怠］を開きます','カレンダーで1日ずつ確かめられます。勤怠を入れた日は青くなっています。',()=>HOME(0,'',{date:'2026年11月13日（金）',app:{hm:'kin',hmL:'勤怠'}})),
+  S('miss','⚠の印がついた白い日を押します','出勤した日なのに勤怠がない日は、青くならずに⚠の印がつきます。',()=>KIN({upto:12,missId:'miss'})),
+  S('day','出退勤・休憩を入れて［保存］を押します','出退勤は残業を含めた実際の時刻です。休みの日は「勤怠」を有休や欠勤に変えます。',()=>KIN({upto:12,ov:DAYMOD('day')}),{mayou:['カレンダーで直せないとき','カレンダーでの入力は、会社が許可したときだけ使えます。直せないときは、次の勤務時間修正申請を出します。カレンダーで直すと、変更前の時刻は残りません。']}),
+  S('ap','申請で直す会社は、その日の下の［申請］を押します','申請は会社のご担当者が承認すると反映されます。',()=>KIN({upto:12,apId:'ap'})),
+  S('kind','「勤怠」のタブで［勤務時間修正］を選びます','日付はカレンダーで選んだ日が自動で入ります。',()=>KIN({upto:12,ov:NEWMOD('<span class="on">勤怠</span><span>身上変更</span>',OPT('kind','勤務時間修正')+OPT('','遅刻')+OPT('','早退')+OPT('','残業')+OPT('','休暇','有休　特別休暇　代休')+OPT('','欠勤'))}),{mayou:['種類が出てこないとき','会社の設定で使える申請だけが並びます。見当たらないときは、会社のご担当者にお尋ねください。']}),
+  S('send','直す時刻と申請経路を入れて、青い［申請］を押します','承認されると勤怠に反映されます。［申請］メニューの申請一覧で状態を確かめられます。',()=>APP('勤怠',APPLY('勤務時間修正申請を作成','勤怠',`<div>対象日 <span class="req">必須</span></div><div><span class="inp" style="flex:none">2026-11-12</span></div><div>出退勤</div><div><span class="inp" style="flex:none;min-width:4.5em">09:00</span>〜<span class="inp" style="flex:none;min-width:4.5em">18:00</span></div><div>申請理由</div><div><span class="inp">退勤の押し忘れ</span></div>`,'send','<div class="ok-big">申請しました（承認待ち）</div>')+``),{last:1})
+ ]},
+ close:{name:'月末の締め申請',sub:'締め日',g:'A',steps:[
+  S('kin','左のメニューの［勤怠］を開きます','締め日がきたら、ひと月分の勤怠を確かめて申請します。',()=>HOME(0,'',{date:'2026年11月30日（月）',app:{hm:'kin',hmL:'勤怠'}})),
+  S('ym','上の月の並びで、締める月を選びます','選んだ月が青い丸になります。見本は11月分です。',()=>KIN({ymId:'ym'})),
+  S('miss','⚠の日がないか確かめ、あれば直します','⚠の日が残っていると、正しく計算できません。「打刻を直す」の手順で直します。',()=>KIN({missId:'miss',fixed:D('miss')}),{mayou:['申請の前に見る3つ','<table><tr><td>⚠の日</td><td>出勤した日はすべて青くなっている</td></tr><tr><td>休んだ日</td><td>有休・欠勤が入っている</td></tr><tr><td>時刻</td><td>退勤の押し忘れで長くなっていない</td></tr></table>']}),
+  S('mk','「月次勤怠締め申請」の右の青い［申請を作成］を押します','スマホのアプリでは、画面の下の「月次勤怠締め申請」を押します。',()=>KIN({fixed:true,mkId:'mk'})),
+  S('route','申請経路で「承認者を指定」のまま、承認者を選びます','会社から言われた承認する人を選びます。',()=>KIN({fixed:true,ov:MOD('月次勤怠締め申請を作成',`<div class="frm"><div>対象月</div><div>2026年12月の支払分</div><div>申請経路 <span class="req">必須</span></div><div><span class="sl">承認者を指定</span></div><div>承認者</div><div><span class="sl${D('route')?'':' ph'}"${H('route')}>${D('route')?'総務 一郎':'選択してください'}</span></div><div>承認ステップ</div><div>ステップ1　申請時に承認者を指定</div></div>`,`${PB('','申請')}${WB('','キャンセル')}`)})),
+  S('send','青い［申請］を押します','これで従業員の方の作業はおわりです。承認されると、その月の勤怠が確定します。',()=>D('send')?KIN({fixed:true,applied:true}):KIN({fixed:true,ov:MOD('月次勤怠締め申請を作成',`<div class="frm"><div>対象月</div><div>2026年12月の支払分</div><div>申請経路 <span class="req">必須</span></div><div><span class="sl">承認者を指定</span></div><div>承認者</div><div><span class="sl">総務 一郎</span></div><div>承認ステップ</div><div>ステップ1　申請時に承認者を指定</div></div>`,`${PB('send','申請')}${WB('','キャンセル')}`)}),{last:1,mayou:['対象月の書き方','対象月は「支払う月」で表示されます。11月に働いた分を12月に払う会社なら「2026年12月の支払分」です。申請のあとで直したいときは、会社のご担当者に差し戻してもらってから直します。']})
+ ]},
+ join:{name:'入社したとき',sub:'はじめの1回',g:'A',steps:[
+  S('m1','会社からの招待メールのリンクを開きます','メールアドレスで招待された方に届きます。ログインIDの方は、会社から伝えられたIDと仮のパスワードを使います。',()=>`<div class="fr">${MAIL(`${CO}様よりfreee人事労務に招待されました`,`<div>${CO} 様から、freee人事労務への招待が届いています。下のリンクからパスワードを設定してください。</div><span class="lnk"${H('m1')}>https://（招待のリンク）</span>`)}<div class="mn"><div class="note2">すでにfreeeを使っている方には「アカウント追加登録のお知らせ」という件名で届きます。</div></div></div>`),
+  S('p2','パスワードを決め、利用規約を読んで同意にチェックします','パスワードは忘れないように控えてください。',()=>`<div class="fr">${ADDR}<div class="mn" style="background:#f7f8fa"><div class="lg-in"><span class="logo">freee<small>人事労務</small></span><div class="fld"><label>メールアドレス</label><div class="inp">hanako@example.jp</div></div><div class="fld"><label>パスワード</label><div class="inp">●●●●●●●●</div></div><span class="ck${D('p2')?' on':''}"${H('p2')}><i></i>利用規約とプライバシーポリシーを読んで同意する</span>${PB('','設定してログインする','lg')}</div></div></div>`),
+  S('p3','［設定してログインする］を押します','ログインIDの方は［設定する］です。',()=>`<div class="fr">${ADDR}<div class="mn" style="background:#f7f8fa"><div class="lg-in"><span class="logo">freee<small>人事労務</small></span><div class="fld"><label>メールアドレス</label><div class="inp">hanako@example.jp</div></div><div class="fld"><label>パスワード</label><div class="inp">●●●●●●●●</div></div><span class="ck on"><i></i>利用規約とプライバシーポリシーを読んで同意する</span>${PB('p3','設定してログインする','lg')}</div></div></div>`),
+  S('form','ホームの「あなたの入社手続きを確認する」の［入社手続き］を押します','ログインすると、ホーム画面に入社手続きの案内が出ています。',()=>HOME(0,'form',{join:1})),
+  S('me','項目を1つずつ開いて入力し、保存します','見本は本人情報です。家族は「家族情報を追加」で足します。会社によって、出てくる項目は少し違います。',()=>APP('ホーム',`<p class="pt">入社手続き</p>${[['本人情報','me'],['家族情報'],['緊急連絡先'],['社会保険・労働保険'],['所得税・住民税'],['通勤手当'],['口座・振込方法'],['前職情報']].map(([x,id])=>`<div class="tile"${H(id||'')}><b>${x}</b><span class="chip ${id&&D(id)?'blue':'lt'}">${id&&D(id)?'入力済':'未入力'}</span></div>`).join('')}`)),
+  S('all','ほかの項目もすべて「入力済」にします','口座・振込方法は、お給料の振込先です。通帳を見ながら入れます。',()=>APP('ホーム',`<p class="pt">入社手続き</p><div class="tile"><b>本人情報</b><span class="chip blue">入力済</span></div><div${H('all')} style="display:grid;gap:10px">${['家族情報','緊急連絡先','社会保険・労働保険','所得税・住民税','通勤手当','口座・振込方法','前職情報'].map(x=>`<div class="tile"><b>${x}</b><span class="chip ${D('all')?'blue':'lt'}">${D('all')?'入力済':'未入力'}</span></div>`).join('')}</div>`),{mayou:['マイナンバーの欄','マイナンバーは、会社がfreeeマイナンバー管理の招待を送ったときに入力します。前職がある方は、前の会社の源泉徴収票を手元に。']}),
+  S('sub','［提出］を押し、確認画面でもう一度［提出］を押します','提出すると会社のご担当者に知らせが届きます。提出したあとは自分では直せません。',()=>APP('ホーム',`<p class="pt">入社手続き</p><div class="note2">すべての項目が「入力済」になりました。</div>${D('sub')?'<div class="ok-big">提出しました</div>':`<div>${PB('sub','提出')}</div>`}`),{last:1,mayou:['差し戻されたとき','会社から差し戻されると、メールで知らせが届き、ログイン後に「差し戻し」と出ます。直してもう一度提出します。ログインIDの方にはメールは届きません。']})
+ ]},
+ change:{name:'住所・口座が変わったとき',sub:'身上変更',g:'A',steps:[
+  S('menu','左のメニューの［申請］を開きます','引越し・結婚・口座の変更などは、申請で会社に知らせます。',()=>HOME(0,'',{app:{hm:'menu',hmL:'申請'}})),
+  S('new','申請一覧の右の［＋ 新規作成］を押します','「申請」のタブに、自分が出した申請が並びます。',()=>LIST({newId:'new'})),
+  S('tab','上の［身上変更］のタブを開きます','最初は「勤怠」のタブが開いています。',()=>LIST({ov:NEWMOD(`<span>勤怠</span><span${H('tab')}>身上変更</span>`,OPT('','勤務時間修正')+OPT('','遅刻')+OPT('','早退')+OPT('','残業'))})),
+  S('kind','変わったことに合う申請を選びます','見本は引越しなので［住所変更］です。',()=>LIST({ov:NEWMOD('<span>勤怠</span><span class="on">身上変更</span>',OPT('','氏名変更')+OPT('','家族情報変更')+OPT('kind','住所変更','引っ越しによる住所の変更やそれに伴う通勤経路を変更できる申請です。')+OPT('','通勤経路変更')+OPT('','振込口座情報変更'))}),{}),
+  S('rt','変更開始日と変更理由を入れます','変更開始日は、会社のご担当者と相談して決めます。',()=>APP('申請',APPLY('住所変更申請を作成','申請一覧',`<div>変更開始日 <span class="req">必須</span></div><div><span class="inp" style="flex:none"${H('rt')}>${D('rt')?'2026-12-01':''}</span></div><div>変更理由</div><div><span class="inp">${D('rt')?'引越しのため':''}</span></div>`,'send')),{mayou:['申請経路は「承認者を指定」のまま','会社から言われた承認する人を選びます。「指定なし」を選ぶと、会社の全員がこの申請を見られます。']}),
+  S('addr','新しい住所を入れます','住民票の住所のとおりに書きます。',()=>APP('申請',APPLY('住所変更申請を作成','申請一覧',`<div>変更開始日 <span class="req">必須</span></div><div><span class="inp" style="flex:none">2026-12-01</span></div><div>変更理由</div><div><span class="inp">引越しのため</span></div><div>新しい住所</div><div><span class="inp"${H('addr')}>${D('addr')?'札幌市中央区南○条西○丁目':''}</span></div>`,'send')+``)),
+  S('send','いちばん下の青い［申請］を押します','会社のご担当者が承認すると、登録が変わります。',()=>APP('申請',APPLY('住所変更申請を作成','申請一覧',`<div>変更開始日 <span class="req">必須</span></div><div><span class="inp" style="flex:none">2026-12-01</span></div><div>新しい住所</div><div><span class="inp">札幌市中央区南○条西○丁目</span></div>`,'send','<div class="ok-big">申請しました（承認待ち）</div>')),{last:1})
+ ]},
+ slip:{name:'給与明細を見る',sub:'支払日',g:'A',steps:[
+  S('n','明細ができると「今月の給与明細が発行されました」というメールが届きます','メールの［給与明細を見る］から開けます。会社の設定により、スマホアプリ・LINE・Slackで届くこともあります。',()=>`<div class="fr">${MAIL('今月の給与明細が発行されました',`<div>札幌 花子 様</div><div>お仕事お疲れさまです！ 給与明細が発行されました</div><div>${CO}より 2026年11月1日〜2026年11月30日 勤務分の給与明細が発行されました。</div><div style="text-align:center">${PB('n','給与明細を見る')}</div><div style="font-size:10.5px;color:#6b7686">このメールには返信できません。</div>`)}<div class="mn"><div class="note2">ログインIDの方にはメールは届きません。ログインして見てください。</div></div></div>`),
+  S('slipc','ログインしたときは、ホームの［給与明細］を押します','「あなたの給与明細を確認する」の右にあります。左のメニューの［給与］からも開けます。',()=>HOME(0,'slipc',{date:'2026年12月15日（火）'})),
+  S('mon','上の月の並びで、見たい月を押します','支払った月で並んでいます。名前の横に支払日が出ます。',()=>SLIP({monId:'mon'})),
+  S('chk','差引総支給額と、支給・控除・勤怠を確かめます','勤怠と合っていないところがあれば、会社のご担当者にお知らせください。',()=>SLIP({chkId:'chk'}),{mayou:['見ておきたいところ','<table><tr><td>勤怠</td><td>労働日数・時間外・有休が、自分の記録と合っている</td></tr><tr><td>手当</td><td>通勤手当や新しい手当が入っている</td></tr><tr><td>住民税</td><td>6月に金額が変わります</td></tr></table>']}),
+  S('pr','控えがほしいときは、右上の［印刷］からPDFにします','ブラウザの印刷でPDFとして保存できます。',()=>SLIP({prId:'pr'}),{last:1})
+ ]},
+ boss:{name:'締め申請の承認と確定',sub:'締め日の翌日ごろ',g:'B',steps:[
+  S('list','左のメニューの［勤怠］から、勤怠の一覧を開きます','従業員ごとの申請の状態が一覧で見られます。管理者の方の画面です。',()=>HOME(0,'',{date:'2026年12月1日（火）',app:{hm:'list',hmL:'勤怠'}})),
+  S('row','「勤怠締め」の列で、未申請の人を確かめます','未申請の人には、⚠の日がないか見てから申請するよう声をかけます。',()=>APP('勤怠',`${YN(2026,11)}<div class="scroll"><table class="t"><tr><th>従業員</th><th>勤怠締め</th><th>労働日数</th></tr><tr><td>札幌 花子</td><td><span class="chip blue">申請中</span></td><td class="num">19日</td></tr><tr><td>北 一郎</td><td${H('row')}><span class="chip ${D('row')?'blue':'lt'}">${D('row')?'申請中（声かけ済み）':'未申請'}</span></td><td class="num">18日</td></tr><tr><td>大通 次郎</td><td><span class="chip blue">申請中</span></td><td class="num">20日</td></tr></table></div>`)),
+  S('ok','［申請］メニューの「承認」タブで申請を開き、承認します','承認すると、その人のその月の勤怠が確定します。',()=>LIST({tab:'承認',rows:`<div class="scroll"><table class="t"><tr><th>ステータス</th><th>種別</th><th>対象日</th><th>申請者</th><th></th></tr><tr><td><span class="chip ${D('ok')?'gray':'blue'}">${D('ok')?'承認済':'申請中'}</span></td><td>月次勤怠締め</td><td>2026年12月支払分</td><td>札幌 花子</td><td>${D('ok')?'':PB('ok','承認')}</td></tr></table></div>`})),
+  S('lock','申請を使わない会社は、勤怠の一覧で年月を選んで［ロック］を押します','勤怠ロックは、従業員が勤怠を直せないように締める方法です。',()=>APP('勤怠',`<div class="rowc">${YN(2026,11)}${WB('lock','ロック')}</div>`)),
+  S('lock2','確認画面でもう一度［ロック］を押します','「勤怠登録」の列に「ロック中」と出れば確定です。直すときは［勤怠ロック中］から［勤怠ロックを解除する］を押します。',()=>D('lock2')?APP('勤怠',`${YN(2026,11)}<div class="ok-big">ロック中</div>`):APP('勤怠',YN(2026,11),{ov:MOD('勤怠のロック','<div>2026年11月の勤怠をロックします。よろしいですか？</div>',`${PB('lock2','ロック')}${WB('','キャンセル')}`)}),{last:1,mayou:['このあとの給与計算',`勤怠が確定したら、給与計算に進みます。notteが計算するか、会社で計算するかは相談中です ${KAKU}`]})
+ ]}
+};
+const $=id=>document.getElementById(id);
+let sc='daily',step=0,fin=false;
+const st=()=>SC[sc].steps;
+function tabs(){for(const g of ['A','B'])$('tabs'+g).innerHTML=Object.entries(SC).filter(([,v])=>v.g===g).map(([k,v])=>`<button class="tab" data-s="${k}" aria-pressed="${k===sc}">${v.name}<small>${v.sub}</small></button>`).join('')}
+function draw(){
+ const S0=SC[sc],ss=st(),s=ss[step];
+ cur=fin?'':s.hot;done=new Set(ss.slice(0,fin?ss.length:step).map(x=>x.hot));
+ if(fin)done.add(s.hot);
+ $('sys').textContent=S0.name;
+ $('scr').innerHTML=s.scr()+(fin?`<div class="done"><b style="font-size:20px">「${S0.name}」はここまでです</b><span style="color:#62777e;font-size:14px">ほかの場面も上のボタンから体験できます</span><span><span class="sb" id="again">もう一度体験する</span></span></div>`:'');
+ const may=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${ss.length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${may}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=ss.map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=ss.map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<st().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s]'),c=e.target.closest('[data-i]');if(t){sc=t.dataset.s;step=0;fin=false;tabs();draw()}if(c){step=+c.dataset.i;fin=false;draw()}});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+const hs=(location.hash||'').slice(1);if(SC[hs])sc=hs;
+tabs();draw();
+}
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

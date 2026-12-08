@@ -1,0 +1,585 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>年末調整 書き方ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for employees of client companies filling in year-end forms
+   IDEA the HP "TRY IT" section: the paper form itself, one box at a time, glowing where to write next
+   PICTURE a drawn copy of each 申告書 section, filling in with sample values as the reader presses each glowing box
+   COLOUR light teal-washed ground, ink #0C2E38, notte teal #1CAAC3; orange only for "press here"; amber for "迷いやすい"
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (form tabs + form + step card), numbered step list, then 3 迷いやすい cards, prep and sources */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:44em}
+.pick{display:grid;gap:14px;margin-top:26px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pickrow>span{font-size:13px;font-weight:700;color:var(--sub);width:7em}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.tab small{font-weight:400;color:var(--sub);margin-left:6px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px}
+.scr{background:#fff;color:#222;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:12.5px;line-height:1.5}
+/* 用紙の欄の切り替え（ガイドの道案内。用紙そのものではない） */
+.map{display:flex;flex-wrap:wrap;gap:0;background:#f5f5f5;padding:0 6px;border-bottom:1px solid #cfcfcf;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+.map span{font-size:11px;color:#666;padding:5px 8px;line-height:1.3}
+.map span.on{color:#222;font-weight:700;box-shadow:inset 0 -2px 0 #444}
+.pg{padding:12px 14px;min-height:380px;background:#fff;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+/* paper form look: 国税庁の様式に寄せる（単色の細い罫線・角なし・小さな欄名・手書きの記入） */
+.fm-t{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-bottom:1.5px solid #333;padding-bottom:4px;margin-bottom:10px;font-weight:700;font-size:13px;color:#222;letter-spacing:.02em}
+.fm-t .yr{font-size:14px;border:1px solid #333;padding:0 6px;font-weight:700}
+.sec{border:1px solid #333;border-radius:0;margin-bottom:8px}
+.sec>h4{margin:0;background:#f2f2f2;color:#222;font-size:11.5px;font-weight:700;padding:2px 6px;display:flex;gap:6px;align-items:center;border-bottom:1px solid #333}
+.sec>h4 i{font-style:normal;border:1px solid #333;background:#fff;color:#222;border-radius:0;padding:0 5px;font-size:11px;line-height:1.4}
+.sec>.in{padding:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:0}
+.g{border-radius:0;padding:2px;margin:1px 0}
+.cl{border:1px solid #777;background:#fff;border-radius:0;padding:1px 5px 2px;margin:0 -1px -1px 0}
+.cl label{display:block;font-size:10px;color:#444;line-height:1.35}
+.cl .v{min-height:19px;font-weight:700;color:#1d3f8f;font-family:"Klee One","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ck{display:inline-flex;gap:4px;align-items:center;font-size:11.5px;margin:2px 10px 2px 0;color:#222}
+.ck i{width:13px;height:13px;border:1px solid #333;border-radius:0;display:inline-grid;place-items:center;font-style:normal;font-size:11px;color:#1d3f8f;font-weight:900;background:#fff}
+.ck.on i::before{content:"✓"}
+table.f{border-collapse:collapse;width:100%;font-size:11.5px}
+table.f th{background:#f2f2f2;font-weight:400;color:#333;text-align:left;padding:3px 4px;border:1px solid #777;font-size:10.5px;line-height:1.35}
+table.f td{border:1px solid #777;padding:3px 4px;vertical-align:top;background:#fff}
+table.f tr.hit td{background:#fff6dc}
+table.f td.w{color:#1d3f8f;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:11.5px;color:#222}
+.calc>span{border-bottom:1px dotted #999;padding:2px 0}
+.calc b{color:#1d3f8f;text-align:right;font-variant-numeric:tabular-nums;border:1px solid #777;min-width:7.5em;min-height:20px;padding:1px 5px;margin:1px 0;background:#fff;font-family:"Klee One","Noto Sans JP",sans-serif}
+.small{font-size:10.5px;color:#555}
+.stamp{display:inline-block;border:1px solid #333;color:#222;border-radius:0;padding:6px 20px;font-weight:700;background:#fff}
+[data-hot]{cursor:pointer;position:relative;outline:3px solid #FF7A00;outline-offset:2px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:6px;background:#FF7A00;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:2}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#0E7A8C;color:#fff;font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px;letter-spacing:.04em}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}
+.mayou b{display:block;margin-bottom:2px}
+.mayou table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+.mayou td{padding:3px 4px;border-top:1px solid light-dark(#f0dfb6,#4a3c1c);vertical-align:top}
+.mayou td:first-child{font-weight:700;white-space:nowrap}
+.kaku{display:inline-block;background:light-dark(#fde2e2,#4a1f1f);color:light-dark(#a12a2a,#ffb4b4);font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.kubun{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.kcard td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.kcard td:first-child{font-weight:700;padding-right:10px}
+.kcard td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.mlink{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin-top:4px;padding:12px 16px;border-radius:12px;background:var(--tint);border:2px solid var(--teal);color:var(--ink);box-shadow:0 6px 18px rgba(28,170,195,.18);animation:mpulse 2.4s ease-in-out infinite}
+.mlink:hover{background:var(--teal);color:#fff}.mlink:hover .mt small{color:#fff}.mlink:hover .mq{background:#fff;color:var(--teal)}
+.mlink:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.mq{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.mt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.mt b{font-size:16px}.mt small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ma{flex:none;font-size:22px;font-weight:700;color:var(--deep)}.mlink:hover .ma{color:#fff}
+@keyframes mpulse{0%,100%{box-shadow:0 6px 18px rgba(28,170,195,.18)}50%{box-shadow:0 6px 18px rgba(28,170,195,.18),0 0 0 6px rgba(28,170,195,.18)}}
+@media(prefers-reduced-motion:reduce){.mlink{animation:none}}
+#mdlg{border:none;border-radius:16px;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#mdlg[open]{display:flex;flex-direction:column}
+#mdlg::backdrop{background:rgba(12,46,56,.55)}
+.dlg-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dlg-head span{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--deep)}
+.dlg-x{padding:8px 14px;font-size:14px;flex:none}
+.dlg-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 22px}
+.dlg-foot{display:flex;justify-content:center;margin-top:18px}
+.who{display:grid;gap:10px;margin-top:18px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:center}
+.wr p{margin:0;font-weight:700}
+.wr .to{display:flex;flex-wrap:wrap;gap:6px}
+.wr .to span{background:var(--tint);color:var(--deep);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700}
+.wr .to span.no{background:var(--ambbg);color:var(--amb)}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px;background:var(--paper);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--sub);font-weight:500;background:var(--tint)}
+table.cmp td:first-child{font-weight:700}
+.src{font-size:13px;color:var(--sub);padding-left:18px;columns:2 320px}.src a{color:var(--deep)}
+@media(max-width:600px){.pickrow>span{width:100%}.pg{min-height:340px}.wr{grid-template-columns:1fr}}
+/* app walkthrough */
+.qa{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+.qa .kcard h3{font-size:16px}
+.ans{display:inline-block;background:var(--teal);color:#fff;font-weight:900;border-radius:6px;padding:1px 10px;margin-right:6px;font-size:14px}
+.ans.ng{background:light-dark(#c2410c,#f08a4b)}
+.qa ul{margin:6px 0 0;padding-left:18px;font-size:14px}.qa li{margin:3px 0}
+.qa .from{font-size:12px;color:var(--sub);margin-top:8px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px}
+.jump a small{font-weight:400;color:var(--sub)}
+.jump a:hover{border-color:var(--teal)}
+/* アプリの画面：白地・細いグレー罫線・12〜13px の業務画面。freee人事労務は青（#2864F0）、マネーフォワードは白・薄い青・グレー */
+.ap{--ac:#2864F0;background:#fff;color:#323232;min-height:400px;display:flex;flex-direction:column;font:12.5px/1.55 "Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+.ap.mf{--ac:#2f6fd6}
+.ap .addr{display:flex;align-items:center;gap:6px;background:#f1f3f4;border-bottom:1px solid #dcdcdc;padding:5px 10px;font-size:11px;color:#5f6368}
+.ap .addr span{flex:1;background:#fff;border:1px solid #dcdcdc;border-radius:99px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fff;color:#323232;padding:7px 12px;font-size:12px;font-weight:700;border-bottom:1px solid #dcdcdc}
+.ap .bar .svc{font-weight:700;font-size:13px;color:var(--ac);white-space:nowrap}
+.ap.mf .bar .svc{color:#323232}
+.ap .bar .pn{color:#323232;padding-left:10px;border-left:1px solid #dcdcdc}
+.ap .bar small{margin-left:auto;font-weight:400;color:#767676}
+.ap .bar.ml{background:#f6f8fc;color:#444}
+.ap .body{padding:12px;display:grid;gap:8px;align-content:start;flex:1}
+.ap .mail{background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:10px 12px}
+.ap .mail .from{font-size:11px;color:#767676;border-bottom:1px solid #eee;padding-bottom:4px}
+.ap .mail .sub{font-weight:700;font-size:13px;margin:4px 0 6px;color:#222}
+.ap .mail p{margin:0 0 6px;color:#323232}
+.ap .lnk{color:#1a5fd6;text-decoration:underline;word-break:break-all;display:inline-block;padding:2px 4px}
+.ap .field{padding:2px 0}
+.ap .field label{display:block;font-size:11px;color:#555;font-weight:700;margin-bottom:2px}
+.ap .field .v{min-height:28px;border:1px solid #c8c8c8;border-radius:4px;background:#fff;padding:4px 8px;color:#323232}
+.ap .abtn{display:block;text-align:center;background:var(--ac);color:#fff;border-radius:4px;padding:7px 12px;font-weight:700;font-size:12.5px}
+.ap .abtn.sub{background:#fff;color:#323232;border:1px solid #c8c8c8}
+.ap .abtn.go{background:var(--ac)}
+.ap .tile{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:8px 10px}
+.ap .st{font-size:11px;font-weight:700;border-radius:3px;padding:0 7px;background:#f0f0f0;color:#767676;white-space:nowrap}
+.ap .st.ok{background:#e6f4ea;color:#1e7b34}
+.ap .st.now{background:#fff4e0;color:#a35c00}
+.ap .note2{font-size:11px;color:#666;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:4px;padding:6px 8px}
+.ap .ok-big{background:#f2faf4;border:1px solid #bfe3cc;border-radius:4px;padding:14px;text-align:center;color:#1e7b34;font-weight:700;font-size:14px}
+.ap .chk{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:7px 10px}
+.ap .chk i{width:15px;height:15px;border:1px solid #8a8a8a;border-radius:3px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:900;font-size:11px;flex:none;background:#fff}
+.ap .chk.on i{background:var(--ac);border-color:var(--ac)}
+.ap .chk.on i::before{content:"✓"}
+.ap .sbar{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid #dcdcdc}
+.ap .sbar span{font-size:11px;padding:4px 8px;color:#767676;white-space:nowrap}
+.ap .sbar span.on{color:var(--ac);font-weight:700;box-shadow:inset 0 -2px 0 var(--ac)}
+.ap .sbar span.ok{color:#1e7b34}.ap .sbar span.ok::before{content:"✓ "}
+.ap .doc{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dcdcdc;border-radius:4px;padding:6px 10px;font-size:12px}
+.ap .doc::before{content:"";width:10px;height:13px;border:1px solid #8a8a8a;border-radius:1px;flex:none}
+</style>
+
+
+
+<section class="band" id="app"><div class="wrap">
+  <div class="eyebrow">TRY IT　アプリで出す方</div>
+  <h1>年末調整の出し方を、実際の画面の流れで体験できます</h1>
+  <p class="lead">会社からメールが届いた方は、アプリで入力します。紙の用紙を渡された方は、<a href="#paper" style="color:var(--deep)">紙の申告書の書き方</a>へ進んでください。</p>
+  <div class="jump"><a href="#app-try">メールが届いた<small>アプリで入力</small></a><a href="#paper">紙の用紙を渡された<small>申告書を手書き</small></a></div>
+
+  <h2 style="margin-top:36px">はじめに：ログインとメールアドレスのこと</h2>
+  <div class="qa">
+    <div class="kcard"><div class="n">Q1</div><h3>家族や同僚と同じメールアドレスを使っていいですか？</h3>
+      <p style="margin:6px 0 0"><span class="ans ng">使えません</span>1人に1つ、ご自分だけのメールアドレスが必要です。</p>
+      <ul>
+        <li><b>マネーフォワード：</b>従業員どうしで同じアドレスは登録できません（「重複しています」と表示されます）。</li>
+        <li><b>freee：</b>同じ会社の中で、すでに招待されたアドレスは使えません。</li>
+        <li>入力する内容にはマイナンバーやご家族の収入も含まれます。共有のアドレスは避けてください。</li>
+      </ul></div>
+    <div class="kcard"><div class="n">Q2</div><h3>メールアドレスを持っていない場合は？</h3>
+      <p style="margin:6px 0 0"><span class="ans">大丈夫です</span>会社から「ログインID」をもらってログインできます。</p>
+      <ul>
+        <li><b>マネーフォワード：</b>事業者ID・ログインID・パスワードを入れます。最初にログインしたら、仮のパスワードを変えます。</li>
+        <li><b>freee：</b>会社から伝えられたIDとパスワードでログインします。この場合、依頼のメールは届きません。</li>
+      </ul></div>
+    <div class="kcard"><div class="n">Q3</div><h3>前の職場などで、同じアドレスを使ったことがあります</h3>
+      <p style="margin:6px 0 0"><span class="ans">そのまま使えます</span>今のアドレスとパスワードでログインし、会社を切り替えます。</p>
+      <ul>
+        <li><b>freee：</b>パスワードをもう一度設定する必要はありません。「既に登録済みです」と出たら、登録済みのパスワードでログインしてください。</li>
+        <li><b>マネーフォワード：</b>1つのアドレスで複数の会社に登録でき、ログイン後に切り替えます。</li>
+        <li>パスワードを忘れたときは、ログイン画面の「パスワードをお忘れの場合」から設定し直せます。</li>
+      </ul></div>
+  </div>
+  <p class="note">会社のご担当者さまへ：メールアドレスのない方は「ログインID」で招待してください。1つのアドレスを何人かで使う登録はできません。</p>
+
+  <div id="app-try" class="pick" style="margin-top:36px">
+    <div class="pickrow"><span>会社のアプリ</span><div class="pickrow" id="apps"></div></div>
+  </div>
+  <div class="progress"><div class="dots" id="adots"></div><div class="ctrl"><button class="btn" id="aprev">戻る</button><button class="btn pri" id="anext">次へ ›</button><button class="btn" id="areset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>アプリの画面（イメージ）</span><span id="asys"></span></div><div class="scr" id="ascr"></div></div>
+    <div class="card" id="acard"></div>
+  </div>
+  <ol class="list" id="alist"></ol>
+  <p class="note">※ 画面は各社のヘルプページの手順をもとに、ボタンの名前と順番だけを再現したイメージです。実際の見た目は違います。会社の設定やプランによって、表示される項目が少し変わることがあります。スマホでも同じ流れで入力できます。</p>
+</div></section>
+
+<dialog id="mdlg" aria-labelledby="mdlgT"><div class="dlg-head"><span>書く書類の見分け方</span><button class="btn dlg-x" id="mdlgX" aria-label="閉じる">閉じる ✕</button></div><div class="dlg-in">
+  <h2 id="mdlgT">あなたが書く書類は、これで分かります</h2>
+  <p class="lead">年末調整で出す書類は、ふつう3枚です。左に当てはまる方は、右の書類（欄）を書きます。</p>
+  <div class="who">
+    <div class="wr"><p>会社でお給料をもらっている方は、みなさん</p><div class="to"><span>扶養控除等申告書（令和9年分）</span><span>基礎控除の欄（令和8年分）</span></div></div>
+    <div class="wr"><p>結婚している方</p><div class="to"><span>扶養控除等申告書のA欄</span><span>配偶者控除等の欄</span></div></div>
+    <div class="wr"><p>19〜22歳のお子さんがいて、アルバイト収入が年136万円を超える</p><div class="to"><span>扶養控除等申告書のB欄（特定親族）</span><span>特定親族特別控除の欄</span></div></div>
+    <div class="wr"><p>生命保険・医療保険・個人年金・地震保険を払っている</p><div class="to"><span>保険料控除申告書</span></div></div>
+    <div class="wr"><p>国民年金（家族の分も）やiDeCoを、給料からではなく自分で払っている</p><div class="to"><span>保険料控除申告書の下の欄</span></div></div>
+    <div class="wr"><p>住宅ローン控除を受けて2年目以降</p><div class="to"><span>住宅借入金等特別控除申告書</span><span class="no">このガイドでは扱っていません</span></div></div>
+    <div class="wr"><p>お給料が年850万円を超えていて、23歳未満の子どもか障害のある家族がいる</p><div class="to"><span>所得金額調整控除の欄</span></div></div>
+  </div>
+  <p class="note">基礎控除・配偶者控除等・特定親族特別控除・所得金額調整控除は、4つが1枚にまとまった申告書です。</p>
+<div class="dlg-foot"><button class="btn pri" id="mdlgOk">わかった、体験に戻る</button></div></div></dialog>
+
+<section class="band" id="paper" style="border-top:8px solid var(--tint)"><div class="wrap">
+  <div class="eyebrow">TRY IT　紙で出す方</div>
+  <h2 style="font-size:clamp(24px,3.4vw,34px)">紙の申告書の書き方を、実際の用紙で体験できます</h2>
+  <p class="lead">会社に出す申告書を、欄ごとに1つずつ書いていきます。光っているところを押すと、見本の内容が書き込まれて次の欄へ進みます。</p>
+  <div class="pick">
+    <div class="pickrow"><span>書く書類</span><div class="pickrow" id="forms"></div></div>
+    <button class="mlink" id="mopen" type="button"><span class="mq">?</span><span class="mt"><b>どの書類を書けばいい？</b><small>結婚している、大学生の子がいる、保険に入っている…で見分けます</small></span><span class="ma">›</span></button>
+  </div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>申告書（見本）</span><span id="sys"></span></div><div class="scr" id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 用紙は国税庁の様式に似せて、欄の並びを簡単にしたイメージです。名前・番号・金額はすべて見本です。見本の家族：本人（会社員・給与520万円）、妻（パート）、長男（大学生・20歳）、長女（12歳）。会社がアプリで年末調整をする場合も、聞かれる中身は同じです。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">今年の迷いやすいところ</div>
+  <h2>令和8年分で気をつけたい3つのこと</h2>
+  <p class="lead">今年は法律が変わり、扶養に入れられる収入の線や、控除の金額が変わっています。去年の書き方のままだと、損をしたり書き漏れたりします。</p>
+  <div class="kubun">
+    <div class="kcard"><div class="n">01　扶養に入れる線</div><h3>家族の年収の線が、123万円から136万円になりました</h3>
+      <table><tr><td>扶養・配偶者控除</td><td class="r">給与136万円以下</td></tr><tr><td>配偶者特別控除</td><td class="r">給与136万円超〜207万円以下</td></tr><tr><td>特定親族（19〜22歳）</td><td class="r">給与136万円超〜197万円以下</td></tr><tr><td>勤労学生</td><td class="r">給与163万円以下</td></tr></table>
+      <p class="note">今年の改正で新しく扶養に入る家族がいるときは、<b>令和8年分</b>の扶養控除等申告書を書き直して（異動の申告）出してください。</p></div>
+    <div class="kcard"><div class="n">02　収入と所得</div><h3>申告書に書くのは「収入」ではなく「所得」です</h3>
+      <table><tr><td>給与収入 100万円</td><td class="r">所得 26万円</td></tr><tr><td>給与収入 136万円</td><td class="r">所得 62万円</td></tr><tr><td>給与収入 150万円</td><td class="r">所得 76万円</td></tr><tr><td>給与収入 169万円</td><td class="r">所得 95万円</td></tr><tr><td>給与収入 197万円</td><td class="r">所得 123万円</td></tr></table>
+      <p class="note">収入がお給料だけで、年219万円未満なら「収入 − 74万円」が所得です。年金や副業があるときは、notteにお尋ねください。</p></div>
+    <div class="kcard"><div class="n">03　12月は2枚</div><h3>扶養控除等申告書は「今年の分」と「来年の分」があります</h3>
+      <table><tr><td>令和8年分</td><td>年の初めに出したもの。家族の変化や今年の改正で変わった所だけ直します</td></tr><tr><td>令和9年分</td><td>来年の分を新しく書いて出します。このガイドはこちらの書き方です</td></tr></table>
+      <p class="note">基礎控除申告書と保険料控除申告書は、今年（令和8年分）の1枚ずつです。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">はじめに</div>
+  <h2>書き始める前にご用意いただくもの</h2>
+  <div class="kubun">
+    <div class="kcard"><div class="n">手元に</div><h3>保険の控除証明書と、家族の情報</h3><p class="lead">秋に届く生命保険・地震保険・国民年金・iDeCoのハガキ（控除証明書）。家族のマイナンバーと生年月日。家族の今年と来年の収入の見込み。</p></div>
+    <div class="kcard"><div class="n">住宅ローン控除の方</div><h3>2年目からは会社で控除できます</h3><p class="lead">税務署から届いた「住宅借入金等特別控除申告書」の今年の分と、銀行の年末残高証明書を会社に出します。1年目はご自身で確定申告です。</p></div>
+    <div class="kcard"><div class="n">notte がお手伝いします</div><h3>分からないところは、そのままで大丈夫です</h3><p class="lead">家族の所得の計算や、どの欄に書くか迷ったときは、空けたまま会社かnotteにお尋ねください。</p></div>
+  </div>
+  <h2 style="margin-top:44px">控除の早見表（令和8年分）</h2>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>控除</th><th>だれが対象</th><th>控除額</th><th>書く書類</th></tr></thead>
+    <tbody>
+    <tr><td>基礎控除</td><td>本人（所得2,500万円以下）</td><td>所得489万円以下なら104万円</td><td>基礎控除申告書</td></tr>
+    <tr><td>配偶者控除</td><td>配偶者の所得62万円以下</td><td>最高38万円（70歳以上は48万円）</td><td>配偶者控除等申告書</td></tr>
+    <tr><td>配偶者特別控除</td><td>配偶者の所得62万円超〜133万円以下</td><td>最高38万円</td><td>配偶者控除等申告書</td></tr>
+    <tr><td>扶養控除</td><td>16歳以上の家族で所得62万円以下</td><td>38万円（19〜22歳63万円、70歳以上48万円・同居の親58万円）</td><td>扶養控除等申告書</td></tr>
+    <tr><td>特定親族特別控除</td><td>19〜22歳の家族で所得62万円超〜123万円以下</td><td>最高63万円</td><td>特定親族特別控除申告書</td></tr>
+    <tr><td>生命保険料控除</td><td>本人が払った保険料</td><td>合計で最高12万円</td><td>保険料控除申告書</td></tr>
+    <tr><td>地震保険料控除</td><td>本人が払った保険料</td><td>最高5万円</td><td>保険料控除申告書</td></tr>
+    </tbody></table></div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月4日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm">国税庁 令和8年分 年末調整のしかた</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf">同 昨年と比べて変わった点</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/115.pdf">同 基礎控除額・配偶者控除額・特定親族特別控除額の表</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/302.pdf">同 令和8年分 各種控除について（従業員向け）</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/303.pdf">同 年末調整を受ける際の注意事項</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/309.pdf">記載例 扶養控除等申告書（令和9年分）</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/306.pdf">記載例 基礎控除申告書兼配偶者控除等申告書…（令和8年分）</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/307.pdf">記載例 保険料控除申告書（令和8年分）</a></li>
+    <li><a href="https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/index.htm">国税庁 各種申告書・記載例</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/10877387298329">freee 従業員の追加・招待の流れ</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/203072074">freee メールアドレスで従業員を招待する</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/49515333087001">freee【従業員向け】年末調整の入力画面を開く</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/49517254336153">freee【従業員向け】本人情報の入力</a></li>
+    <li><a href="https://support.freee.co.jp/hc/ja/articles/49551694733593">freee【従業員向け】入力内容の確認・書類の出力</a></li>
+    <li><a href="https://biz.moneyforward.com/support/tax-adjustment/guide/flow/employees-flow01.html">マネーフォワード 従業員の操作の流れ</a></li>
+    <li><a href="https://biz.moneyforward.com/support/tax-adjustment/guide/users2/users2-01.html">マネーフォワード「ユーザー」画面の使い方（メールアドレスの重複）</a></li>
+    <li><a href="https://biz.moneyforward.com/support/tax-adjustment/faq/service/service5.html">マネーフォワード よくある質問（複数の事業者の切り替え）</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const KAKU='<span class="kaku">要確認</span>';
+let ctx={hot:'',done:new Set()};
+const G=(g,html,tag='div',cls='g')=>`<${tag} class="${cls}"${ctx.hot===g?' data-hot':''}>${html}</${tag}>`;
+const has=g=>ctx.done.has(g);
+const V=(g,v)=>has(g)?v:'';
+const C=(g,label,v)=>`<div class="cl"><label>${label}</label><div class="v">${V(g,v)}</div></div>`;
+const K=(g,label,on)=>`<span class="ck${has(g)&&on?' on':''}"><i></i>${label}</span>`;
+const SEC=(letter,title,inner)=>`<div class="sec"><h4>${letter?`<i>${letter}</i>`:''}${title}</h4><div class="in">${inner}</div></div>`;
+const youIn=g=>`<div class="row">${C(g,'あなたの氏名','札幌 太郎（サッポロ タロウ）')}${C(g,'生年月日','昭55. 7. 1')}${C(g,'あなたの個人番号','1234 5678 9012')}</div><div class="row" style="margin-top:6px">${C(g,'あなたの住所','札幌市北区北○条西○丁目')}</div>`;
+const youRow=(g,yr)=>G(g,youIn(g));
+/* 税務署・会社の欄とあなたの欄を1つの枠にまとめる（光る所を1つにするため） */
+const headYou=()=>G('you',`<div class="row">${C('you','所轄税務署長','札幌中 税務署長')}${C('you','給与の支払者の名称','株式会社サンプル商事')}</div><div style="margin-top:6px">${youIn('you')}</div>`);
+/* ---------- 1. 扶養控除等申告書（令和9年分） ---------- */
+const F1={
+ name:'扶養控除等申告書',sub:'令和9年分',
+ secs:{head:'用紙・会社',you:'あなた',A:'A 配偶者',B:'B 家族',C:'C 障害者等',D:'D 他の人',J:'住民税',end:'提出'},
+ head:()=>`<div class="fm-t">${G('nen',`<span class="yr">令和 9 年分</span>`,'span')}<span>給与所得者の扶養控除等（異動）申告書</span></div>`+
+   G('sho',`<div class="row">${C('sho','所轄税務署長','札幌中 税務署長')}${C('sho','市区町村長','札幌市長')}</div><div class="row" style="margin-top:6px">${C('sho','給与の支払者の名称','株式会社サンプル商事')}${C('sho','給与の支払者の法人番号','（会社が記入）')}${C('sho','給与の支払者の所在地','札幌市中央区北2条西2丁目')}</div>`),
+ you:()=>youRow('you')+G('setai',`<div class="row" style="margin-top:6px">${C('setai','世帯主の氏名','札幌 太郎')}${C('setai','あなたとの続柄','本人')}${C('setai','配偶者の有無','有')}</div>`)+
+   G('ju',`<div class="cl" style="margin-top:6px"><label>従たる給与についての扶養控除等申告書の提出</label><div class="v">${has('ju')?'（○はつけない）':''}</div></div>`),
+ A:()=>SEC('A','源泉控除対象配偶者',G('A1',`<div class="row">${C('A1','氏名','札幌 花子')}${C('A1','個人番号','2345 6789 0123')}${C('A1','生年月日','昭57. 3. 3')}${C('A1','住所','同上')}</div>`)+
+   G('A2',`<div class="row">${C('A2','令和9年中の所得の見積額','260,000 円')}<div class="cl"><label>非居住者である配偶者</label><div class="v">${has('A2')?'（該当しない）':''}</div></div></div>`)),
+ B:()=>SEC('B','源泉控除対象親族（16歳以上）',G('B1',`<div class="row">${C('B1','氏名','札幌 一郎')}${C('B1','あなたとの続柄','長男')}${C('B1','個人番号','3456 7890 1234')}${C('B1','生年月日','平18. 5.10')}</div>`)+
+   G('B2',`<div style="padding:4px 2px">${K('B2','老人扶養親族',false)}${K('B2','特定扶養親族',false)}${K('B2','特定親族',true)}</div><div class="row">${C('B2','令和9年中の所得の見積額','760,000 円')}</div>`)),
+ C:()=>SEC('C','障害者、寡婦、ひとり親又は勤労学生',G('C',`<table class="f"><tr><th></th><th>本人</th><th>同一生計配偶者</th><th>扶養親族</th></tr><tr><td>一般の障害者</td><td></td><td></td><td></td></tr><tr><td>特別障害者</td><td></td><td></td><td></td></tr><tr><td>同居特別障害者</td><td></td><td></td><td></td></tr></table><div style="padding:6px 2px 0">${K('C','寡婦',false)}${K('C','ひとり親',false)}${K('C','勤労学生',false)}</div>${has('C')?'<div class="small">当てはまらないので、何も書きません</div>':''}`)),
+ D:()=>SEC('D','他の所得者が控除を受ける扶養親族等',G('D',`<table class="f"><tr><th>氏名</th><th>続柄</th><th>生年月日</th><th>控除を受ける他の所得者</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>${has('D')?'<div class="small">見本の家族はいないので、空けたままです</div>':''}`)),
+ J:()=>SEC('','住民税に関する事項（16歳未満の扶養親族）',G('J1',`<div class="row">${C('J1','氏名','札幌 さくら')}${C('J1','あなたとの続柄','長女')}${C('J1','個人番号','4567 8901 2345')}${C('J1','生年月日','平26. 8. 8')}${C('J1','令和9年中の所得の見積額','0 円')}</div>`)),
+ end:()=>`<div style="text-align:center;padding:40px 0">${G('send',`<span class="stamp">会社に提出する</span>`,'span')}<p class="small" style="margin-top:14px">令和9年の最初のお給料の日の前日までに出します</p></div>`
+};
+const S=(sec,hot,t,d,extra={})=>Object.assign({sec,hot,t,d},extra);
+F1.steps=[
+ S('head','nen','用紙が「令和9年分」か確かめます','12月に書くのは、来年（令和9年）の分の扶養控除等申告書です。上の年を見てから書き始めます。',{mayou:['12月は2枚あります','<table><tr><td>令和8年分</td><td>年の初めに出したもの。変わった所だけ直す</td></tr><tr><td>令和9年分</td><td>来年の分。全部新しく書く</td></tr></table>']}),
+ S('head','sho','税務署・市区町村と会社の欄を書きます','税務署は会社の所在地の税務署、市区町村長はあなたが住んでいる市区町村です。会社が先に書いてくれていることも多いです。法人番号の欄は会社が書くので、空けておきます。'),
+ S('you','you','あなたの氏名・生年月日・個人番号・住所を書きます','個人番号（マイナンバー）は原則として書きます。会社によっては書かなくてよい場合があるので、会社の指示に従ってください。'),
+ S('you','setai','世帯主・続柄・配偶者の有無を書きます','世帯主があなたなら、続柄は「本人」です。住民票のとおりに書きます。'),
+ S('you','ju','「従たる給与…の提出」の欄は、ふつう空けておきます','この申告書を出せるのは、1か所の会社だけです。2か所以上で働いていて、ほかの会社に「従たる給与」の申告書を出している方だけ○をつけます。'),
+ S('A','A1','A欄に配偶者の氏名・個人番号・生年月日を書きます','A欄（源泉控除対象配偶者）に書けるのは、あなたの所得の見込みが900万円以下で、配偶者の所得の見込みが95万円以下（給与だけなら年169万円以下）のときです。住所が同じなら「同上」で大丈夫です。',{mayou:['A欄に書けなくても','配偶者の収入が多くてA欄に書けなくても、年末に「配偶者控除等申告書」で控除が受けられることがあります。']}),
+ S('A','A2','配偶者の「令和9年中の所得の見積額」を書きます','パート収入が年100万円の見込みなら、100万円 − 74万円 ＝ 26万円です。収入ではなく所得を書きます。',{mayou:['「収入」と「所得」はちがいます','<table><tr><td>給与収入 100万円</td><td>所得 26万円</td></tr><tr><td>給与収入 136万円</td><td>所得 62万円</td></tr><tr><td>給与収入 169万円</td><td>所得 95万円</td></tr></table>お給料だけで年219万円未満なら「収入 − 74万円」です。']}),
+ S('B','B1','B欄に16歳以上の家族を書きます','平成24年1月1日以前に生まれた子どもや、仕送りしている親などです。氏名・続柄・個人番号・生年月日を書きます。'),
+ S('B','B2','19〜22歳の家族は「特定扶養親族」か「特定親族」にチェックします','見本の長男は大学生で、アルバイト収入が年150万円の見込み。所得は76万円なので「特定親族」です。',{mayou:['ここで迷う方がとても多いです','<table><tr><td>所得62万円以下</td><td>特定扶養親族（給与だけなら年136万円以下）</td></tr><tr><td>所得62万円超〜100万円以下</td><td>特定親族（給与だけなら年136万円超〜174万円以下）</td></tr><tr><td>所得100万円超</td><td>B欄には書かない（年末の申告書で控除が受けられることがあります）</td></tr></table>対象は平成17年1月2日〜平成21年1月1日生まれの方です。']}),
+ S('C','C','C欄は、障害者・寡婦・ひとり親・勤労学生に当てはまるときだけ書きます','当てはまらなければ空けたままです。',{mayou:['16歳未満の子も障害者控除の対象','16歳未満の子どもに障害があるときも、ここにチェックします（16歳未満でもB欄ではなく、この欄と住民税の欄に書きます）。']}),
+ S('D','D','D欄は、ほかの家族の扶養に入れている人がいるときだけ書きます','たとえば共働きで、子どもを配偶者の会社の扶養に入れている場合などです。見本の家族は当てはまりません。'),
+ S('J','J1','16歳未満の子どもは「住民税に関する事項」に書きます','平成24年1月2日以後に生まれた子どもです。所得税の扶養控除はありませんが、住民税のために必要です。書き漏れがとても多い欄です。'),
+ S('end','send','書き終わったら会社に出します','令和9年の最初のお給料の日の前日までに出します。年の途中で家族が増えた・結婚した・扶養から外れたときは、そのつど「異動月日及び事由」を書いて出し直します。',{last:1})
+];
+/* ---------- 2. 基礎控除申告書 兼 配偶者控除等… （令和8年分） ---------- */
+const KISO=[['489万円以下','A','104万円'],['489万円超 655万円以下','A','67万円'],['655万円超 900万円以下','A','62万円'],['900万円超 950万円以下','B','62万円'],['950万円超 1,000万円以下','C','62万円'],['1,000万円超 2,350万円以下','－','62万円'],['2,350万円超 2,400万円以下','－','48万円'],['2,400万円超 2,450万円以下','－','32万円'],['2,450万円超 2,500万円以下','－','16万円']];
+const K2=[['①','62万円以下で70歳以上（昭和32年1月1日以前生まれ）'],['②','62万円以下で70歳未満'],['③','62万円超 95万円以下'],['④','95万円超 133万円以下']];
+const F2={
+ name:'基礎控除・配偶者控除等の申告書',sub:'令和8年分',
+ secs:{head:'用紙・あなた',kiso:'基礎控除',hai:'配偶者控除等',toku:'特定親族',cho:'所得金額調整',end:'提出'},
+ head:()=>`<div class="fm-t">${G('nen',`<span class="yr">令和 8 年分</span>`,'span')}<span>給与所得者の基礎控除申告書 兼 配偶者控除等申告書 兼 特定親族特別控除申告書 兼 所得金額調整控除申告書</span></div>`+
+   headYou(),
+ kiso:()=>SEC('','基礎控除申告書',`<div class="small" style="margin-bottom:4px">あなたの本年中の合計所得金額の見積額の計算</div>`+
+   G('k1',`<div class="calc"><span>(1) 給与所得　収入金額</span><b>${V('k1','5,200,000')}</b><span>　　　　　　所得金額</span><b>${V('k1','3,720,000')}</b></div>`)+
+   G('k2',`<div class="calc"><span>(2) 給与所得以外の所得の合計額</span><b>${V('k2','0')}</b></div>`)+
+   G('k3',`<div class="calc"><span>合計所得金額の見積額</span><b>${V('k3','3,720,000')}</b></div><div class="scroll" style="margin-top:4px"><table class="f"><tr><th>合計所得金額の見積額</th><th>区分Ⅰ</th><th class="num">基礎控除の額</th></tr>${KISO.map((r,i)=>`<tr class="${has('k3')&&i===0?'hit':''}"><td>${has('k3')&&i===0?'☑ ':'□ '}${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')}</table></div>`)+
+   G('k4',`<div class="row" style="margin-top:6px">${C('k4','区分Ⅰ','A')}${C('k4','基礎控除の額','1,040,000 円')}</div>`)),
+ hai:()=>SEC('','配偶者控除等申告書',G('h1',`<div class="row">${C('h1','配偶者の氏名','札幌 花子')}${C('h1','個人番号','2345 6789 0123')}${C('h1','生年月日','昭57. 3. 3')}${C('h1','住所','同上')}</div>`)+
+   G('h2',`<div class="calc" style="margin-top:4px"><span>(1) 給与所得　収入金額</span><b>${V('h2','1,500,000')}</b><span>　　　　　　所得金額</span><b>${V('h2','760,000')}</b><span>(2) 給与所得以外の所得</span><b>${V('h2','0')}</b><span>配偶者の合計所得金額の見積額</span><b>${V('h2','760,000')}</b></div>`)+
+   G('h3',`<table class="f" style="margin-top:4px"><tr><th>区分Ⅱ</th><th>配偶者の見積額</th></tr>${K2.map(r=>`<tr class="${has('h3')&&r[0]==='③'?'hit':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`)+
+   G('h4',`<div class="scroll"><table class="f" style="margin-top:4px"><tr><th>区分Ⅰ＼Ⅱ</th><th>①</th><th>②</th><th>③</th><th>④</th></tr><tr><td>A</td><td class="num">48万</td><td class="num">38万</td><td class="num${has('h4')?' w':''}">38万</td><td>表で確認</td></tr><tr><td>B</td><td class="num">32万</td><td class="num">26万</td><td class="num">26万</td><td>表で確認</td></tr><tr><td>C</td><td class="num">16万</td><td class="num">13万</td><td class="num">13万</td><td>表で確認</td></tr></table></div><div class="row" style="margin-top:6px">${C('h4','配偶者控除の額','')}${C('h4','配偶者特別控除の額','380,000 円')}</div>`)),
+ toku:()=>SEC('','特定親族特別控除申告書',G('t1',`<div class="row">${C('t1','特定親族の氏名','札幌 一郎')}${C('t1','続柄','長男')}${C('t1','生年月日','平18. 5.10')}${C('t1','本年中の合計所得金額の見積額','760,000 円')}</div>`)+
+   G('t2',`<div class="row" style="margin-top:6px">${C('t2','特定親族特別控除の額','630,000 円')}</div>`)),
+ cho:()=>SEC('','所得金額調整控除申告書',G('c1',`<div style="padding:2px">${K('c1','あなた自身が特別障害者',false)}${K('c1','同一生計配偶者が特別障害者',false)}${K('c1','扶養親族が特別障害者',false)}${K('c1','扶養親族が年齢23歳未満',false)}</div>${has('c1')?'<div class="small">給与が年850万円以下なので、書きません</div>':''}`)),
+ end:()=>`<div style="text-align:center;padding:40px 0">${G('send',`<span class="stamp">会社に提出する</span>`,'span')}<p class="small" style="margin-top:14px">会社が決めた期限までに、保険料控除申告書と一緒に出します</p></div>`
+};
+F2.steps=[
+ S('head','nen','用紙が「令和8年分」か確かめます','この申告書は今年の分です。4つの申告書が1枚にまとまっています。'),
+ S('head','you','税務署・会社とあなたの欄を書きます','上の欄は、扶養控除等申告書と同じように書きます。会社が先に書いていることもあります。'),
+ S('kiso','k1','あなたの今年のお給料（収入）と所得を書きます','12月のお給料とボーナスも含めた、今年1年分の見込みです。所得は収入から計算します。見本は年520万円なので、所得は372万円です。',{mayou:['所得の出し方（お給料だけの方）','<table><tr><td>年219万円未満</td><td>収入 − 74万円</td></tr><tr><td>年360万円未満</td><td>収入 ÷ 4（千円未満切捨て）× 2.8 − 8万円</td></tr><tr><td>年660万円未満</td><td>収入 ÷ 4（千円未満切捨て）× 3.2 − 44万円</td></tr><tr><td>年850万円未満</td><td>収入 × 0.9 − 110万円</td></tr><tr><td>年850万円以上</td><td>収入 − 195万円</td></tr></table>分からなければ、収入だけ書いて会社にお任せください。']}),
+ S('kiso','k2','お給料以外の所得があれば書きます','副業・年金・不動産などです。なければ「0」です。2か所以上で働いている方は、ほかの会社のお給料も(1)に足します。'),
+ S('kiso','k3','合計を書いて、表の当てはまる行にチェックします','見本は372万円なので、一番上の「489万円以下」です。',{mayou:['今年は基礎控除の額が変わりました','所得489万円以下の方は104万円です（去年は所得によって58万〜95万円）。今年の表で選んでください。']}),
+ S('kiso','k4','区分Ⅰと基礎控除の額を書きます','チェックした行の記号と金額を書きます。区分Ⅰの記号は、下の配偶者控除の計算で使います。'),
+ S('hai','h1','配偶者の氏名・個人番号・生年月日を書きます','あなたの所得が1,000万円以下で、配偶者の所得が133万円以下（給与だけなら年207万円以下）のときに書きます。'),
+ S('hai','h2','配偶者の今年の収入と所得を書きます','見本の妻はパート収入が年150万円。150万円 − 74万円 ＝ 76万円です。'),
+ S('hai','h3','区分Ⅱの表で当てはまる記号を選びます','所得76万円なので「③ 62万円超 95万円以下」です。',{mayou:['①②と③④で書く欄がちがいます','<table><tr><td>①②</td><td>配偶者控除の額の欄に書く</td></tr><tr><td>③④</td><td>配偶者特別控除の額の欄に書く</td></tr></table>']}),
+ S('hai','h4','区分Ⅰと区分Ⅱが交わるところの金額を書きます','A と ③ が交わる38万円を、「配偶者特別控除の額」に書きます。④のときの金額は、申告書の裏の表で配偶者の所得ごとに確かめます。'),
+ S('toku','t1','19〜22歳の家族の収入が多いときは、特定親族の欄を書きます','扶養に入れられない19〜22歳の家族（所得62万円超〜123万円以下、給与だけなら年136万円超〜197万円以下）が対象です。見本の長男はアルバイト年150万円で、所得76万円です。'),
+ S('toku','t2','所得に応じた控除額を書きます','所得85万円以下なら63万円です。それより多いと、所得が増えるほど少しずつ減ります（123万円で3万円）。',{mayou:['B欄（特定親族）と同じ人でOK','扶養控除等申告書のB欄で「特定親族」にチェックした人は、ここにも書きます。所得100万円を超えてB欄に書かなかった人も、123万円以下ならここに書けます。']}),
+ S('cho','c1','所得金額調整控除の欄は、お給料が年850万円を超える方だけ','さらに、23歳未満の子どもか、特別障害者の家族などがいる方が対象です。見本の方は当てはまらないので空けます。'),
+ S('end','send','書き終わったら会社に出します','保険料控除申告書があれば、一緒に出します。',{last:1})
+];
+/* ---------- 3. 保険料控除申告書（令和8年分） ---------- */
+const F3={
+ name:'保険料控除申告書',sub:'令和8年分',
+ secs:{head:'用紙・あなた',sei:'生命保険料',jis:'地震保険料',sha:'社会保険料',sho:'小規模共済等',end:'提出'},
+ head:()=>`<div class="fm-t">${G('nen',`<span class="yr">令和 8 年分</span>`,'span')}<span>給与所得者の保険料控除申告書</span></div>`+
+   headYou(),
+ sei:()=>SEC('','生命保険料控除',`<div class="scroll"><table class="f"><tr><th></th>${G('s1','保険会社等の名称・保険等の種類・期間','th','')}${G('s2','新・旧の区分','th','')}${G('s3','契約者・受取人（続柄）','th','')}${G('s4','本年中に支払った保険料等の金額','th','')}</tr>
+   <tr><td>一般</td><td>${V('s1','○○生命 終身保険 終身')}</td><td>${V('s2','新')}</td><td>${V('s3','札幌太郎・札幌花子（妻）')}</td><td class="num w">${V('s4','96,000')}</td></tr>
+   <tr><td>介護医療</td><td>${V('s1','△△生命 医療保険 終身')}</td><td>${V('s2','新')}</td><td>${V('s3','札幌太郎・札幌太郎（本人）')}</td><td class="num w">${V('s4','36,000')}</td></tr>
+   <tr><td>個人年金</td><td>${V('s1','□□生命 個人年金 60歳から10年')}</td><td>${V('s2','旧')}</td><td>${V('s3','札幌太郎・札幌太郎（本人）')}</td><td class="num w">${V('s4','120,000')}</td></tr></table></div>`+
+   G('s5',`<div class="small" style="margin:6px 0 2px">☆ 年齢23歳未満の扶養親族</div><div class="row">${C('s5','氏名','札幌 さくら')}${C('s5','続柄','長女')}${C('s5','生年月日（平16.1.2以後生）','平26. 8. 8')}${C('s5','本年中の所得の見積額','0 円')}</div>`)+
+   G('s6',`<div class="calc" style="margin-top:6px"><span>一般の生命保険料（計算式Ⅱ）</span><b>${V('s6','54,000')}</b><span>介護医療保険料（計算式Ⅰ）</span><b>${V('s6','28,000')}</b><span>個人年金保険料（旧・計算式Ⅲ）</span><b>${V('s6','50,000')}</b></div>`)+
+   G('s7',`<div class="calc"><span>生命保険料控除額（最高12万円）</span><b>${V('s7','120,000')}</b></div>`)),
+ jis:()=>SEC('','地震保険料控除',G('j1',`<table class="f"><tr><th>保険会社等の名称・種類</th><th>地震・旧長期</th><th>家屋等に住む人</th><th class="num">支払った金額</th></tr><tr><td>${V('j1','◇◇損保 火災保険（地震保険付き）')}</td><td>${V('j1','地震')}</td><td>${V('j1','札幌 太郎')}</td><td class="num w">${V('j1','25,000')}</td></tr></table><div class="calc" style="margin-top:4px"><span>地震保険料控除額（最高5万円）</span><b>${V('j1','25,000')}</b></div>`)),
+ sha:()=>SEC('','社会保険料控除',G('sh',`<table class="f"><tr><th>社会保険の種類</th><th>保険料支払先の名称</th><th>保険料を負担することになっている人</th><th class="num">あなたが支払った金額</th></tr><tr><td>${V('sh','国民年金')}</td><td>${V('sh','日本年金機構')}</td><td>${V('sh','札幌 一郎（長男）')}</td><td class="num w">${V('sh','120,000')}</td></tr></table>`)),
+ sho:()=>SEC('','小規模企業共済等掛金控除',G('ko',`<div class="calc"><span>独立行政法人中小企業基盤整備機構の共済契約の掛金</span><b></b><span>確定拠出年金法に規定する企業型年金加入者掛金</span><b></b><span>確定拠出年金法に規定する個人型年金加入者掛金（iDeCo）</span><b>${V('ko','144,000')}</b><span>心身障害者扶養共済制度に関する契約の掛金</span><b></b></div>`)),
+ end:()=>`<div style="text-align:center;padding:40px 0">${G('send',`<span class="stamp">証明書をつけて会社に提出する</span>`,'span')}<p class="small" style="margin-top:14px">控除証明書（ハガキ）は裏にまとめて貼るか、クリップで留めます</p></div>`
+};
+F3.steps=[
+ S('head','nen','用紙が「令和8年分」か確かめます','今年1年間に払った保険料を書く申告書です。'),
+ S('head','you','税務署・会社とあなたの欄を書きます','扶養控除等申告書と同じように書きます。'),
+ S('sei','s1','保険会社・保険の種類・期間を、ハガキのとおりに書きます','秋に届く「生命保険料控除証明書」を見ながら書きます。一般・介護医療・個人年金のどれに書くかも、ハガキに書いてあります。'),
+ S('sei','s2','「新」か「旧」かを書きます','平成24年1月1日以後の契約は「新」、それより前は「旧」です。これもハガキに書いてあります。計算式が変わるので、必ず書きます。'),
+ S('sei','s3','契約者と受取人を書きます','受取人は、あなた・配偶者・そのほかの親族である必要があります。個人年金の受取人は、あなたか配偶者です。'),
+ S('sei','s4','今年払った保険料を書きます','ハガキの「申告額（12月末までの見込み）」の金額を書きます。「証明額」は9月末などの途中の金額なので、使いません。',{mayou:['証明額と申告額','ハガキに金額が2つあるときは、年末までの見込みの方（申告額）です。配当金が書いてあれば、差し引いた後の金額です。']}),
+ S('sei','s5','23歳未満の扶養親族がいれば、☆の欄に1人書きます','今年からの新しい欄です。平成16年1月2日以後生まれで、所得62万円以下の家族を1人だけ書きます。見本では長女です（長男は所得76万円なので書けません）。',{mayou:['今年から一般の生命保険が最高6万円に','この欄に書くと、一般の生命保険料（新）の控除が最高4万円から6万円に増えます。生命保険料控除の合計の上限は、今までどおり12万円です。']}),
+ S('sei','s6','種類ごとに、計算式で控除額を出します','一般（新・23歳未満あり）は計算式Ⅱ：96,000円 × 1/4 ＋ 30,000円 ＝ 54,000円。介護医療（新）は計算式Ⅰ：36,000円 × 1/2 ＋ 10,000円 ＝ 28,000円。個人年金（旧）は10万円を超えるので50,000円です。',{mayou:['計算式の早見','<table><tr><td>新（計算式Ⅰ）</td><td>2万円まで全額／4万円まで ×1/2＋1万円／8万円まで ×1/4＋2万円／超えると4万円</td></tr><tr><td>新・23歳未満あり（Ⅱ）</td><td>3万円まで全額／6万円まで ×1/2＋1.5万円／12万円まで ×1/4＋3万円／超えると6万円</td></tr><tr><td>旧（計算式Ⅲ）</td><td>2.5万円まで全額／5万円まで ×1/2＋1.25万円／10万円まで ×1/4＋2.5万円／超えると5万円</td></tr></table>新と旧の両方があるときの上限は、申告書の欄のとおりに計算します。'+KAKU]}),
+ S('sei','s7','合計を書きます。上限は12万円です','54,000 ＋ 28,000 ＋ 50,000 ＝ 132,000円ですが、上限の120,000円を書きます。'),
+ S('jis','j1','地震保険料を書きます','火災保険の「地震保険」の部分だけです。ハガキで「地震」か「旧長期」かを確かめて書きます。地震保険料は5万円まで全額が控除です。',{mayou:['火災保険だけでは対象外','地震保険がついていない火災保険は、ここには書けません。平成18年までの長期契約（旧長期）は計算がちがうので、ハガキの区分どおりに書きます。']}),
+ S('sha','sh','ご自身で払った国民年金などを書きます','家族の国民年金をあなたが払った場合も書けます。見本は大学生の長男の国民年金です。証明書（ハガキ）を添付します。',{mayou:['給料から引かれた分は書かない','お給料から引かれている健康保険・厚生年金・雇用保険は、会社が計算するので書きません。']}),
+ S('sho','ko','iDeCoを自分の口座から払っている方は書きます','証明書（ハガキ）の金額を、個人型年金加入者掛金の欄に書きます。お給料から引かれている場合は、会社が計算するので書きません。'),
+ S('end','send','控除証明書をつけて会社に出します','書いた保険のハガキは全部添付します。旧契約で1年の保険料が9,000円以下のものは、ハガキがなくても大丈夫です。',{last:1})
+];
+const FORMS={fuyo:F1,kiso:F2,hoken:F3};
+const $=id=>document.getElementById(id);
+let form='fuyo',step=0,fin=false;
+function steps(){return FORMS[form].steps}
+function drawTabs(){$('forms').innerHTML=Object.entries(FORMS).map(([k,v])=>`<button class="tab" data-f="${k}" aria-pressed="${k===form}">${v.name}<small>${v.sub}</small></button>`).join('')}
+function draw(){
+ const F=FORMS[form],st=steps(),s=st[step];
+ ctx={hot:fin?'':s.hot,done:new Set(st.slice(0,fin?st.length:step).map(x=>x.hot))};
+ $('sys').textContent=F.name+'（'+F.sub+'）';
+ const map=`<div class="map">${Object.entries(F.secs).map(([k,v])=>`<span class="${k===s.sec?'on':''}">${v}</span>`).join('')}</div>`;
+ $('scr').innerHTML=map+`<div class="pg">${F[s.sec]()}</div>`+(fin?`<div class="done"><b style="font-size:20px">${F.name}の書き方はここまでです</b><span style="color:#62777e;font-size:14px">ほかの書類もタブから体験できます</span><span><span class="sb" id="again" style="cursor:pointer">もう一度体験する</span></span></div>`:'');
+ const mayou=s.mayou?`<div class="mayou"><b>迷いやすいところ：${s.mayou[0]}</b>${s.mayou[1]}</div>`:'';
+ $('card').innerHTML=`<span class="badge">STEP ${step+1} / ${st.length}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${mayou}<div class="press">${fin?'おつかれさまでした':'用紙の光っているところを押してください'}</div>`;
+ $('dots').innerHTML=st.map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('list').innerHTML=st.map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x.t}</span></button></li>`).join('');
+ $('prev').disabled=step===0&&!fin;$('next').disabled=fin;
+ const h=$('scr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('again');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<steps().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]'),c=e.target.closest('[data-i]');
+ if(f){form=f.dataset.f;step=0;fin=false;drawTabs();draw()}
+ if(c){step=+c.dataset.i;fin=false;draw()}
+});
+$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('reset').addEventListener('click',reset);
+drawTabs();draw();
+}
+(()=>{const d=document.getElementById('mdlg');if(!d)return;const op=()=>{d.showModal?d.showModal():d.setAttribute('open','');d.querySelector('.dlg-in').scrollTop=0};const cl=()=>{d.close?d.close():d.removeAttribute('open')};
+document.getElementById('mopen').onclick=op;document.getElementById('mdlgX').onclick=cl;document.getElementById('mdlgOk').onclick=cl;
+d.addEventListener('click',e=>{if(e.target===d)cl()});})();
+{
+let cur='',done=new Set();
+const H=id=>cur===id?' data-hot':'';
+const D=id=>done.has(id);
+const F=(id,label,v,hot=true,show=false)=>`<div class="field"${hot?H(id):''}><label>${label}</label><div class="v">${D(id)||show?v:''}</div></div>`;
+const B=(id,label,cls='')=>`<div class="abtn ${cls}"${H(id)}>${label}</div>`;
+const BAR=(t,s='')=>{
+ if(t==='メール')return `<div class="bar ml"><span>✉ メール</span><small>${s}</small></div>`;
+ const mf=app==='mf',id=t.indexOf('マネーフォワード ID')===0;
+ const host=mf?(id?'id.moneyforward.com':'tax-adjustment.moneyforward.com'):'p.secure.freee.co.jp';
+ const svc=mf?(id?'マネーフォワード ID':'マネーフォワード クラウド年末調整'):'freee人事労務';
+ const pn=id?'ログイン':(t.replace(svc,'').trim()||t);
+ return `<div class="addr">🔒<span>${host}</span></div><div class="bar"><span class="svc">${svc}</span><span class="pn">${pn}</span><small>${s}</small></div>`};
+const MAIL=(id,from,sub,body,link)=>`<div class="mail"><div class="from">差出人：${from}</div><div class="sub">${sub}</div><p>${body}</p><span class="lnk"${H(id)}>${link}</span></div>`;
+const T=(id,label,st)=>`<div class="tile"${H(id)}><b>${label}</b><span class="st ${st==='完了'?'ok':st==='入力中'?'now':''}">${st}</span></div>`;
+/* ---------- freee人事労務 ---------- */
+const FR={name:'freee人事労務',
+ v:{
+  mail:()=>BAR('メール')+`<div class="body">${MAIL('m1','freee人事労務','（会社名）様よりfreee人事労務に招待されました','株式会社サンプル商事 様から、freee人事労務への招待が届いています。下のリンクからパスワードを設定してください。','https://（招待のリンク）')}<div class="note2">すでにfreeeを使っている方には「アカウント追加登録のお知らせ」という件名で届きます。</div></div>`,
+  pw:()=>BAR('パスワードの設定','はじめての方だけ')+`<div class="body">${F('p1','メールアドレス','taro@example.jp')}${F('p1','パスワード','●●●●●●●●',false)}<div class="chk${D('p2')?' on':''}"${H('p2')}><i></i>利用規約とプライバシーポリシーを読んで同意する</div>${B('p3','設定してログインする')}</div>`,
+  req:()=>BAR('メール')+`<div class="body">${MAIL('r1','freee人事労務','年末調整の入力依頼が届きました','年末調整の入力をお願いします。下のURLからログインして入力してください。','https://（年末調整の画面）')}<div class="note2">ログイン後のホーム画面の「あなたの年末調整依頼を確認する」や、［年末調整］メニューからも開けます。</div></div>`,
+  login:()=>BAR('freee人事労務 ログイン')+`<div class="body">${F('l1','メールアドレス（またはログインID）','taro@example.jp')}${F('l1','パスワード','●●●●●●●●',false)}${B('l2','ログイン')}</div>`,
+  top:()=>BAR('年末調整','令和8年分')+`<div class="body"><b>確認する項目</b>${T('t1','本人情報',D('t1')?'完了':'未完了')}${T('t2','家族情報',D('t2')?'完了':'未完了')}${T('t3','保険料',D('t3')?'完了':'未完了')}${T('t4','住宅ローン',D('t4')?'完了':'未完了')}${T('t5','収入',D('t5')?'完了':'未完了')}</div>`,
+  me:()=>BAR('本人情報')+`<div class="body"><div class="sbar">${['基本情報','住民票住所','その他の状況','マイナンバー','最終確認'].map((x,i)=>`<span class="${i<(D('t1')?5:0)?'ok':''}">${x}</span>`).join('')}</div>${F('t1','氏名・生年月日','札幌 太郎　昭55.7.1',false,true)}${F('t1','住民票住所（来年1月1日時点）','札幌市北区北○条西○丁目',false,true)}${F('t1','寡婦・ひとり親／障害／勤労学生','当てはまらない',false,true)}${F('t1','マイナンバー','登録済み',false,true)}${B('t1','本人情報の内容を提出','go')}</div>`,
+  fam:()=>BAR('家族情報')+`<div class="body">${F('t2','配偶者','札幌 花子　パート給与 1,500,000円',false,true)}${F('t2','子','札幌 一郎（大学生・アルバイト 1,500,000円）',false,true)}${F('t2','子','札幌 さくら（12歳）',false,true)}${B('t2','家族情報の内容を提出','go')}</div>`,
+  ins:()=>BAR('保険料')+`<div class="body">${F('t3','生命保険（新）一般','96,000円',false,true)}${F('t3','介護医療保険','36,000円',false,true)}${F('t3','地震保険','25,000円',false,true)}<div class="note2">控除証明書（ハガキ）の金額をそのまま入れます。ハガキの原本は会社の担当者に渡します。</div>${B('t3','保険料の内容を提出','go')}</div>`,
+  loan:()=>BAR('住宅ローン')+`<div class="body">${F('t4','住宅ローン控除','利用していない',false,true)}<div class="note2">利用していなくても、最後まで確認して「完了」にします。2年目以降の方は、税務署から届いた申告書と銀行の残高証明書の原本を担当者に渡します。</div>${B('t4','住宅ローンの内容を提出','go')}</div>`,
+  inc:()=>BAR('収入')+`<div class="body">${F('t5','この会社以外の収入','なし',false,true)}<div class="note2">今年、前の職場からの給与や副業の収入があれば、ここで入れます。</div>${B('t5','収入の内容を提出','go')}</div>`,
+  fin:()=>BAR('年末調整','令和8年分')+`<div class="body"><div class="ok-big"${H('f1')}>入力がすべて完了しました</div><div class="note2">保険料控除証明書・住宅ローンの申告書・残高証明書など、原本が必要なものは担当者に渡します。提出後に間違いに気づいたら「差し戻し依頼」で担当者に連絡します。</div><div class="doc">書類のダウンロード（会社のプランによってはありません）</div></div>`
+ },
+ steps:[
+  ['mail','m1','招待メールを開きます','件名は「（会社名）様よりfreee人事労務に招待されました」です。メールのリンクを押します。',['メールが届かない','迷惑メールのフォルダを見てください。メールアドレスのない方は、会社からログインIDをもらう方法になります。']],
+  ['pw','p1','パスワードを決めます','ご自分だけのパスワードを決めて入れます。前の職場などでfreeeを使ったことがある方は、この画面は出ません。'],
+  ['pw','p2','利用規約を確認して同意します','内容を読んで、ご自身でチェックを入れます。'],
+  ['pw','p3','［設定してログインする］を押します','これで準備はおしまいです。'],
+  ['req','r1','年末調整の依頼メールを開きます','会社が依頼を出すと「年末調整の入力依頼が届きました」というメールが届きます。URLを押します。'],
+  ['login','l1','メールアドレスとパスワードを入れます','ログインIDをもらった方は、IDとパスワードを入れます。'],
+  ['login','l2','［ログイン］を押します',''],
+  ['top','t1','本人情報から入力します','確認する項目は、どこから始めても大丈夫です。家族や保険がない方も、全部を開いて「完了」にしてください。'],
+  ['me','t1','本人情報を確かめて提出します','名前・住民票の住所（来年1月1日時点）・障害や勤労学生に当てはまるか・マイナンバーを順に確かめ、最後に［本人情報の内容を提出］→［提出］を押します。',['住所','引っ越しの予定がある方は、来年1月1日に住民票がある住所を入れます。']],
+  ['top','t2','家族情報を開きます','配偶者や子ども、仕送りしている親など、一緒に申告する家族を入れます。'],
+  ['fam','t2','家族の今年の収入を入れて提出します','収入は「給与の額面」で入れれば大丈夫です。19〜22歳の子のアルバイト代も忘れずに。',['線は136万円','令和8年分から、家族の給与が136万円以下なら扶養に入れます。19〜22歳の子は197万円まで、控除が段階的に受けられます。']],
+  ['top','t3','保険料を開きます','生命保険・地震保険・国民年金など、ご自分で払った保険料を入れます。'],
+  ['ins','t3','控除証明書の金額を入れて提出します','ハガキに書かれた金額を入れます。12月まで払う見込みの「申告額」が書かれていれば、そちらを使います。原本は会社に渡します。'],
+  ['top','t4','住宅ローンを開きます','住宅ローン控除の2年目以降の方だけ入力します。'],
+  ['loan','t4','当てはまらなければ、そのまま提出します','初めての年は会社ではできません。ご自身で確定申告をします。'],
+  ['top','t5','収入を開きます','この会社以外から収入があったかを入れます。'],
+  ['inc','t5','収入を確かめて提出します','前の職場の分は、その会社の源泉徴収票の金額を入れます。'],
+  ['fin','f1','全部「完了」になったら終わりです','原本の書類を担当者に渡せば、あなたの作業はおしまいです。',null,1]
+ ]};
+/* ---------- マネーフォワード クラウド年末調整 ---------- */
+const MF={name:'マネーフォワード クラウド年末調整',
+ v:{
+  mail:()=>BAR('メール')+`<div class="body">${MAIL('m1','マネーフォワード クラウド年末調整','（会社からの年末調整の提出依頼メール）','株式会社サンプル商事 から年末調整の提出依頼が届いています。下のURLからログインしてください。','https://tax-adjustment.moneyforward.com/')}<div class="note2">メールが見つからないときは、このアドレスを直接開いても同じ画面になります。</div></div>`,
+  how:()=>BAR('マネーフォワード IDでログイン')+`<div class="body">${B('h1','メールアドレスでログイン')}${B('h1x','ログインIDでログイン','sub')}<div class="note2">メールアドレスのない方は「ログインID」を選び、会社からもらった事業者ID・ログインID・パスワードを入れます。</div></div>`,
+  mail2:()=>BAR('マネーフォワード IDでログイン')+`<div class="body">${F('e1','メールアドレス','taro@example.jp')}${B('e2','ログインする')}<div class="note2">はじめての方は利用規約が表示されます。読んでから「同意してログインする」を押します。</div></div>`,
+  pass:()=>BAR('マネーフォワード IDでログイン')+`<div class="body">${F('w1','パスワード','●●●●●●●●')}${B('w2','ログインする')}<div class="note2">忘れたときは「パスワードをお忘れの場合」から設定し直します。</div></div>`,
+  home:()=>BAR('ホーム')+`<div class="body"><div class="tile"${H('o1')}><b>提出する年末調整があります</b><span class="st now">令和8年分</span></div></div>`,
+  step:()=>{const n=['本人情報','配偶者','扶養親族','保険料控除','住宅ローン控除'];const k=['s1','s2','s3','s4','s5'];const i=k.indexOf(cur);
+   const body={s1:F('s1','氏名・住所・生年月日など','札幌 太郎　昭55.7.1',false,true),s2:F('s2','配偶者の今年の給与','1,500,000円',false,true),s3:F('s3','扶養親族','札幌 一郎（20歳）／札幌 さくら（12歳）',false,true),s4:F('s4','生命保険・地震保険など','控除証明書の金額を入力',false,true),s5:F('s5','住宅ローン控除（2年目以降）','利用していない',false,true)};
+   const show=i>=0?k[i]:'s5';
+   return BAR('年末調整','令和8年分')+`<div class="body"><div class="sbar">${n.map((x,j)=>`<span class="${k[j]===show?'on':D(k[j])?'ok':''}">STEP${j+1} ${x}</span>`).join('')}</div>${body[show]}${B(show,show==='s5'?'申告書の確認へ':'次へ','go')}</div>`},
+  list:()=>BAR('申告書一覧')+`<div class="body"><div class="doc">扶養控除申告書（令和8年分）</div><div class="doc">翌年分の扶養控除申告書（令和9年分）</div><div class="doc">基礎控除申告書 兼 配偶者控除等申告書 兼 所得金額調整控除申告書</div><div class="doc">保険料控除申告書</div><div class="chk${D('c1')?' on':''}"${H('c1')}><i></i>申告書の確認を完了し提出する</div>${B('c2','申告書の提出','go')}</div>`,
+  ok:()=>BAR('年末調整','令和8年分')+`<div class="body"><div class="ok-big"${H('k1')}>申告書の提出が完了しました</div><div class="note2">提出したあとは、ご自分では直せません。間違いに気づいたら会社の担当者に連絡します。源泉徴収票は、会社が配ったあと左のメニューから見られます。</div></div>`
+ },
+ steps:[
+  ['mail','m1','会社からの依頼メールを開きます','メールに書かれたURLを押します。'],
+  ['how','h1','ログインのしかたを選びます','メールアドレスで招待された方は「メールアドレス」を選びます。',['IDをもらった方','会社からログインIDを渡された方は「ログインID」の方を選びます。最初のログインで、仮のパスワードを自分のものに変えます。']],
+  ['mail2','e1','ご自分のメールアドレスを入れます','会社に登録されている、あなた専用のアドレスです。',['同じアドレス','家族や同僚と同じアドレスは使えません。1人に1つ必要です。']],
+  ['mail2','e2','［ログインする］を押します','はじめての方は、利用規約を読んで［同意してログインする］を押します。'],
+  ['pass','w1','パスワードを入れます',''],
+  ['pass','w2','［ログインする］を押します',''],
+  ['home','o1','「提出する年末調整があります」を押します','会社からのお知らせが出たら、目を通してから始めます。'],
+  ['step','s1','STEP1 本人情報','名前や住所などを確かめます。障害や勤労学生に当てはまる方は、ここで選びます。'],
+  ['step','s2','STEP2 配偶者','配偶者の今年の給与（額面）を入れます。136万円以下なら控除の対象、207万円以下なら配偶者特別控除の対象です。'],
+  ['step','s3','STEP3 扶養親族','子どもや親など、扶養する家族を入れます。来年の分（令和9年分）も一緒に聞かれます。',['19〜22歳の子','アルバイト代が136万円を超えても、197万円までは控除が受けられます。']],
+  ['step','s4','STEP4 保険料控除','控除証明書（ハガキ）の金額を入れます。原本は会社の担当者に渡します。'],
+  ['step','s5','STEP5 住宅ローン控除','2年目以降の方だけ入れます。最後に［申告書の確認へ］を押します。'],
+  ['list','c1','4枚の申告書を確かめてチェックします','入れた内容から、申告書が自動でできています。それぞれ開いて、名前や金額を確かめます。'],
+  ['list','c2','［申告書の提出］を押します','押したあとは、ご自分では直せません。'],
+  ['ok','k1','「提出が完了しました」と出たら終わりです','原本の書類を担当者に渡せば、あなたの作業はおしまいです。',null,1]
+ ]};
+const APPS={freee:FR,mf:MF};
+const $=id=>document.getElementById(id);
+let app='freee',step=0,fin=false;
+const st=()=>APPS[app].steps;
+function tabs(){$('apps').innerHTML=Object.entries(APPS).map(([k,v])=>`<button class="tab" data-app="${k}" aria-pressed="${k===app}">${v.name}</button>`).join('')}
+function draw(){
+ const A=APPS[app],S=st(),s=S[step];
+ cur=fin?'':s[1];done=new Set(S.slice(0,fin?S.length:step).map(x=>x[1]));
+ $('asys').textContent=A.name;
+ $('ascr').innerHTML=`<div class="ap ${app}">${A.v[s[0]]()}</div>`+(fin?`<div class="done"><b style="font-size:20px">${A.name}の流れはここまでです</b><span style="color:#62777e;font-size:14px">もう一方のアプリもタブから体験できます</span><span><span class="sb" id="aagain" style="cursor:pointer">もう一度体験する</span></span></div>`:'');
+ const may=s[4]?`<div class="mayou"><b>迷いやすいところ：${s[4][0]}</b>${s[4][1]}</div>`:'';
+ $('acard').innerHTML=`<span class="badge">STEP ${step+1} / ${S.length}</span><h3>${s[2]}</h3>${s[3]?`<p>${s[3]}</p>`:''}${may}<div class="press">${fin?'おつかれさまでした':'画面の光っているところを押してください'}</div>`;
+ $('adots').innerHTML=S.map((_,i)=>`<i class="${i<step?'on':i===step?'on cur':''}"></i>`).join('');
+ $('alist').innerHTML=S.map((x,i)=>`<li><button class="li" data-ai="${i}" aria-current="${i===step}"><b>${i+1}</b><span>${x[2]}</span></button></li>`).join('');
+ $('aprev').disabled=step===0&&!fin;$('anext').disabled=fin;
+ const h=$('ascr').querySelector('[data-hot]');if(h&&!fin)h.addEventListener('click',next);
+ const a=$('aagain');if(a)a.addEventListener('click',reset);
+}
+function next(){if(step<st().length-1)step++;else fin=true;draw()}
+function prev(){if(fin)fin=false;else if(step>0)step--;draw()}
+function reset(){step=0;fin=false;draw()}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-app]'),c=e.target.closest('[data-ai]');
+ if(f){app=f.dataset.app;step=0;fin=false;tabs();draw()}
+ if(c){step=+c.dataset.ai;fin=false;draw()}
+});
+$('aprev').addEventListener('click',prev);$('anext').addEventListener('click',next);$('areset').addEventListener('click',reset);
+tabs();draw();
+}
+
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

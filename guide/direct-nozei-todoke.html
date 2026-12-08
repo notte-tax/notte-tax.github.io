@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ダイレクト納付 届出ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: notte's HP voice, polite and calm, for clients doing the one-time setup for ダイレクト納付
+   IDEA the HP "TRY IT" section, same as the 納税ガイド: tabs, a mock screen or paper form with one glowing spot, a step card
+   PICTURE the mock screen (e-Tax / eLTAX / bank) or the paper 届出書 and envelope, drawn large with the spot to press
+   COLOUR light teal-washed ground, ink #0C2E38, notte teal #1CAAC3, deep teal #0E7A8C; orange #FF7A00 only for "ここを押す"; amber for 迷いやすい
+   TYPE Noto Sans JP 900 heads, 700 subheads, 400 body
+   LAYOUT TRY IT band (tabs + screen + step card), step list, then 国税と地方税の違い, 準備, 要確認, 出典 */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#ffffff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512);--org:#FF7A00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--sub);margin:0;max-width:46em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tab{all:unset;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;line-height:1.4}
+.tab small{font-weight:400;color:var(--sub);font-size:12px}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab[aria-pressed=true] small{color:#e6fbff}
+.tab:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.ctrl{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.demo{display:grid;gap:18px}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.10)}
+.frame>.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px}
+.scr{background:#fff;color:#1f2d33;border-radius:8px;border:1px solid #d7e2e6;overflow:hidden;position:relative;font-size:13px;line-height:1.6}
+.addr{display:flex;align-items:center;gap:8px;background:#eef3f5;padding:6px 10px;border-bottom:1px solid #d7e2e6;font-size:11px;color:#62777e}
+.addr b{flex:1;background:#fff;border:1px solid #d7e2e6;border-radius:5px;padding:1px 8px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pg{padding:16px;min-height:380px}
+/* 模擬画面の共通（本物の業務画面に寄せる：白地・細い罫線・小さめの文字） */
+.scr{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;font-size:12.5px;line-height:1.55;color:#222}
+/* e-Tax look（WEB版：白いヘッダー＋緑の線、緑の縦線の見出し、灰緑ラベルの項目表、pillボタン） */
+.et-h{background:#fff;color:#1a1a1a;margin:-16px -16px 12px;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #3CB878}
+.et-h>span{font-size:17px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.et-h>span small{font-size:10.5px;font-weight:400;color:#555;margin-left:4px}
+.et-h>small{font-size:11px;color:#333;text-align:right}
+.et-h u{color:#1a6e9e;margin-left:8px}
+.et-t{border-left:4px solid #3CB878;padding:1px 0 1px 9px;font-weight:700;font-size:15px;color:#1a1a1a;margin:2px 0 10px}
+.et-s{font-weight:700;border-bottom:1px solid #cfcfcf;padding-bottom:4px;margin:12px 0 8px}
+.et-btn{display:inline-block;background:#2e9e6b;color:#fff;border:1px solid #2e9e6b;border-radius:99px;padding:7px 24px;min-width:160px;text-align:center;font-weight:700;font-size:13px}
+.et-btn.o{background:#fff;color:#2b8a5e;border:1px solid #5aa58a;font-weight:500}
+.pg:has(.et-h) .mcard{border:1px solid #cfe3dc;border-radius:4px;box-shadow:none;padding:9px 12px}
+.pg:has(.et-h) .mcard b{color:#1f6f4f;font-size:13px}.pg:has(.et-h) .mcard small{color:#555}
+.pg:has(.et-h) .box{border:1px solid #cfe3dc;border-radius:4px;padding:8px 12px;margin-top:10px}
+.pg:has(.et-h) .box>b{display:block;border-bottom:1px solid #dcdcdc;padding-bottom:4px;margin-bottom:8px}
+.pg:has(.et-h) .lrow{border-bottom:1px solid #dcdcdc;padding:8px 6px}
+.pg:has(.et-h) .lrow b{color:#1a6e9e;font-weight:500;text-decoration:underline}
+.pg:has(.et-h) .kv{grid-template-columns:minmax(7em,32%) 1fr;gap:0;background:#fff;border:1px solid #dcdcdc;border-bottom:0;border-radius:0;padding:0}
+.pg:has(.et-h) .kv dt{background:#f4f8f7;color:#333;font-size:12px;padding:9px 10px;border-bottom:1px solid #dcdcdc}
+.pg:has(.et-h) .kv dd{padding:9px 10px;border-bottom:1px solid #dcdcdc;font-weight:400}
+.pg:has(.et-h) .fld label{color:#333;font-weight:700}
+.pg:has(.et-h) .inp{border-color:#a9a9a9;border-radius:3px;background:#fff;padding:4px 8px}
+.pg:has(.et-h) .chk i.on{background:#2e9e6b;border-color:#2e9e6b}
+.pg:has(.et-h) .lnk{color:#1a6e9e}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.mcard{border:1px solid #d7e2e6;border-radius:6px;padding:12px;background:#fff;box-shadow:0 1px 0 #e6eef1}
+.mcard b{display:block;color:#1d4f91;font-size:14px}.mcard small{color:#62777e;font-size:11px}
+.lrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3ecef;padding:9px 6px}
+.lrow span:last-child{color:#62777e;white-space:nowrap}
+.fld{display:grid;gap:3px;margin-bottom:9px}.fld label{font-size:11px;color:#62777e;display:flex;gap:6px;align-items:center}
+.req{background:#c8352b;color:#fff;font-size:10px;border-radius:3px;padding:0 4px}
+.inp{border:1px solid #b9c9ce;border-radius:5px;padding:5px 9px;background:#fbfdfd;overflow-wrap:anywhere;display:flex;justify-content:space-between;gap:8px}
+.inp.sel::after{content:"▾";color:#62777e}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;background:#f5f9fa;border-radius:6px;padding:8px 10px}
+.kv dt{color:#62777e;font-size:12px}.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.box{border:1px solid #d7e2e6;border-radius:8px;padding:10px;margin-top:10px}
+.chk{display:inline-flex;gap:8px;align-items:center;padding:6px 8px}
+.chk i{width:16px;height:16px;border:1.5px solid #62777e;border-radius:3px;display:inline-block;flex:none}
+.chk i.on{background:#1d4f91;border-color:#1d4f91}
+.lnk{color:#1d4f91;text-decoration:underline}
+.modal{position:absolute;inset:0;background:rgba(20,40,50,.45);display:grid;place-items:center;padding:16px}
+.modal>div{background:#fff;border-radius:8px;padding:14px;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.el{background:linear-gradient(135deg,#47b6c7,#3d9bb8 60%,#55c0b0);margin:-16px;padding:18px 16px;min-height:412px}
+.el-logo{text-align:center;color:#fff;font-weight:900;font-style:italic;font-size:26px;margin-bottom:12px}
+.el-sec{background:#cfe9ef;color:#245a66;font-size:11px;border-radius:3px;padding:2px 8px;margin:10px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+.el-sec b{background:#3d9bb8;color:#fff;border-radius:3px;padding:0 8px;font-weight:500}
+.el-card{background:#fff;border-radius:4px;padding:10px 12px;box-shadow:0 2px 3px rgba(0,0,0,.12)}
+.el-card b{display:block;font-size:13px;color:#1f2d33}.el-card b::after{content:" ›";color:#3d9bb8}.el-card small{color:#62777e;font-size:11px}
+.el-tabs{display:flex;gap:2px;margin-bottom:-1px}.el-tabs span{background:#fff;font-size:11px;padding:3px 10px;border-radius:3px 3px 0 0}.el-tabs span+span{background:#bcd3d8;color:#56707a}
+.el-panel{background:#f3f6f7;padding:10px;border-radius:0 4px 4px 4px}
+.el-w{background:#fff;margin:-16px;min-height:412px;padding:14px 16px}
+.el-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3ecef;padding-bottom:8px;margin-bottom:10px;font-weight:700;gap:8px}
+.el-step{display:flex;gap:4px;font-size:10px;color:#9aaab0;flex:none}.el-step i{width:14px;height:14px;border-radius:50%;background:#cfdde2;display:inline-block}.el-step i.on{background:#3d9bb8}
+.el-next{display:inline-block;background:#3d9bb8;color:#fff;padding:6px 26px;border-radius:4px;font-weight:700}
+.sb{display:inline-block;padding:7px 18px;border-radius:5px;background:#3d9bb8;color:#fff;font-weight:700}
+.sb.o{background:#fff;color:#3d9bb8;border:1px solid #3d9bb8}
+table.t{border-collapse:collapse;width:100%;font-size:12px}
+table.t th{background:#eaf1f3;font-weight:500;color:#4c6168;text-align:left;padding:5px 6px}
+table.t td{border-bottom:1px solid #e3ecef;padding:6px;vertical-align:top}
+/* eLTAX：作りはそのまま、文字を小さく密に・影を弱く */
+.el-logo{font-size:23px;margin-bottom:8px}
+.el-card{padding:8px 10px;box-shadow:0 1px 1px rgba(0,0,0,.08)}.el-card b{font-size:12.5px}
+.pg:has(.el,.el-w) .mcard{box-shadow:none;padding:9px 11px}
+.pg:has(.el,.el-w) .inp{border-radius:3px;padding:4px 8px;background:#fff}
+/* 銀行（特定の銀行に似せない一般的な法人IB：紺の細いヘッダー・表形式の確認画面・角丸の主ボタン） */
+.bk-h{background:#1f3a5f;color:#fff;margin:-16px -16px 0;padding:6px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bk-h small{font-weight:400;font-size:11px;opacity:.85}
+.bk-t{font-size:15px;font-weight:700;color:#1f3a5f;border-bottom:2px solid #1f3a5f;padding:10px 0 4px;margin:0 0 12px}
+.pg:has(.bk-h) .kv{grid-template-columns:minmax(7em,32%) 1fr;gap:0;background:#fff;border:1px solid #d5d9de;border-bottom:0;border-radius:0;padding:0}
+.pg:has(.bk-h) .kv dt{background:#f2f4f7;color:#333;padding:8px 10px;border-bottom:1px solid #d5d9de}
+.pg:has(.bk-h) .kv dd{padding:8px 10px;border-bottom:1px solid #d5d9de;font-weight:400}
+.pg:has(.bk-h) .box{border:1px solid #d5d9de;border-radius:3px}
+.pg:has(.bk-h) .fld label{color:#333;font-weight:700}
+.pg:has(.bk-h) .inp{border-color:#a9b0b8;border-radius:3px;background:#fff;padding:5px 8px}
+.pg:has(.bk-h) .sb{border-radius:4px;padding:8px 30px;background:#1f3a5f}
+.pg:has(.bk-h) .chk i.on{background:#1f3a5f;border-color:#1f3a5f}
+.desk{background:#e9e4da;margin:-16px;min-height:412px;padding:18px 14px;display:grid;place-items:center}
+.paper{background:#fffdf7;color:#2b2b2b;width:100%;max-width:520px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.18);padding:12px 14px;font-size:11.5px;line-height:1.5}
+.paper .pt{text-align:center;font-weight:700;font-size:12.5px;border-bottom:1.5px solid #c8352b;padding-bottom:6px;margin-bottom:8px}
+.pr{display:grid;grid-template-columns:7.5em 1fr;border:1px solid #d88;border-top:none}
+.pr:first-of-type{border-top:1px solid #d88}
+.pr>span{padding:4px 6px}.pr>span:first-child{background:#fcecea;color:#8a2a22;font-size:10.5px}
+.pr>span:last-child{font-family:"Klee One","Noto Sans JP",cursive;color:#1b3a8f;overflow-wrap:anywhere}
+.pgrp{border-radius:3px;margin-top:6px}
+.inkan{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #d0342c;color:#d0342c;font-size:10px;line-height:1.1;text-align:center;font-weight:700}
+.inkan.empty{border-style:dashed;color:#c9a39f;border-color:#c9a39f}
+.env{background:#f3e7cf;width:100%;max-width:440px;aspect-ratio:1.6;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative;padding:14px}
+.stamp{position:absolute;top:12px;right:12px;width:46px;height:56px;background:#fff;border:2px dashed #b9a684;display:grid;place-items:center;font-size:10px;color:#8a7a5a}
+.label{position:absolute;left:20%;top:38%;width:60%;background:#fff;border:1px solid #c9bda6;padding:8px 10px;font-size:11px;line-height:1.5}
+[data-hot]{cursor:pointer;position:relative;outline:3px solid var(--org);outline-offset:3px;border-radius:6px;animation:glowO 1.5s ease-in-out infinite}
+[data-hot]::after{content:"ここを押す";position:absolute;top:-12px;right:6px;background:var(--org);color:#fff;font:700 10px/1 "Noto Sans JP",sans-serif;padding:3px 6px;border-radius:99px;white-space:nowrap;z-index:2;font-style:normal}
+[data-hot].write::after{content:"ここに書く"}
+[data-hot].stampit::after{content:"ここに押印"}
+@keyframes glowO{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.75)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media(prefers-reduced-motion:reduce){[data-hot]{animation:none}}
+.done{position:absolute;inset:0;background:rgba(255,255,255,.97);display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card p{margin:8px 0 0}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+.press::before{content:"☝ "}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mbtn{all:unset;cursor:pointer;background:var(--ambbg);color:var(--amb);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.mbtn::before{content:"! "}
+.yk{display:inline-block;background:light-dark(#fde8e6,#3a1d1a);color:light-dark(#a3271d,#f3a49b);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+#pop{border:none;border-radius:14px;padding:0;width:min(420px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#pop::backdrop{background:rgba(12,46,56,.45)}
+#pop .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--ambbg);color:var(--amb);font-weight:700}
+#pop .pb{padding:14px 16px 18px;font-size:15px}
+#pop table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+#pop td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}#pop td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.li{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;box-sizing:border-box}
+.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}
+.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px;background:var(--paper)}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--sub);font-weight:500;background:var(--tint)}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+.prep{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+.kcard ul{margin:6px 0 0;padding-left:1.2em}
+.chk-list{background:light-dark(#fdf3f2,#2a1917);border:1px solid light-dark(#f1c9c4,#5a2c27);border-radius:14px;padding:16px 18px;margin-top:20px}
+.chk-list li{margin:4px 0}
+.src{font-size:13px;color:var(--sub);padding-left:18px;columns:2 320px}.src a{color:var(--deep);overflow-wrap:anywhere}
+@media(max-width:600px){.pg{min-height:350px}.el,.el-w,.desk{min-height:382px}.pr{grid-template-columns:6em 1fr}table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:6px 4px}}
+</style>
+
+
+<dialog id="pop" aria-labelledby="popT"><div class="ph"><span id="popT"></span><button class="btn" id="popX" aria-label="閉じる">閉じる ✕</button></div><div class="pb" id="popB"></div></dialog>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">TRY IT</div>
+  <h1>ダイレクト納付のはじめ方を、実際の画面と書類で体験できます</h1>
+  <p class="lead">ダイレクト納付は、届け出た口座から税金を引き落としてもらう払い方です。使う前に一度だけ、口座の届出が必要です。国税と地方税では届け出る先が別々なので、両方とも済ませておくと安心です。光っているところを押して進んでください。</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="progress"><div class="dots" id="dots"></div><div class="ctrl"><button class="btn" id="prev">戻る</button><button class="btn pri" id="next">次へ ›</button><button class="btn" id="reset">最初から</button></div></div>
+  <div class="demo">
+    <div class="frame"><div class="lbl"><span>お客様の画面・書類</span><span id="sys"></span></div><div class="scr" id="scr"></div></div>
+    <div class="card" id="card"></div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="note">※ 画面と書類は実物に似せて作ったイメージです。社名・番号はすべて見本です。ボタンの名前や位置は、システムの更新で変わることがあります。</p>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="eyebrow">国税と地方税</div>
+  <h2>届出は2か所。出し方も、使えるまでの日数も違います</h2>
+  <p class="lead">国税（法人税・消費税・源泉所得税）はe-Tax、地方税（道民税・市民税・事業税・住民税の特別徴収）はeLTAXで払います。片方を届け出ても、もう片方では使えません。</p>
+  <div class="scroll"><table class="cmp">
+    <tr><th></th><th>国税（e-Tax）・会社</th><th>地方税（eLTAX）・会社</th></tr>
+    <tr><td>出し方</td><td>紙の届出書に書いて、口座のお届け印を押す</td><td>eLTAXの画面で口座を入れ、印刷した依頼書にお届け印を押す</td></tr>
+    <tr><td>出す先</td><td>所轄の税務署（郵送は業務センター）</td><td>口座のある金融機関（宛名ラベルの住所）</td></tr>
+    <tr><td>使えるまで</td><td>1か月ほど</td><td>金融機関の審査しだい</td></tr>
+    <tr><td>済んだ合図</td><td>e-Taxの受信通知に登録完了の通知</td><td>口座情報一覧のステータスが「本登録」</td></tr>
+    <tr><td>オンライン完結</td><td>できません（個人の方のみ可）</td><td>できません（郵送が必要）</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">はじめる前に</div>
+  <h2>手元にご用意いただくもの</h2>
+  <div class="prep">
+    <div class="kcard"><div class="n">口座のこと</div><h3>通帳と、口座のお届け印</h3><ul><li>口座は会社名義のものに限ります</li><li>名義の書き方（カナ・肩書）は通帳どおりに</li><li>農協・漁協と、多くのネット専業銀行は使えません</li></ul></div>
+    <div class="kcard"><div class="n">番号のこと</div><h3>e-TaxとeLTAXの番号</h3><ul><li>e-Taxの利用者識別番号（16ケタ）とパスワード</li><li>eLTAXの利用者IDと暗証番号</li><li>法人番号（13ケタ）</li></ul></div>
+    <div class="kcard"><div class="n">notte がお手伝いします</div><h3>届出書の作成と、番号の確認</h3><p class="lead">国税の届出書は私たちがご用意します。番号やパスワードが分からないときも、お気軽にご連絡ください。</p></div>
+  </div>
+  <div class="chk-list">
+    <b>要確認（社内メモ・顧問先に出す前に消す）</b>
+    <ol>
+      <li>e-Taxの完了通知の名前：国税庁の資料で「ダイレクト納付登録完了通知」「ダイレクト納付預貯金口座登録完了通知」「ダイレクト方式電子納税（ダイレクト納付）登録完了通知」と表記がばらばら。実際の受信通知の名前を確かめたい。</li>
+      <li>法人で納税用確認番号・カナ名称が未登録のとき、ログイン時に登録画面が出るか（国税庁Q&amp;Aはマイナポータル連携の場面の説明のみ）。登録済みかは法人マイページの「納税用確認番号・カナ氏名」で見られる。</li>
+      <li>札幌の顧問先が郵送するときの業務センターの宛先（国税庁の地図ページで確認）。notteで取りまとめるか、顧問先に送ってもらうか。</li>
+      <li>eLTAXの金融機関審査にかかる日数（北洋銀行・北海道銀行・各信金など、顧問先のメインバンクごと）。</li>
+    </ol>
+  </div>
+  <h2 style="margin-top:44px;font-size:20px">出典（2026年12月4日に確認）</h2>
+  <ol class="src">
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/index.htm">国税庁 G-2-2 ダイレクト納付の手続</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/pdf/03-3-2_direct_hojin_kisaiyoryo.pdf">国税庁 ダイレクト納付利用届出書 記載要領（法人）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/pdf/24100030_direct_manual.pdf">国税庁 ダイレクト納付手続マニュアル</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/pdf/flow_direct_web.pdf">国税庁 e-Tax（WEB版）での利用届出の流れ（個人）</a></li>
+    <li><a href="https://www.e-tax.nta.go.jp/mypage_hojin/specifics.htm">e-Tax マイページ（法人）の各メニュー</a></li>
+    <li><a href="https://www.e-tax.nta.go.jp/toiawase/qa/mynaportal/04.htm">e-Tax 納税用確認番号の登録</a></li>
+    <li><a href="https://www.eltax.lta.go.jp/documents/02704">eLTAX PCdesk（WEB版）マニュアル 9.1 口座情報を登録・変更する</a></li>
+    <li><a href="https://www.lta.go.jp/news/15654">地方税共同機構 口座振替依頼書の取扱い（2026年5月1日）</a></li>
+    <li><a href="https://www.pref.aomori.lg.jp/soshiki/soumu/zeimu/files/direct.pdf">青森県 eLTAXダイレクト納付の口座登録</a></li>
+  </ol>
+</div></section>
+
+<script>
+{
+const H=(on,c)=>on?` data-hot${c?` class="${c}"`:''}`:'';
+const S=(t,d,scr,url,x={})=>Object.assign({t,d,scr,url},x);
+const etH=(s,co)=>`<div class="et-h"><span>e-Tax <small>国税電子申告・納税システム</small></span>${co?`<small>${co}<u>ログアウト</u></small>`:''}</div>`+(s==='国税電子申告・納税システム'?`<div class="et-t">e-Taxにログイン</div>`:`<div class="et-t">${s}</div>`);
+const CO='株式会社サンプル商事 様', ME='見本 太郎 様';
+/* ---------- e-Tax ---------- */
+const E={
+ top:on=>etH('国税電子申告・納税システム')+`<p style="margin:0 0 14px">申告・申請・納税がオンラインでできます。</p><div class="grid2"><div class="mcard"><b>はじめての方</b><small>開始届出・利用準備</small></div><div class="mcard"><b>よくある質問</b><small>操作で困ったとき</small></div></div><div style="text-align:center;margin-top:30px"><span class="et-btn"${H(on)}>ログイン</span></div>`,
+ who:(on,w)=>etH('ログイン')+`<p style="margin:0 0 14px">ログインする方を選んでください。</p><div class="grid2"><div class="mcard"${w==='k'?H(on):' style="opacity:.6"'}><b>個人の方</b><small>マイナンバーカードなど</small></div><div class="mcard"${w==='h'?H(on):' style="opacity:.6"'}><b>法人の方</b><small>利用者識別番号とパスワード</small></div></div>`,
+ login:on=>etH('法人の方のログイン')+`<div class="fld"><label>利用者識別番号（16ケタ）</label><div class="inp">1234 5678 9012 3456</div></div><div class="fld"><label>暗証番号（パスワード）</label><div class="inp">●●●●●●●●</div></div><div style="text-align:center;margin-top:18px"><span class="et-btn"${H(on)}>ログイン</span></div>`,
+ kana:on=>etH('納税用確認番号等の登録',CO)+`<p style="margin:0 0 10px;font-size:12px;color:#62777e">電子納税に使う番号と名前を登録してください。</p><div class="fld"><label>納税用確認番号（半角数字6ケタ）<span class="req">必須</span></label><div class="inp">●●●●●●</div></div><div class="fld"><label>納税用確認番号（確認のためもう一度）<span class="req">必須</span></label><div class="inp">●●●●●●</div></div><div class="fld"><label>納税用カナ名称（24文字以内）<span class="req">必須</span></label><div class="inp">ｻﾝﾌﾟﾙｼﾖｳｼﾞ</div></div><div style="text-align:right;margin-top:10px"><span class="et-btn"${H(on)}>登録する</span></div>`,
+ mypage:on=>etH('マイページ（法人）',CO)+`<div class="grid2"><div class="mcard"><b>申告・納付履歴</b><small>これまでの申告と納付</small></div><div class="mcard"${H(on)}><b>ダイレクト納付利用金融機関</b><small>登録した口座</small></div><div class="mcard"><b>納税用確認番号・カナ氏名</b><small>登録内容</small></div><div class="mcard"><b>還付先金融機関</b><small>還付の振込先</small></div></div><div class="box"><b>ダイレクト納付利用金融機関</b><dl class="kv" style="margin-top:6px"><dt>金融機関</dt><dd>○○銀行 本店</dd><dt>口座</dt><dd>普通 ***4567</dd></dl></div>`,
+ inbox:(on,who,kind)=>etH('お知らせ・受信通知',who)+`<div class="et-s">受信通知</div><div class="box" style="padding:0 6px"><div class="lrow"${H(on)}><span><b>${kind}</b></span><span>${who===ME?'12/11':'01/08'}</span></div><div class="lrow"><span>法人税及び地方法人税申告書　受信通知</span><span>11/27</span></div></div>`,
+ kMenu:(on,w)=>etH('メインメニュー',ME)+`<div class="grid2"><div class="mcard"${w==='new'?H(on):''}><b>申請・納付手続を行う</b><small>申告書・届出書の作成と送信</small></div><div class="mcard"${w==='box'?H(on):''}><b>お知らせ・受信通知</b><small>送信結果・通知</small></div><div class="mcard"><b>利用者情報の確認・変更</b><small>メールアドレスなど</small></div><div class="mcard"><b>送信履歴</b><small>これまでに送ったデータ</small></div></div>`,
+ kNew:on=>etH('申請・納付手続',ME)+`<div class="box"><b>新規作成</b><p style="margin:4px 0 8px;font-size:12px;color:#62777e">申告書・申請書・届出書などを新しく作ります。</p><span class="et-btn"${H(on)}>操作に進む</span></div><div class="box"><b>作成中のデータ</b><p style="margin:4px 0 0;font-size:12px;color:#62777e">保存したデータはありません。</p></div>`,
+ kSel:on=>etH('作成手続きの選択',ME)+`<div class="lrow"><span>所得税の申告書を作成する</span><span>›</span></div><div class="lrow"><span>源泉所得税の徴収高計算書を提出する</span><span>›</span></div><div class="box"><b>ダイレクト納付利用届出書を提出する</b><div style="margin-top:6px"><span class="et-btn o"${H(on)}>ダイレクト納付利用届出書</span></div></div>`,
+ kAgree:(on,st)=>etH('ダイレクト納付利用届出書のオンライン提出',ME)+`<p style="margin:0 0 8px;font-size:12px">はじめに、注意事項をお読みください。</p><span class="lnk"${st===0?H(on):''}>注意事項、個人情報保護方針、約定についてはこちら</span><div style="margin-top:12px"><span class="chk"${st===2?H(on):''}><i${st>2?' class="on"':''}></i>注意事項、個人情報保護方針及び約定に同意します</span></div>${st===1?`<div class="modal"><div><b>注意事項</b><p style="font-size:12px;color:#62777e;margin:6px 0 10px">・口座は納税者本人名義に限ります。<br>・登録だけでは納付は終わりません。…</p><div style="text-align:right"><span class="et-btn"${H(on)}>閉じる</span></div></div></div>`:''}`,
+ kForm:on=>etH('申込内容の入力',ME)+`<div class="f2"><div class="fld"><label>氏名（カナ）<span class="req">必須</span></label><div class="inp">ミホン タロウ</div></div><div class="fld"><label>氏名<span class="req">必須</span></label><div class="inp">見本 太郎</div></div></div><div class="fld"><label>住所<span class="req">必須</span></label><div class="inp">札幌市中央区北2条西2丁目</div></div><div class="fld"><label>申告納税地（住所と違う場合だけ）</label><div class="inp"> </div></div><div class="fld"><label>電話番号<span class="req">必須</span></label><div class="inp">011-555-0123</div></div><div style="text-align:right"><span class="et-btn"${H(on)}>次へ</span></div>`,
+ kBank:on=>etH('金融機関の選択',ME)+`<p style="margin:0 0 8px;font-size:12px;color:#62777e">ダイレクト納付に使う金融機関を選んでください。</p><div class="grid2"><div class="mcard"${H(on)}><b>○○銀行</b><small>銀行</small></div><div class="mcard"><b>△△信用金庫</b><small>信用金庫</small></div><div class="mcard"><b>ゆうちょ銀行</b><small></small></div></div>`,
+ kAcc:on=>etH('口座情報の入力',ME)+`<dl class="kv"><dt>金融機関</dt><dd>○○銀行</dd></dl><div class="f2" style="margin-top:10px"><div class="fld"><label>支店<span class="req">必須</span></label><div class="inp sel">本店</div></div><div class="fld"><label>預金種別<span class="req">必須</span></label><div class="inp sel">普通</div></div></div><div class="fld"><label>口座番号<span class="req">必須</span></label><div class="inp">1234567</div></div><div style="text-align:right"><span class="et-btn"${H(on)}>次へ進む</span></div>`,
+ kGo:on=>etH('入力内容の確認',ME)+`<dl class="kv"><dt>氏名</dt><dd>見本 太郎</dd><dt>金融機関</dt><dd>○○銀行 本店</dd><dt>口座</dt><dd>普通 1234567</dd></dl><p style="font-size:12px;color:#62777e">このあと金融機関のサイトで、口座振替の申込みをします。</p><div style="text-align:right"><span class="et-btn"${H(on)}>金融機関へ</span></div>`,
+ kSubmit:(on,done)=>etH('提出内容の確認',ME)+`<dl class="kv"><dt>届出書</dt><dd>ダイレクト納付利用届出書</dd><dt>金融機関</dt><dd>○○銀行 本店 普通 ***4567</dd><dt>金融機関での申込み</dt><dd>完了しました</dd></dl><p style="font-size:12px;color:#c8352b;font-weight:700">まだ提出は終わっていません。「提出」を押してください。</p><div style="text-align:right"><span class="et-btn"${H(on)}>提出</span></div>`
+};
+/* ---------- bank (online 申込) ---------- */
+const B={
+ login:on=>`<div class="bk-h"><span>○○銀行 口座振替受付サービス</span><small>Pay-easy 口座振替受付</small></div><div class="bk-t">本人確認</div><p style="margin:0 0 10px;font-size:12px;color:#62777e">e-Taxからの口座振替のお申込みです。</p><div class="fld"><label>口座番号</label><div class="inp">本店 普通 1234567</div></div><div class="fld"><label>キャッシュカードの暗証番号</label><div class="inp">●●●●</div></div><div style="text-align:center;margin-top:16px"><span class="sb"${H(on)} style="background:#2f5d8a">ログイン</span></div>`,
+ agree:(on,st)=>`<div class="bk-h"><span>○○銀行 口座振替受付サービス</span><small>Pay-easy 口座振替受付</small></div><div class="bk-t">口座振替申込</div><dl class="kv"><dt>収納企業</dt><dd>国税庁（e-Tax）</dd><dt>引落口座</dt><dd>本店 普通 ***4567</dd></dl><div class="box"><span class="chk"${st===0?H(on):''}><i${st>0?' class="on" style="background:#2f5d8a;border-color:#2f5d8a"':''}></i>口座振替の規定に同意します</span></div><div style="text-align:right;margin-top:12px"><span class="sb" style="background:#2f5d8a"${st===1?H(on):''}>申し込む</span></div>`,
+ back:on=>`<div class="bk-h"><span>○○銀行 口座振替受付サービス</span><small>Pay-easy 口座振替受付</small></div><div class="bk-t">お申込み完了</div><div style="text-align:center;padding:30px 0"><b style="font-size:16px">口座振替のお申込みを受け付けました</b><p style="color:#62777e;font-size:12px">e-Taxの画面に戻って、提出を済ませてください。</p><span class="sb"${H(on)} style="background:#2f5d8a">収納企業へ遷移</span></div>`
+};
+/* ---------- paper ---------- */
+const PAPER=(hot,stamped)=>{const g=()=>'';const cl=k=>hot===k?' write" data-hot="1':'';const ci=hot==='inkan'?' stampit" data-hot="1':'';return `<div class="desk"><div class="paper"><div class="pt">国税ダイレクト方式電子納税依頼書兼<br>国税ダイレクト方式電子納税届出書</div>
+<div class="pgrp${cl('head')}"><div class="pr"><span>提出日・提出先</span><span>令和8年12月8日　札幌中 税務署長あて</span></div></div>
+<div class="pgrp${cl('name')}"><div class="pr"><span>住所（所在地）</span><span>札幌市中央区北2条西2丁目</span></div><div class="pr"><span>名称・代表者</span><span>株式会社サンプル商事　代表取締役 見本 太郎</span></div></div>
+<div class="pgrp${cl('no')}"><div class="pr"><span>法人番号</span><span>1 2345 6789 0123</span></div><div class="pr"><span>申告納税地・電話</span><span>（住所と同じ）　011-555-0123</span></div></div>
+<div class="pgrp${cl('bank')}"><div class="pr"><span>金融機関</span><span>○○銀行　本店</span></div><div class="pr"><span>預金種別</span><span>① 普通　2 当座　3 納税準備</span></div><div class="pr"><span>口座番号</span><span>1234567</span></div></div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:8px"><span style="font-size:10.5px;color:#8a2a22">金融機関お届け印</span><span class="inkan${stamped?'':' empty'}${ci}">${stamped?'サンプル<br>商事印':'押印'}</span></div></div></div>`};
+const ENV=(on,to,from)=>`<div class="desk"><div class="env"${H(on)}><div class="stamp">切手</div><div class="label">${to}</div><div style="position:absolute;left:14px;bottom:10px;font-size:10px;color:#6d5f45">${from}</div></div></div>`;
+const PAPERS3=on=>`<div class="desk"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;width:100%;max-width:520px">${[['金融機関提出用','お届け印を押して郵送',1],['ご利用者様控え用','会社で保管',0],['宛名ラベル','封筒に貼る',0]].map(([a,b,h])=>`<div class="paper${h&&on?' stampit':''}" style="aspect-ratio:.72;display:flex;flex-direction:column;justify-content:space-between"${h&&on?' data-hot':''}><div><b style="font-size:11.5px">${a}</b><p style="margin:4px 0 0;font-size:10.5px;color:#666">${b}</p></div>${h?`<span class="inkan${on?' empty':''}" style="align-self:flex-end">押印</span>`:''}</div>`).join('')}</div></div>`;
+/* ---------- eLTAX ---------- */
+const elWrap=x=>`<div class="el"><div class="el-logo">eLTAX</div>${x}</div>`;
+const L={
+ top:on=>`<div class="el-w"><div class="el-title"><span style="color:#3d9bb8;font-style:italic;font-weight:900;font-size:18px">eLTAX <small style="font-style:normal;font-weight:400;font-size:11px;color:#62777e">地方税ポータルシステム</small></span><span class="sb"${H(on)}>PCdesk（WEB版）</span></div><p style="margin:0">地方税の申告・申請・納税をインターネットで行えます。</p><div class="grid2" style="margin-top:14px"><div class="mcard"><b style="color:#3d9bb8">eLお支払サイト</b><small>納付書のQRコードで払う</small></div><div class="mcard"><b style="color:#3d9bb8">お知らせ</b><small>システムの更新・休止</small></div></div></div>`,
+ login:on=>elWrap(`<div style="background:#fff;border-radius:6px;padding:16px;max-width:340px;margin:0 auto"><b>ログイン</b><div class="fld" style="margin-top:10px"><label>利用者ID</label><div class="inp">（eLTAXの利用者ID）</div></div><div class="fld"><label>暗証番号</label><div class="inp">●●●●●●●●</div></div><div style="text-align:center;margin-top:12px"><span class="sb"${H(on)}>ログイン</span></div></div>`),
+ main:on=>elWrap(`<div class="el-tabs"><span>利用者メニュー</span><span>代理人メニュー</span></div><div class="el-panel"><div class="el-sec"><b>業務上の手続き</b>申告・申請・納税</div><div class="grid2"><div class="el-card"><b>申告</b><small>申告書の作成・送信</small></div><div class="el-card"><b>申請・届出</b><small>申請・届出書の作成</small></div><div class="el-card"${H(on)}><b>納税</b><small>口座登録や納付を行います。</small></div></div><div class="el-sec"><b>利用者情報</b>照会・変更</div><div class="grid2"><div class="el-card"><b>利用者情報</b><small>情報の照会・変更</small></div><div class="el-card"><b>代理行為の承認</b><small>代理人からの依頼</small></div></div></div>`),
+ menu:(on,w)=>elWrap(`<div class="el-sec"><b>口座情報の登録・変更</b>ダイレクト方式で使う口座</div><div class="grid2"><div class="el-card"${w==='reg'?H(on):''}><b>口座情報の登録</b><small>口座情報の登録を行います。</small></div><div class="el-card"${w==='chk'?H(on):''}><b>口座情報の確認・変更</b><small>確認及び変更を行います。</small></div></div><div class="el-sec"><b>納付情報発行依頼</b>納付に必要な情報を作ります</div><div class="grid2"><div class="el-card"><b>電子申告連動</b></div><div class="el-card"><b>個人住民税（特徴）</b></div></div><div class="el-sec"><b>確認・納付</b></div><div class="grid2"><div class="el-card"><b>納付情報発行依頼の確認・納付</b></div></div>`),
+ kiyaku:on=>`<div class="el-w"><div class="el-title"><span>利用規約の確認</span><span class="el-step"><i class="on"></i><i></i><i></i></span></div><div style="border:1px solid #d7e2e6;border-radius:4px;padding:10px;height:170px;overflow:hidden;font-size:11px;color:#62777e;line-height:1.7">この規約は、納税者等が収納金融機関及び地方税共同機構に対し、ダイレクト方式で納付を行うための利用規約です。<br>1　ダイレクト方式による納付は、あらかじめ登録した預貯金口座から…<br>2　金融機関に提出された依頼書の内容により…<br>3　…</div><div style="text-align:right;margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><span class="sb o">同意しない</span><span class="sb"${H(on)}>同意する</span></div></div>`,
+ form:(on,st)=>{const g=k=>on&&st===k?H(true,k==='tenki'||k==='next'||k==='bank'?'':'write'):'';return `<div class="el-w"><div class="el-title"><span>口座情報入力</span><span class="el-step"><i class="on"></i><i></i><i></i></span></div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid #d7e2e6;border-radius:4px;padding:6px 8px;font-size:11px;color:#62777e;margin-bottom:8px"><span>登録済みの利用者情報を転記します</span><span class="sb o" style="padding:2px 10px;font-size:11px"${g('tenki')}>利用者情報を転記</span></div>
+<div class="f2"><div class="fld"><label>郵便番号<span class="req">必須</span></label><div class="inp">${st==='tenki'?'':'060-0002'}</div></div><div class="fld"><label>電話番号<span class="req">必須</span></label><div class="inp">${st==='tenki'?'':'011-555-0123'}</div></div></div><div class="fld"><label>住所<span class="req">必須</span></label><div class="inp">${st==='tenki'?'':'札幌市中央区北2条西2丁目'}</div></div>
+<div${g('name')}><div class="f2"><div class="fld"><label>口座名義人氏名（カナ）<span class="req">必須</span></label><div class="inp">カ）サンプルシヨウジ</div></div><div class="fld"><label>口座名義人氏名（漢字）<span class="req">必須</span></label><div class="inp">株式会社サンプル商事</div></div><div class="fld"><label>代表者肩書（カナ／漢字）</label><div class="inp">ダイヒヨウトリシマリヤク／代表取締役</div></div><div class="fld"><label>代表者氏名（カナ／漢字）</label><div class="inp">ミホン タロウ／見本 太郎</div></div></div></div>
+<div class="f2"><div class="fld"><label>金融機関・支店<span class="req">必須</span></label><div class="inp"><span>${st==='tenki'||st==='name'?'（未選択）':'○○銀行　本店'}</span><span class="sb o" style="padding:0 8px;font-size:11px"${g('bank')}>金融機関選択</span></div></div><div class="fld"><label>口座種別・口座番号<span class="req">必須</span></label><div class="inp">${st==='next'?'普通　1234567':'○普通 ○当座 ○納税準備'}</div></div></div><div style="text-align:right"><span class="el-next"${g('next')}>次へ</span></div></div>`},
+ bank:on=>`<div class="el-w"><div class="el-title"><span>金融機関選択</span></div><p style="font-size:12px;color:#62777e;margin:0 0 8px">ダイレクト方式に対応している金融機関だけが表示されます。</p><div class="f2"><div><b style="font-size:12px">金融機関一覧</b><div class="box" style="padding:0 6px;margin-top:4px"><div class="lrow"${H(on)}><span>○○銀行</span><span></span></div><div class="lrow"><span>△△信用金庫</span><span></span></div><div class="lrow"><span>ゆうちょ銀行</span><span></span></div></div></div><div><b style="font-size:12px">支店一覧</b><div class="box" style="padding:0 6px;margin-top:4px"><div class="lrow"><span>本店</span><span></span></div><div class="lrow"><span>大通支店</span><span></span></div></div></div></div></div>`,
+ conf:on=>`<div class="el-w"><div class="el-title"><span>口座情報登録確認</span><span class="el-step"><i class="on"></i><i class="on"></i><i></i></span></div><dl class="kv"><dt>口座名義人（カナ）</dt><dd>カ）サンプルシヨウジ　ダイヒヨウトリシマリヤク　ミホン タロウ</dd><dt>口座名義人（漢字）</dt><dd>株式会社サンプル商事　代表取締役　見本 太郎</dd><dt>金融機関</dt><dd>○○銀行　本店</dd><dt>口座</dt><dd>普通　1234567</dd></dl><p style="font-size:12px;color:#62777e">金融機関に届けている名義と同じか、確かめてください。</p><div style="text-align:right"><span class="sb o" style="margin-right:8px">戻る</span><span class="el-next"${H(on)}>次へ</span></div></div>`,
+ print:on=>`<div class="el-w"><div class="el-title"><span>口座情報登録結果</span><span class="el-step"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p style="margin:0 0 8px;font-weight:700">口座情報を仮登録しました。</p><dl class="kv"><dt>整理番号</dt><dd>2026120400123</dd><dt>金融機関</dt><dd>○○銀行　本店　普通 ***4567</dd></dl><div class="box" style="font-size:12px"><span class="chk"><i></i>社判（社名ゴム印）使用あり</span></div><div style="text-align:right;margin-top:12px"><span class="sb"${H(on)}>申込用紙印刷</span></div></div>`,
+ list:on=>`<div class="el-w"><div class="el-title"><span>口座情報一覧</span></div><div class="scroll"><table class="t"><tr><th>金融機関</th><th>口座</th><th>ステータス</th></tr><tr${H(on)}><td>○○銀行 本店</td><td>普通 ***4567</td><td><b style="color:#2a8a3e">本登録</b></td></tr><tr><td>△△信用金庫 本店</td><td>普通 ***8899</td><td>仮登録</td></tr></table></div><p style="font-size:12px;color:#62777e;margin-top:10px">「本登録」になった口座から、ダイレクト方式で払えます。「仮登録」は、金融機関の審査がまだ終わっていない口座です。</p></div>`
+};
+const TL='○○銀行 事務センター<br>ダイレクト納付受付係　行<br><small style="color:#888">（宛名ラベルの見本）</small>';
+/* ---------- flows ---------- */
+const FLOWS={
+ hojin:{lb:'国税（e-Tax）',sm:'会社・紙で届け出る',steps:[
+  S('e-Taxを開いて「ログイン」','はじめに、e-Taxの準備ができているかを確かめます。「e-Tax」で検索するか、ブックマークから開いてください。',E.top,'www.e-tax.nta.go.jp'),
+  S('「法人の方」を選びます','会社の手続きなので「法人の方」です。',on=>E.who(on,'h'),'e-Tax ログイン'),
+  S('利用者識別番号とパスワードで「ログイン」','16ケタの番号です。分からないときはnotteにご連絡ください。',E.login,'e-Tax ログイン'),
+  S('納税用確認番号とカナ名称を登録します','ダイレクト納付には、この2つの登録が欠かせません。6ケタの数字と、半角カナの会社名です。まだ登録していない会社だけが、この入力をします。',E.kana,'e-Tax',{mayou:['カナ名称の書き方','<table><tr><td>使える字</td><td>半角カナ・英大文字・数字・一部の記号</td></tr><tr><td>小さい字</td><td>大きいカナにする（ショウ→シヨウ）</td></tr><tr><td>伸ばす音</td><td>「-」にする</td></tr></table>6ケタの番号は控えておいてください。'],chk:1}),
+  S('届出書の「提出日」と「税務署名」を書きます','ここからは紙の届出書です。notteでご用意した届出書を使います。提出先は、会社の所轄の税務署です。',on=>PAPER(on?'head':''),'届出書（法人）'),
+  S('住所と、会社名・代表者名を書きます','口座の名義と同じ書き方で書きます。会社名に加えて、代表者の肩書と氏名も書きます。',on=>PAPER(on?'name':''),'届出書（法人）'),
+  S('法人番号と、申告納税地・電話番号を書きます','申告納税地が口座に届けている住所と違うときは、届けている住所も必ず書きます。',on=>PAPER(on?'no':''),'届出書（法人）'),
+  S('引き落とす口座を書きます','金融機関・支店・預金種別・口座番号です。',on=>PAPER(on?'bank':''),'届出書（法人）',{mayou:['口座番号が7ケタに満たないとき','頭に「0」をつけて7ケタにします（例：12345 → 0012345）。農協・漁協と、多くのネット専業銀行の口座は使えません。']}),
+  S('口座のお届け印を押します','通帳に使っている印鑑です。会社の実印ではないこともあるので、ご注意ください。',on=>PAPER(on?'inkan':''),'届出書（法人）',{mayou:['かすれてしまったら','印影がはっきりしないときは、下の欄にもう一度押してください。書き損じたときは、notteに新しい用紙をご依頼ください。']}),
+  S('税務署へ出します','持っていくなら所轄の税務署へ、郵送なら業務センターへ送ります。使えるようになるまで1か月ほどかかるので、払う日の1か月以上前に出してください。',on=>ENV(on,'国税局 業務センター　御中<br><small style="color:#888">（宛先は国税庁HPの地図ページで確認）</small>','株式会社サンプル商事'),'郵送',{chk:1}),
+  S('e-Taxの受信通知に「登録完了通知」が届けば完了です','1か月ほどで、e-Taxの「お知らせ・受信通知」に届きます。この通知が届いた日から、ダイレクト納付が使えます。',on=>E.inbox(on,CO,'ダイレクト納付登録完了通知'),'e-Tax 受信通知',{chk:1,mayou:['登録できたかを見る場所','e-Taxのマイページ（法人）にある「ダイレクト納付利用金融機関」でも、登録した口座を確かめられます。']}),
+  S('マイページで登録した口座を確かめられます','「ダイレクト納付利用金融機関」を開くと、登録した口座が表示されます。これで準備はおしまいです。',E.mypage,'e-Tax マイページ',{last:1})]},
+ kojin:{lb:'国税（e-Tax）',sm:'社長個人・オンライン',steps:[
+  S('e-Taxを開いて「ログイン」','社長ご自身の所得税などに使う口座の届出です。個人の方はオンラインで届け出られます。',E.top,'www.e-tax.nta.go.jp'),
+  S('「個人の方」を選びます','マイナンバーカードなど、いつものログイン方法で入ります。',on=>E.who(on,'k'),'e-Tax ログイン'),
+  S('「申請・納付手続を行う」を押します','',on=>E.kMenu(on,'new'),'e-Tax メインメニュー'),
+  S('「新規作成」の「操作に進む」を押します','スマートフォンの画面には、このボタンは出ません。パソコンで行ってください。',E.kNew,'e-Tax 申請・納付手続'),
+  S('「ダイレクト納付利用届出書」を押します','「ダイレクト納付利用届出書を提出する」の欄にあります。',E.kSel,'e-Tax 作成手続きの選択'),
+  S('「注意事項…についてはこちら」を開きます','注意事項を開かないと、次の同意のチェックができません。',on=>E.kAgree(on,0),'e-Tax 利用届出書'),
+  S('読んだら「閉じる」','',on=>E.kAgree(on,1),'e-Tax 利用届出書'),
+  S('同意のチェックを入れます','',on=>E.kAgree(on,2),'e-Tax 利用届出書'),
+  S('申込内容を入れて「次へ」','「申告納税地」は、住所と違う場合だけ入れます。',E.kForm,'e-Tax 利用届出書'),
+  S('使う金融機関を選びます','',E.kBank,'e-Tax 利用届出書',{mayou:['使えない口座','口座はご本人名義に限ります。農協・漁協と、多くのネット専業銀行は使えません。']}),
+  S('口座を入れて「次へ進む」','金融機関によっては、この画面は出ません。',E.kAcc,'e-Tax 利用届出書'),
+  S('内容を確かめて「金融機関へ」','ここで銀行のサイトに移ります。',E.kGo,'e-Tax 利用届出書'),
+  S('銀行のサイトでログインします','キャッシュカードの暗証番号などを入れます。画面は金融機関ごとに違います。',B.login,'○○銀行'),
+  S('規定に同意して申し込みます','口座振替の規定を読んでチェックを入れます。',on=>B.agree(on,0),'○○銀行'),
+  S('「申し込む」を押します','',on=>B.agree(on,1),'○○銀行'),
+  S('「収納企業へ遷移」でe-Taxに戻ります','ここで画面を閉じないでください。まだ届出は終わっていません。',B.back,'○○銀行',{mayou:['ここで終わりにしない','銀行の申込みのあと、e-Taxに戻って「提出」を押すまでが手続きです。']}),
+  S('内容を確かめて「提出」','「提出」を押して、はじめて受け付けられます。',E.kSubmit,'e-Tax 利用届出書'),
+  S('1週間ほどで「登録完了通知」が届きます','「お知らせ・受信通知」に届いた日から使えます。届かないときは、「提出」が押されていない可能性があります。',on=>E.inbox(on,ME,'ダイレクト納付登録完了通知'),'e-Tax 受信通知',{last:1,chk:1})]},
+ chiho:{lb:'地方税（eLTAX）',sm:'会社・画面＋郵送',steps:[
+  S('eLTAXのホームページで「PCdesk（WEB版）」','「eLTAX」で検索して開きます。ソフトのインストールは要りません。',L.top,'www.eltax.lta.go.jp'),
+  S('利用者IDと暗証番号で「ログイン」','eLTAXの利用者IDは、e-Taxの番号とは別のものです。',L.login,'PCdesk（WEB版）'),
+  S('「利用者メニュー」の「納税」を押します','',L.main,'PCdesk（WEB版）'),
+  S('「口座情報の登録」を押します','「口座情報の登録・変更」の欄にあります。',on=>L.menu(on,'reg'),'PCdesk（WEB版） 納税メニュー'),
+  S('利用規約を読んで「同意する」','ダイレクト方式で払うための規約です。',L.kiyaku,'PCdesk（WEB版）'),
+  S('「利用者情報を転記」を押します','会社の住所や名称が、自動で入ります。',on=>L.form(on,'tenki'),'PCdesk（WEB版） 口座情報入力'),
+  S('口座名義と、代表者の肩書・氏名を入れます','通帳の名義と、一字一句同じに入れます。',on=>L.form(on,'name'),'PCdesk（WEB版） 口座情報入力',{mayou:['名義の書き方','<table><tr><td>名義（カナ）</td><td>長いときは「株式会社」を「カ）」と略してよい</td></tr><tr><td>伸ばす音</td><td>「ー」を入れると「－」に置きかわる</td></tr><tr><td>ゆうちょ銀行</td><td>会社名だけを入れる</td></tr></table>']}),
+  S('「金融機関選択」を押します','',on=>L.form(on,'bank'),'PCdesk（WEB版） 口座情報入力'),
+  S('金融機関と支店を選びます','一覧には、ダイレクト方式に使える金融機関だけが出ます。',L.bank,'PCdesk（WEB版） 金融機関選択'),
+  S('口座種別と口座番号を入れて「次へ」','ゆうちょ銀行は「記号－番号」を入れます。',on=>L.form(on,'next'),'PCdesk（WEB版） 口座情報入力'),
+  S('内容を確かめて「次へ」','直すときは「戻る」を押します。',L.conf,'PCdesk（WEB版） 口座情報登録確認'),
+  S('「申込用紙印刷」を押します','ここではまだ「仮登録」です。銀行に依頼書を送って、はじめて使えるようになります。',L.print,'PCdesk（WEB版） 口座情報登録結果',{mayou:['社判（ゴム印）を使うとき','依頼書の名義欄に社判を押す場合は、印刷の前に「社判（社名ゴム印）使用あり」を選びます。名義欄が空欄で印刷されます。']}),
+  S('「金融機関提出用」にお届け印を押します','3枚印刷されます。提出用・控え用・宛名ラベルです。控えは会社で保管してください。',PAPERS3,'印刷した依頼書',{mayou:['かすれたら印刷し直す','押印がかすれたり、二重になったりしたときは、印刷し直して押し直してください。不備のあった依頼書は、使い回せません。']}),
+  S('宛名ラベルを封筒に貼って、切手を貼って郵送','送り先は銀行の支店ではなく、ラベルに印刷された住所です。',on=>ENV(on,TL,'株式会社サンプル商事'),'郵送',{mayou:['送り先をまちがえると戻ってきません','<table><tr><td>1通に1行</td><td>銀行ごとに送り先が違うので、まとめて入れない</td></tr><tr><td>返信用封筒</td><td>入れない（返ってきません）</td></tr><tr><td>送り先違い</td><td>その場で処分されます</td></tr></table>']}),
+  S('「口座情報の確認・変更」でステータスを見ます','銀行の審査が終わると、メッセージでお知らせが届きます。',on=>L.menu(on,'chk'),'PCdesk（WEB版） 納税メニュー',{chk:1}),
+  S('ステータスが「本登録」なら完了です','「本登録」になった口座から、ダイレクト方式で払えます。',L.list,'PCdesk（WEB版） 口座情報一覧',{last:1,mayou:['「仮登録」のままのとき','審査には金融機関ごとに日数がかかります。「仮登録」のまま120日たつと、登録が消えてしまいます。2か月たっても変わらないときは、notteにご連絡ください。']})]}
+};
+/* ---------- engine ---------- */
+/* アドレス欄は本物のドメイン風に（見本。実際のURLの細部とは違います）。紙の書類の画面は今の表示のまま */
+const URL_OF=u=>u.startsWith('www.')?'https://'+u+'/':/^e-Tax/.test(u)?'https://clientweb.e-tax.nta.go.jp/UF_WEB/…':/^PC/.test(u)?'https://www.portal.eltax.lta.go.jp/apa/web/…':u.startsWith('○○銀行')?'https://www.○○bank.co.jp/payeasy/koufuri/…':u;
+const $=id=>document.getElementById(id);
+let cur='hojin',i=0,fin=false;
+const st=()=>FLOWS[cur].steps;
+$('tabs').innerHTML=Object.entries(FLOWS).map(([k,f])=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${f.lb}<small>${f.sm}</small></button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;i=0;fin=false;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render(true)};
+const pop=$('pop');
+const openPop=(t,b)=>{$('popT').textContent=t;$('popB').innerHTML=b;try{pop.showModal()}catch(e){pop.setAttribute('open','')}};
+$('popX').onclick=()=>pop.close();
+pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
+function render(list){
+ const s=st()[i],n=st().length;
+ $('sys').textContent=s.url;
+ $('scr').innerHTML=`<div class="addr"><span>●●●</span><b>${URL_OF(s.url)}</b></div><div class="pg">${s.scr(!fin)}</div>`+(fin?`<div class="done"><b style="font-size:20px;color:#0E7A8C">届出の流れは以上です</b><p style="margin:0;color:#4f6b74">ほかのタブもお試しください。</p><div><span class="btn pri" id="again">最初から</span></div></div>`:'');
+ $('card').innerHTML=`<span class="badge">STEP ${i+1} / ${n}</span><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}${s.mayou||s.chk?`<div class="chips">${s.mayou?`<button class="mbtn" id="mb">迷いやすいところ：${s.mayou[0]}</button>`:''}${s.chk?'<span class="yk">要確認（社内）</span>':''}</div>`:''}<div class="press">${s.last?'光っているところを押すと、完了です':'光っているところを押すと、次へ進みます'}</div>`;
+ if(s.mayou)$('mb').onclick=()=>openPop(s.mayou[0],s.mayou[1]);
+ $('dots').innerHTML=st().map((_,k)=>`<i class="${k<i||fin?'on':''}${k===i?' cur':''}"></i>`).join('');
+ $('prev').disabled=i===0&&!fin;$('next').disabled=fin;
+ if(list)$('list').innerHTML=st().map((x,k)=>`<li><button class="li" data-i="${k}"><b>${k+1}</b><span>${x.t}</span></button></li>`).join('');
+ [...$('list').querySelectorAll('.li')].forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+ const a=$('again');if(a)a.onclick=()=>{i=0;fin=false;render()};
+}
+const go=d=>{const n=st().length;if(d>0){if(i<n-1)i++;else fin=true}else{if(fin)fin=false;else if(i>0)i--}render()};
+$('scr').onclick=e=>{if(e.target.closest('[data-hot]'))go(1)};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('reset').onclick=()=>{i=0;fin=false;render()};
+$('list').onclick=e=>{const b=e.target.closest('.li');if(!b)return;i=+b.dataset.i;fin=false;render();$('scr').scrollIntoView({block:'nearest',behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(pop.open)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+render(true);
+}
+</script>
+
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku,.yk{display:none!important}</style></body></html>
