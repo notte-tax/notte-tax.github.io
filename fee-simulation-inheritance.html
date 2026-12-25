@@ -12,17 +12,27 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>相続税申告 報酬シミュレーション｜ 税理士法人notte</title>
+    <title>相続税申告の税理士報酬シミュレーション｜札幌の税理士法人notte</title>
+    <meta name="description" content="相続税申告を税理士に頼むといくらかかるかを、その場で試算できます。遺産総額・相続人の人数・土地などを選ぶだけ。お名前や連絡先の入力は不要です。札幌の税理士法人notteの報酬シミュレーション。">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="canonical" href="https://notte-tax.com/fee-simulation-inheritance.html">
-    <meta property="og:url" content="https://notte-tax.com/" />
+    <meta property="og:url" content="https://notte-tax.com/fee-simulation-inheritance.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="料金シミュレーション ｜ 税理士法人notte" />
-    <meta property="og:description" content="いくつかの簡単な質問に答えるだけで、税理士法人notteの顧問料・決算料の概算をご確認いただけます。" />
+    <meta property="og:title" content="相続税申告の税理士報酬シミュレーション｜札幌の税理士法人notte" />
+    <meta property="og:description" content="相続税申告を税理士に頼むといくらかかるかを、その場で試算できます。遺産総額・相続人の人数・土地などを選ぶだけ。お名前や連絡先の入力は不要です。札幌の税理士法人notteの報酬シミュレーション。" />
     <meta property="og:site_name" content="税理士法人notte" />
     <meta property="og:image" content="https://notte-tax.com/images/ogp-image-v2.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <style>
+    .sim-lead { text-align: center; max-width: 760px; margin: 0 auto 30px; line-height: 1.9; }
+    .result-tax { margin: 6px 0 0; font-size: 1em; }
+    .sim-guide { margin-top: 70px; }
+    .sim-guide-list { max-width: 820px; margin: 0 auto; line-height: 1.9; }
+    .sim-guide-list dt { font-weight: bold; margin-top: 24px; }
+    .sim-guide-list dd { margin: 6px 0 0; }
+    .sim-cap-note { text-align: center; font-weight: bold; margin-top: 16px; }
+    </style>
 
 </head>
 <body class="page-fee-simulation">
@@ -82,12 +92,13 @@
 <main>
 
     <div class="page-header fade-in">
-        <h1 class="text-reveal-container fade-in"><span class="text-reveal-item">簡単料金シミュレーション</span></h1>
+        <h1 class="text-reveal-container fade-in"><span class="text-reveal-item">相続税申告の税理士報酬シミュレーション</span></h1>
     </div>
 
     <div class="page-content">
 <div id="inheritance-simulator" class="simulator-box fade-in fade-in-up">
-    <h2 class="section-title">相続税申告 報酬シミュレーション</h2>
+    <h2 class="section-title">条件を選んで、費用を試算する</h2>
+    <p class="sim-lead">相続税申告を当事務所に頼んだ場合の報酬の目安が、その場で分かります。お名前や連絡先の入力は不要です。</p>
     
     <div class="sim-question">
         <h3 class="question-title">1. 遺産の総額を選択してください</h3>
@@ -186,9 +197,45 @@
         <div class="result-total">
             <p class="result-label">合計お見積り額</p>
             <p class="result-value-total" id="inheritance-result-total">¥0</p>
+            <p class="result-tax" id="inheritance-result-tax"></p>
         </div>
+        <p class="sim-cap-note" id="inheritance-cap-note" hidden>「以上」を選んだ項目は、いちばん少ない数で計算しています。数が多い場合は、お見積りでご案内します。</p>
         <p class="results-note">※基本報酬には書面添付制度の対応を標準で含みます。土地評価（倍率地域）、建物評価も基本報酬に含まれます。その他特殊事情がある場合は別途お見積りいたします。</p>
     </div>
+    <section class="sim-guide">
+        <h2 class="section-title">費用の例</h2>
+        <div class="merit-points-grid">
+        <div class="point-box">
+            <div class="point-icon">💰</div>
+            <h4>遺産3,000万円・配偶者のみ</h4>
+            <p>預貯金5口座まで<br>基本報酬 260,000円＋加算報酬 10,000円<br><strong>合計 297,000円（税込）</strong><br>税抜 270,000円</p>
+        </div>
+        <div class="point-box">
+            <div class="point-icon">💰</div>
+            <h4>遺産4,800万円・相続人2名</h4>
+            <p>預貯金5口座まで・遺産分割協議書の作成あり<br>基本報酬 260,000円＋加算報酬 70,000円<br><strong>合計 363,000円（税込）</strong><br>税抜 330,000円</p>
+        </div>
+        <div class="point-box">
+            <div class="point-icon">💰</div>
+            <h4>遺産8,000万円・相続人2名</h4>
+            <p>路線価の土地1区分・預貯金5口座まで・遺産分割協議書の作成あり<br>基本報酬 450,000円＋加算報酬 120,000円<br><strong>合計 627,000円（税込）</strong><br>税抜 570,000円</p>
+        </div>
+        </div>
+
+        <h2 class="section-title">試算の見方</h2>
+        <dl class="sim-guide-list">
+            <dt>遺産の総額は、どの金額を選べばいいですか？</dt>
+            <dd>預貯金・不動産・株式などの合計です。小規模宅地等の特例などで減額する前の金額で選んでください。</dd>
+            <dt>基本報酬には、何が含まれますか？</dt>
+            <dd>相続税申告書の作成と提出、書面添付制度への対応、土地の現地調査、建物と倍率地域の土地の評価を含みます。</dd>
+            <dt>相続税の金額も分かりますか？</dt>
+            <dd>このページで分かるのは、税理士に支払う報酬の目安です。相続税がかかるかどうかは、<a href="service-inheritance.html#basics">相続税の基礎知識</a>をご覧いただくか、無料相談でお尋ねください。</dd>
+            <dt>試算の金額から変わることはありますか？</dt>
+            <dd>財産の合計が分かった結果、遺産総額の区分や、土地・口座の数が最初の見込みと変わったときは、報酬も変わります。その場合は、先に内容と金額をご説明します。戸籍謄本や登記事項証明書などの取得費用は、実費を別にご負担いただきます。</dd>
+        </dl>
+        <p style="text-align:center;margin-top:40px;"><a href="contact.html" class="reason-button">無料で相談する &gt;</a></p>
+        <p style="text-align:center;margin-top:16px;"><a href="service-inheritance.html#price">相続税申告の費用の一覧を見る</a></p>
+    </section>
     <div id="sim-results">
 </div>
 </main>
@@ -404,6 +451,8 @@ if (inheritanceSimulator) {
         if (assetValue !== 50001) resultBaseEl.textContent = formatter.format(baseFee);
         resultAddEl.textContent = formatter.format(additionalFee);
         resultTotalEl.textContent = (assetValue === 50001) ? "別途お見積" : formatter.format(totalFee);
+        document.getElementById('inheritance-result-tax').textContent = (assetValue === 50001) ? "" : "税込 " + formatter.format(Math.floor(totalFee * 11 / 10));
+        document.getElementById('inheritance-cap-note').hidden = !Array.from(inheritanceSimulator.querySelectorAll('.addon-item select')).some(s => s.selectedOptions[0].text.includes('以上'));
     };
 
     allInputs.forEach(el => el.addEventListener('change', calculateInheritanceFees));

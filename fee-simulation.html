@@ -12,7 +12,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>料金シミュレーション ｜ 税理士法人notte</title>
+    <title>税務顧問の料金シミュレーション｜札幌の税理士法人notte</title>
+    <meta name="description" content="税務顧問の顧問料と決算申告料を、その場で試算できます。年間売上高・面談の方法・記帳代行の有無・仕訳数を選ぶだけ。札幌の税理士法人notteの料金シミュレーション。">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="canonical" href="https://notte-tax.com/fee-simulation.html">
@@ -85,7 +86,7 @@
 
     <div class="page-nav-buttons">
         <a href="#fee-simulator" class="page-nav-button">顧問報酬<br>シミュレーション</a>
-        <a href="#inheritance-simulator" class="page-nav-button">相続報酬<br>シミュレーション</a>
+        <a href="fee-simulation-inheritance.html" class="page-nav-button">相続報酬<br>シミュレーション</a>
     </div>
 
     <div class="page-content">
@@ -167,110 +168,10 @@
         </div> 
         <hr class="section-divider">
 
-<div id="inheritance-simulator" class="simulator-box fade-in fade-in-up">
-    <h2 class="section-title">相続税申告 報酬シミュレーション</h2>
-    
-    <div class="sim-question">
-        <h3 class="question-title">1. 遺産の総額を選択してください</h3>
-        <select id="asset-amount" class="sim-select">
-            <option value="5000">5,000万円未満</option>
-            <option value="7000">5,000万円～7,000万円未満</option>
-            <option value="10000" selected>7,000万円～1億円未満</option>
-            <option value="15000">1億円～1.5億円未満</option>
-            <option value="20000">1.5億円～2億円未満</option>
-            <option value="25000">2億円～2.5億円未満</option>
-            <option value="30000">2.5億円～3億円未満</option>
-            <option value="40000">3億円～4億円未満</option>
-            <option value="50000">4億円～5億円未満</option>
-            <option value="50001">5億円以上</option>
-        </select>
-    </div>
-
-<div class="sim-question">
-                <h3 class="question-title">2. 加算報酬の項目を選択・入力してください</h3>
-                
-                <div class="addon-container">
-                    <div class="addon-item">
-                        <label for="add-land">土地評価（路線価）</label>
-                        <select id="add-land" class="sim-select-small">
-                            <option value="0">0利用区分</option><option value="1">1利用区分</option><option value="2">2利用区分</option><option value="3">3利用区分</option><option value="4">4利用区分</option><option value="5">5利用区分以上</option>
-                        </select>
-                    </div>
-                    <div class="addon-item">
-                        <label for="add-unlisted-stock">非上場株式評価</label>
-                        <select id="add-unlisted-stock" class="sim-select-small">
-                            <option value="0">0社</option><option value="1">1社</option><option value="2">2社</option><option value="3">3社以上</option>
-                        </select>
-                    </div>
-                    <div class="addon-item">
-                        <label for="add-listed-stock">上場株式評価</label>
-                        <select id="add-listed-stock" class="sim-select-small">
-                            <option value="0">0銘柄</option><option value="1">1～5銘柄</option><option value="2">6～10銘柄</option><option value="3">11銘柄以上</option>
-                        </select>
-                    </div>
-                    <div class="addon-item">
-                        <label for="add-bank-accounts">預貯金口座数</label>
-                        <select id="add-bank-accounts" class="sim-select-small">
-                            <option value="0">0口座</option><option value="1">1～5口座</option><option value="2">6口座以上</option>
-                        </select>
-                    </div>
-                    <div class="addon-item">
-                        <label for="add-heirs">相続人の人数</label>
-                        <select id="add-heirs" class="sim-select-small">
-                            <option value="0">1人</option><option value="1">2人</option><option value="2">3人</option><option value="3">4人</option><option value="4">5人以上</option>
-                        </select>
-                    </div>
-                    <div class="addon-item">
-                        <label>ご訪問（1回につき）</label>
-                        <div class="radio-group-small">
-                            <input type="radio" name="visit" value="yes" id="visit_yes"><label for="visit_yes">あり</label>
-                            <input type="radio" name="visit" value="no" id="visit_no" checked><label for="visit_no">なし</label>
-                        </div>
-                    </div>
-                    <div class="addon-item">
-                        <label>遺産分割協議書作成</label>
-                        <div class="radio-group-small">
-                            <input type="radio" name="agreement" value="yes" id="agreement_yes"><label for="agreement_yes">あり</label>
-                            <input type="radio" name="agreement" value="no" id="agreement_no" checked><label for="agreement_no">なし</label>
-                        </div>
-                    </div>
-                    <div class="addon-item">
-                        <label>準確定申告</label>
-                        <div class="radio-group-small">
-                            <input type="radio" name="quasi" value="yes" id="quasi_yes"><label for="quasi_yes">あり</label>
-                            <input type="radio" name="quasi" value="no" id="quasi_no" checked><label for="quasi_no">なし</label>
-                        </div>
-                    </div>
-                    <div class="addon-item">
-                        <label>緊急対応加算（申告期限3ヶ月未満）</label>
-                        <div class="radio-group-small">
-                            <input type="radio" name="urgent" value="yes" id="urgent_yes"><label for="urgent_yes">あり</label>
-                            <input type="radio" name="urgent" value="no" id="urgent_no" checked><label for="urgent_no">なし</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-    <div id="inheritance-sim-results" class="sim-results-box">
-        <div id="sim-results">
-        <h3 class="results-title">相続税申告 報酬お見積額（税抜）</h3>
-        <div class="results-grid">
-            <div class="result-item">
-                <p class="result-label">基本報酬</p>
-                <p class="result-value" id="inheritance-result-base">¥0</p>
-            </div>
-            <div class="result-item">
-                <p class="result-label">加算報酬</p>
-                <p class="result-value" id="inheritance-result-add">¥0</p>
-            </div>
-        </div>
-        <div class="result-total">
-            <p class="result-label">合計お見積り額</p>
-            <p class="result-value-total" id="inheritance-result-total">¥0</p>
-        </div>
-        <p class="results-note">※基本報酬には書面添付制度の対応を標準で含みます。土地評価（倍率地域）、建物評価も基本報酬に含まれます。その他特殊事情がある場合は別途お見積りいたします。</p>
-    </div>
-    <div id="sim-results">
+<div class="simulator-box fade-in fade-in-up" style="text-align:center;">
+    <h2 class="section-title">相続税申告の報酬を試算したい方へ</h2>
+    <p>相続税申告は、専用のページで試算できます。</p>
+    <p style="margin-top:24px;"><a href="fee-simulation-inheritance.html" class="reason-button">相続税申告の報酬を試算する &gt;</a></p>
 </div>
 </main>
 
