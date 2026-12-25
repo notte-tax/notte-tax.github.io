@@ -27,6 +27,25 @@
 
     <style>
 
+/* 「何でお知りになりましたか」の欄 */
+.source-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  color: #000;
+  font-size: 1em;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.subject-error {
+  margin: 5px 0 0;
+  color: #c0392b;
+  font-weight: bold;
+}
+
 /* --- 自作プルダウンのスタイル --- */
 
 /* 送信用のselectを非表示に */
@@ -237,6 +256,21 @@
                 <option value="その他">その他</option>
             </select>
         </div>
+        <p id="subject-error" class="subject-error" role="alert" hidden>件名を選択してください。</p>
+    </div>
+
+    <div class="form-group">
+        <label for="source">当事務所を何でお知りになりましたか</label>
+        <select id="source" name="知ったきっかけ" class="source-select">
+            <option value="">選択してください（任意）</option>
+            <option value="Google・Yahoo!などの検索">Google・Yahoo!などの検索</option>
+            <option value="ChatGPTなどのAI">ChatGPTなどのAI</option>
+            <option value="Googleマップ">Googleマップ</option>
+            <option value="X・Instagram・noteなどのSNS">X・Instagram・noteなどのSNS</option>
+            <option value="当事務所からのはがき・お手紙">当事務所からのはがき・お手紙</option>
+            <option value="ご紹介">ご紹介</option>
+            <option value="その他">その他</option>
+        </select>
     </div>
 
     <div class="form-group">
@@ -420,6 +454,24 @@
             subjectSelect.addEventListener('change', function() {
                 // 何かが選択されたら、placeholderクラスを削除して文字色をデフォルトに戻す
                 this.classList.remove('placeholder');
+                document.getElementById('subject-error').hidden = true;
+            });
+            // 件名を選ばずに送信した時に、知らせを出して件名の欄を見せる
+            subjectSelect.addEventListener('invalid', function() {
+                document.getElementById('subject-error').hidden = false;
+                if (this.form.querySelector('input:invalid, select:invalid, textarea:invalid') === this) {
+                    document.querySelector('.custom-select-trigger').scrollIntoView({ block: 'center' });
+                }
+            });
+        }
+
+        // --- フォームの送信をGoogleアナリティクスで数える（入力内容は送らない） ---
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function() {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'generate_lead', { transport_type: 'beacon' });
+                }
             });
         }
     </script>
