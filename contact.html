@@ -139,6 +139,50 @@
   color: #000;
 }
         
+    /* スマホのお問い合わせページに表示する連絡方法の選択肢 */
+.contact-quick-links {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .contact-quick-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        box-sizing: border-box;
+        max-width: 480px;
+        margin: 16px auto 0;
+        padding: 0 16px;
+    }
+
+    .contact-quick-links a {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        padding: 8px 6px;
+        border-radius: 8px;
+        background: #08788a;
+        color: #fff;
+        font-size: 0.8125rem;
+        font-weight: bold;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .contact-quick-links .contact-quick-link-line {
+        background: #087a42;
+    }
+
+    .contact-quick-links a:focus-visible {
+        outline: 2px solid #17374a;
+        outline-offset: 3px;
+    }
+
+    #contact-form {
+        scroll-margin-top: 60px;
+    }
+}
     </style>
     </head>
     <body class="page-contact">
@@ -199,6 +243,11 @@
         <h1>お問い合わせ</h1>
     </div>
 
+<nav class="contact-quick-links" aria-label="お問い合わせ方法">
+    <a href="#contact-form">フォームで問い合わせる</a>
+    <a href="https://notte-qr.s-iwase.workers.dev/hp-line" class="contact-quick-link-line" target="_blank" rel="noopener noreferrer">LINEで相談する</a>
+</nav>
+
 <div class="page-content">
             <div class="contact-container">
                 <p class="contact-intro">
@@ -218,7 +267,7 @@
                     <img src="images/line-qr.png" alt="LINE友だち追加のQRコード" class="contact-line-qr" width="140" height="140">
                 </div>
 
- <form action="https://formspree.io/f/mgvyyara" method="POST" class="contact-form">
+ <form action="https://formspree.io/f/mgvyyara" method="POST" id="contact-form" class="contact-form" tabindex="-1">
 
     <div class="form-group">
         <label for="name">お名前 <span class="required-badge">必須</span></label>
