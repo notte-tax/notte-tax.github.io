@@ -1710,6 +1710,28 @@ a.service-item-link:hover .service-item {
         text-align: center;
     }
 
+    /* スマホのトップページで既存のお問い合わせボタンを表示 */
+    body.home .header-inner {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    body.home .header-right-content {
+        display: flex;
+    }
+
+    body.home .header-right-content .header-ai-button {
+        display: none;
+    }
+
+    body.home .header-cta-button {
+        min-height: 44px;
+        box-sizing: border-box;
+        padding: 8px 18px;
+        background: #08788a;
+        font-size: 0.9rem;
+    }
+
     /* ▼▼▼ スマホ版トップページのヘッダー背景色 ▼▼▼ */
     body.home .header {
         background-color: #cdfffe;
