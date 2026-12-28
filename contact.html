@@ -338,6 +338,7 @@
         <button type="submit" class="submit-button">送信する</button>
     </div>
 </form>
+<p id="contact-form-status" role="status" tabindex="-1"></p>
             </div>
         </div>
 </main> 
@@ -521,15 +522,46 @@
             });
         }
 
-        // --- フォームの送信をGoogleアナリティクスで数える（入力内容は送らない） ---
-        const contactForm = document.querySelector('.contact-form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', function() {
-                if (typeof gtag === 'function') {
-                    gtag('event', 'generate_lead', { transport_type: 'beacon' });
-                }
-            });
-        }
+        // Formspreeがフォームを受け付けたときだけGA4で数える。
+        const contactForm = document.getElementById('contact-form');
+        const contactStatus = document.getElementById('contact-form-status');
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (submitButton.disabled) return;
+
+            submitButton.disabled = true;
+            contactStatus.textContent = '送信しています。';
+            const formData = new FormData(contactForm);
+            let response;
+            try {
+                response = await fetch(contactForm.action, {
+                    method: contactForm.method,
+                    headers: { Accept: 'application/json' },
+                    body: formData
+                });
+            } catch {
+                submitButton.disabled = false;
+                contactStatus.textContent = '送信結果を確認できませんでした。通信環境をご確認ください。';
+                return;
+            }
+
+            if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+                submitButton.disabled = false;
+                contactStatus.textContent = response.status === 429
+                    ? '現在、送信が混み合っています。時間をおいてもう一度お試しください。'
+                    : '送信できませんでした。入力内容をご確認のうえ、もう一度お試しください。';
+                return;
+            }
+
+            contactForm.hidden = true;
+            contactStatus.textContent = 'お問い合わせを受け付けました。内容を確認後、担当者より3営業日以内にご返信いたします。';
+            contactStatus.focus();
+            if (!formData.get('_gotcha') && typeof gtag === 'function') {
+                gtag('event', 'generate_lead', { transport_type: 'beacon' });
+            }
+        });
     </script>
 
 </body>
