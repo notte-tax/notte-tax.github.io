@@ -5004,3 +5004,82 @@ body.home .home-news-section { background-color: #ffffff; }
 @media (prefers-reduced-motion:reduce){.header-ai-button::after,.header-ai-button svg{animation:none}}
 /* サービス内容：AI・DX支援のカードは横幅いっぱい（先頭） */
 .service-item-link.service-item-wide{grid-column:1/-1}
+
+/* ===== 税務顧問ページ：チーム制の図解（色・明朝の数字・細い罫線はAI・DX支援ページとそろえる） ===== */
+.tstyle-section{--ink:#0c2e38;--sub:#4a5f66;--line:#dfe6e8;--deep:#0e7a8c;--night:#0f2a33;--glow:#7fd3e1;--serif:"Cormorant Garamond","Times New Roman","Yu Mincho","游明朝",serif;color:var(--ink);scroll-margin-top:50px}
+body .page-content.section-bands > section.tstyle-section{padding-top:0;padding-bottom:88px}
+.tstyle-nb{display:inline-block}
+.tstyle-night{padding:88px 0 80px;color:#e8f1f3;background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
+.tstyle-top{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center}
+.tstyle-eyebrow{margin:0 0 18px;font-family:var(--serif);font-size:15px;letter-spacing:.28em;color:var(--glow)}
+.tstyle-eyebrow::before{content:"";display:inline-block;width:28px;height:1px;margin-right:12px;vertical-align:middle;background:var(--glow)}
+.tstyle-night h2{margin:0 0 28px;font-size:32px;line-height:1.6;letter-spacing:.04em;color:#fff}
+.tstyle-lead{margin:0;text-wrap:pretty;font-size:15px;line-height:2.1;color:#b7c9cd}
+.tstyle-ring{display:block;width:100%;height:auto}
+.tstyle-ring text{text-anchor:middle;fill:#fff}
+.tstyle-orbit{fill:none;stroke:var(--glow);stroke-width:1.4;stroke-dasharray:3 7;animation:tstyleFlow 1.6s linear infinite}
+.tstyle-spoke{fill:none;stroke:rgba(127,211,225,.55)}
+@keyframes tstyleFlow{to{stroke-dashoffset:-20}}
+.tstyle-gap{fill:var(--night)}
+.tstyle-node{fill:#164652;stroke:var(--glow)}
+.tstyle-man{fill:#fff}
+.tstyle-ring .tstyle-nl{font-size:16px;fill:#c6d8dc}
+.tstyle-you{fill:#fff}
+.tstyle-ring .tstyle-yt{fill:var(--ink);font-size:23px;font-weight:bold}
+.tstyle-sub{margin:72px 0 28px;font-size:22px;line-height:1.6;letter-spacing:.04em;color:#fff}
+.tstyle-roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(127,211,225,.3)}
+.tstyle-roles li{padding:32px 22px 0}
+.tstyle-roles li:first-child{padding-left:0}
+.tstyle-roles li+li{border-left:1px solid rgba(127,211,225,.18)}
+.tstyle-num{display:block;font-family:var(--serif);font-size:40px;line-height:1;color:var(--glow)}
+.tstyle-roles h4{margin:4px 0 12px;min-height:3.2em;font-size:17px;line-height:1.6;color:#fff;word-break:auto-phrase}
+.tstyle-roles .tstyle-when{margin:18px 0 0;font-size:13px;color:var(--glow)}
+.tstyle-roles p{margin:0;font-size:14px;line-height:1.9;color:#b7c9cd;word-break:auto-phrase}
+.tstyle-compare{width:100%;margin:80px 0 0;border-collapse:collapse;text-align:left}
+.tstyle-compare thead th{padding:0 24px 18px;font-size:15px;letter-spacing:.04em;color:#6b7d83}
+.tstyle-compare thead th:last-child{color:var(--deep)}
+.tstyle-compare tbody th,.tstyle-compare tbody td{padding:26px 24px;border-top:1px solid var(--line);line-height:1.6;background:none}
+.tstyle-compare tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.tstyle-compare tbody th{width:23%;padding-left:0;font-size:14px;color:var(--sub)}
+.tstyle-compare .tstyle-old{width:32%;font-size:15px;color:#6b7d83}
+.tstyle-compare .tstyle-new{font-size:18px;font-weight:bold;color:var(--ink)}
+.tstyle-qa{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;margin-top:80px}
+.tstyle-qa p{margin:0}
+.tstyle-q{font-size:19px;font-weight:bold;line-height:1.8;word-break:auto-phrase}
+.tstyle-a{font-size:15px;line-height:2.1;color:var(--sub)}
+.tstyle-cta{margin-top:72px;text-align:center}
+.tstyle-cta a{display:inline-block;padding:18px 40px;border-radius:2px;background:var(--ink);color:#fff;font-weight:bold;line-height:1.7;letter-spacing:.04em;text-decoration:none;transition:background .2s}
+.tstyle-cta a:hover{background:var(--deep)}
+.tstyle-cta p{margin:16px 0 0;font-size:14px;color:var(--sub)}
+@media (max-width:900px){
+    .tstyle-night{padding:64px 0}
+    .tstyle-top{grid-template-columns:1fr;gap:40px}
+    .tstyle-night h2{font-size:24px}
+    .tstyle-ring{max-width:440px;margin:0 auto}
+    .tstyle-ring .tstyle-nl{font-size:18px}
+    .tstyle-sub{margin:48px 0 24px;font-size:20px}
+    .tstyle-roles{grid-template-columns:1fr}
+    .tstyle-roles li,.tstyle-roles li+li{display:grid;grid-template-columns:56px 1fr;padding:24px 0;border-left:none;border-bottom:1px solid rgba(127,211,225,.18)}
+    .tstyle-num{grid-row:1/4;font-size:32px}
+    .tstyle-roles h4{margin:2px 0 6px;min-height:0}
+    .tstyle-roles .tstyle-when{margin:0}
+    .tstyle-qa{grid-template-columns:1fr;gap:16px;margin-top:56px}
+}
+@media (min-width:769px) and (max-width:1020px){
+    body .page-content.section-bands > section.tstyle-section{padding-left:28px;padding-right:28px}
+}
+@media (max-width:600px){
+    .tstyle-compare{margin-top:56px}
+    .tstyle-compare,.tstyle-compare tbody,.tstyle-compare tr,.tstyle-compare tbody th,.tstyle-compare tbody td{display:block;width:auto}
+    .tstyle-compare thead{display:none}
+    .tstyle-compare tbody tr{padding:22px 0;border-top:1px solid var(--line)}
+    .tstyle-compare tbody tr:last-child{border-bottom:1px solid var(--line)}
+    .tstyle-compare tbody th,.tstyle-compare tbody td,.tstyle-compare tbody tr:last-child>*{padding:0;border:none}
+    .tstyle-compare .tstyle-old,.tstyle-compare .tstyle-new{display:grid;grid-template-columns:72px 1fr;align-items:baseline;width:auto;margin-top:10px}
+    .tstyle-compare .tstyle-new{font-size:16px}
+    .tstyle-compare .tstyle-old::before{content:"1人担当制";font-size:12px}
+    .tstyle-compare .tstyle-new::before{content:"チーム制";font-size:12px;color:var(--deep)}
+    .tstyle-q{font-size:17px}
+    .tstyle-cta a{padding:16px 24px}
+}
+@media (prefers-reduced-motion:reduce){.tstyle-orbit{animation:none}}
