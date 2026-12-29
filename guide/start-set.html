@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="ja"><head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../images/favicon.png" type="image/png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先回りスタートセット</title>
+<meta name="claude:search" content="税理士との顧問契約のときに使う、会社のはじめの1年の体験ガイド。5つのステップで会社の情報を入れると、届出・納税・決めることの期限カレンダーができる。出し忘れチェック、役割分担、経費の早見表つき。白と青緑の落ち着いた画面。オンボーディングキット、期限表。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* notte 体験ガイド（e-Tax 納税ガイドなど）と同じ色・文字・部品 */
+:root{color-scheme:light dark;--bg:light-dark(#F4FAFB,#0b1d23);--paper:light-dark(#fff,#10272e);--ink:light-dark(#0C2E38,#e6f3f6);--sub:light-dark(#4f6b74,#a9c4cc);--teal:#1CAAC3;--deep:light-dark(#0E7A8C,#5fd0e3);--tint:light-dark(#EAF7FA,#12323b);--line:light-dark(#d3e5ea,#24474f);--ctl:light-dark(#c5ccd6,#3a5a63);--amb:light-dark(#8a5a00,#f0c56a);--ambbg:light-dark(#fff4dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.alt{background:var(--paper)}.wrap{max-width:1160px;margin:0 auto}
+.draft{background:var(--ambbg);color:var(--amb);font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:10px}.eyebrow::after{content:"";height:1px;width:48px;background:var(--teal)}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}h2{font-size:clamp(21px,2.8vw,28px);font-weight:900;line-height:1.35;margin:0 0 10px}h3{font-size:18px;margin:0 0 6px;line-height:1.5}h1,h2,h3{word-break:auto-phrase}
+.lead{color:var(--sub);margin:0;max-width:44em}.note{font-size:13px;color:var(--sub);margin:12px 0 0}
+.tab,.btn{font-family:inherit;font-size:13px;font-weight:600;line-height:1.5;cursor:pointer;color:var(--ink);border:1px solid var(--ctl);background:var(--paper);border-radius:4px;padding:7px 14px;min-height:38px}.tab{border-radius:3px}
+.tab[aria-pressed=true],.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn[disabled]{opacity:.35;cursor:default}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:20px}.kcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}.kcard .n{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.1em}
+ul{margin:8px 0 0;padding-left:1.2em;font-size:15px}li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--tint);color:var(--deep);white-space:nowrap}.払う{background:var(--teal);color:#fff}.決める,.条件{background:var(--ambbg);color:var(--amb)}.個人{background:light-dark(#fdeaea,#3a2022);color:light-dark(#a8322a,#f3a7a0)}
+.press{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--deep);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header class="brand"><div><b>税理士法人notte</b><span>顧問契約のお客様向けガイド</span></div></header>
+<style>
+.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 14px}.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots .on{background:var(--teal)}.dots .cur{box-shadow:0 0 0 3px light-dark(#bfe9f1,#1d5560)}
+.demo{display:grid;gap:18px}@media(min-width:960px){.demo{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
+.frame{background:var(--paper);border-radius:14px;padding:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(12,46,56,.1)}.lbl{font-size:12px;color:var(--sub);font-weight:700;padding:0 4px 8px;display:flex;justify-content:space-between;gap:8px}
+.scr{border:1px solid var(--line);border-radius:8px;padding:clamp(14px,2.5vw,24px)}.pt{border-left:4px solid var(--teal);padding-left:10px;font-weight:700;font-size:17px;margin:0 0 16px}
+.form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.form label{font-size:13px;font-weight:700;color:var(--sub)}input,select{font-family:inherit;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink);background:var(--paper);border:1px solid var(--ctl);border-radius:5px;min-height:44px;padding:6px 10px;width:100%;display:block;margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}.card p{margin:8px 0 0}.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.mayou{margin-top:12px;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:10px 12px;font-size:14px}.mayou b{display:block}.next{margin-top:12px;background:var(--tint);border-radius:10px;padding:10px 14px;font-size:14px}.next b{display:block;font-size:18px;line-height:1.5}
+.q{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;font-size:15px}.q p{grid-column:1/-1;margin:0;background:var(--ambbg);color:var(--amb);border-radius:10px;padding:8px 12px;font-size:14px}@media(max-width:640px){.q{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:74px 1fr 30px;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.item .d{font-weight:900;font-size:18px;line-height:1.4;font-variant-numeric:tabular-nums}.item small{display:block;font-size:12px;font-weight:500;color:var(--sub)}.item h3{font-size:16px;margin:2px 0}.item p{margin:0;font-size:14px;color:var(--sub)}.item input{width:22px;height:22px;min-height:0;margin:4px auto;accent-color:var(--teal)}.item.done{opacity:.5}.late,.late small{color:light-dark(#a8322a,#f3a7a0)}.yr{font-weight:900;margin:18px 0 6px}.who{font-size:12px;color:var(--sub)}
+.list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}.list li{margin:0}.li{font:inherit;font-size:14px;color:inherit;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-size:12px}.li[aria-current=true]{border-color:var(--teal)}.li[aria-current=true] b{background:var(--teal);color:#fff}
+</style>
+<section class="band"><div class="wrap"><div class="eyebrow">TRY IT</div>
+<h1>会社のはじめの1年を、一緒に作りながら体験できます</h1>
+<p class="lead">5つのステップで会社のことを入れると、出すもの・払うもの・決めることが日付順に並びます。いまは入力例が入っているので、「次へ」を押して流れを見ることもできます。</p>
+<div class="progress"><div class="dots" id="dots"></div><div class="row"><button class="btn" id="prev">戻る</button><button class="btn pri" id="nextb">次へ ›</button><button class="btn" id="clear">空にして始める</button></div></div>
+<div class="demo"><div class="frame"><div class="lbl"><span>お客様の会社</span><span id="ex">入力例（架空の会社です）</span></div><div class="scr">
+<div id="p0"><div class="pt">会社のこと</div><div class="form"><label>会社名<input id="co" autocomplete="off"></label><label>設立日（登記の日）<input id="est" type="date"></label><label>決算月<select id="close"></select></label></div></div>
+<div id="p1" hidden><div class="pt">お給料と源泉所得税</div><div class="form"><label>最初に役員報酬・給与を払う日<input id="pay" type="date"></label><label>役員賞与<select id="bon"><option value="n">1期目は出さない</option><option value="y">1期目に出したい</option></select></label><label>源泉所得税の納め方<select id="sp"><option value="n">毎月納める</option><option value="y">年2回にまとめる（納期の特例）</option></select></label><label id="spml">納期の特例を申請する月<input id="spm" type="month" placeholder="2027-01"></label></div></div>
+<div id="p2" hidden><div class="pt">場所・人・帳簿</div><div class="form"><label>本店の場所<select id="tokyo"><option value="n">そのほかの市町村</option><option value="s">札幌市</option><option value="y">東京23区</option></select></label><label id="locl">都道府県・市町村への届出期限<input id="loc" type="date"></label><label>人を雇う日（予定があれば）<input id="hire" type="date"></label><label>帳簿の入力<select id="book"><option value="s">社長が入力（自計化）</option><option value="n">notteが入力（記帳代行）</option></select></label></div></div>
+<div id="p3" hidden><div class="pt">出し忘れチェック</div><div id="qs"></div></div>
+<div id="p4" hidden><div class="pt">はじめの1年カレンダー</div><div class="row" id="kinds"></div><div id="list"></div><div class="row" style="margin-top:16px"><button class="btn pri" id="copy">カレンダーを文字でコピー</button><span class="note" id="msg" role="status" style="margin:0"></span></div></div>
+</div></div><div class="card"><div id="card"></div><div class="next" id="next" aria-live="polite"></div><div class="press" id="press"></div></div></div>
+<ol class="list" id="steps"></ol>
+<p class="note">※ 期限は、設立日を1日目と数えた早めの日付です。土日祝で延びる場合も、延ばさずに表示しています。入力した内容は、このブラウザの中だけに保存されます。</p></div></section>
+
+<section class="band alt"><div class="wrap"><div class="eyebrow">役割</div><h2>だれが、何をするか</h2><p class="lead">はじめに決めておくと、「これはどちらがやるの？」がなくなります。</p><div class="cards"><div class="kcard"><div class="n">01　社長</div><h3>お願いすること</h3><ul id="r1"></ul></div><div class="kcard"><div class="n">02　notte</div><h3>私たちがすること</h3><ul id="r2"></ul></div><div class="kcard"><div class="n">03　ほかの専門家</div><h3>ご紹介・ご案内すること</h3><ul><li>社会保険・労働保険の手続き：提携の社会保険労務士をご紹介します</li><li>住所や役員の変更の登記：司法書士</li></ul></div></div>
+<style>.cmp{border-collapse:collapse;width:100%;max-width:640px;font-size:15px;margin-top:12px}.cmp td{border-top:1px solid var(--line);padding:9px 6px}.cmp td+td{text-align:right;font-weight:700;white-space:nowrap}</style>
+<h2 style="margin-top:44px;font-size:20px">顧問料とは別にかかるもの</h2><table class="cmp"><tr><td>届出書の作成<td>1通 1,000円<tr><td>年末調整<td>1人 5,000円<tr><td>法定調書<td>10,000円〜<tr><td>償却資産の申告<td>10,000円〜</table><p class="note">税抜の標準料金です。御社の金額は、顧問契約書とお見積りをご確認ください。</p></div></section>
+
+<style>
+.where{border-collapse:collapse;width:100%;max-width:720px;margin-top:18px}.where td{border-top:1px solid var(--line);padding:10px 6px;vertical-align:top}.where small{display:block;color:var(--sub);font-size:14px}.where b{color:var(--deep)}
+.tg{margin-top:14px}.tg>span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.mock{background:#fff;color:#1f2d33;border:8px solid #1d2428;border-radius:26px;max-width:340px;height:440px;margin:0 auto;padding:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6}.mock.web{max-width:none;border:1px solid #d7e2e6;border-radius:8px;height:380px;padding:18px}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #dfe5e8;padding-bottom:8px;min-height:44px}.m-top b{font-size:15px}.m-top span{color:#5d6f76;font-size:12px}
+.m-row,.m-opt,.m-f{border:1px solid #dfe5e8;border-radius:6px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px}.m-row small,.m-f small{color:#5d6f76;font-size:12px}.m-f{display:block}.m-f small,.m-f b{display:block}.m-opt{justify-content:center}.m-lab,.m-p{margin:0;color:#5d6f76;font-size:13px}
+.m-msg b,.m-msg span{display:block}.m-msg b{font-size:13px}.m-ph{width:96px;height:96px;background:#fdf6e3;border:1px solid #e3d9b8;border-radius:6px;display:grid;place-content:center;text-align:center;font-size:12px;color:#6d5f2f}
+.m-bar{margin-top:auto;display:flex;align-items:center;gap:10px;border:1px solid #cfd8dc;border-radius:10px;padding:8px 10px}.m-in{flex:1;font-size:13px;color:#46575e}.m-ic{width:32px;text-align:center;color:#5d6f76}
+.m-sheet{margin:auto -14px -14px;background:#f1f5f6;border-top:1px solid #dfe5e8;padding:22px 14px;display:grid;gap:12px}.m-sheet .m-opt{background:#fff}.m-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}.m-g>*{min-height:76px;align-items:center;display:flex;justify-content:center}
+.m-cam{background:#1b1f23;color:#fff;margin:-14px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 18px 22px}.m-rc{background:#fdfdf8;color:#333;padding:18px 22px;font-size:13px;outline:2px solid #4aa3ff;outline-offset:12px}.m-cb{display:flex;align-items:center;justify-content:center;gap:28px}
+.hot{font:inherit;font-weight:700;color:#1f2d33;background:#fff;border:0;border-radius:6px;outline:3px solid #ff7a00!important;outline-offset:0!important;padding:10px 14px;min-height:44px;cursor:pointer;position:relative;text-align:center;animation:glow 1.6s ease-in-out infinite}.hot.ic{padding:0;width:44px;font-size:18px}.hot.r{align-self:flex-end;min-width:120px}.hot.msg{text-align:left;font-weight:400}.hot.shut{width:64px;height:64px;border-radius:50%;padding:0;font-size:0}.hot.fab{position:absolute;right:18px;bottom:18px;width:56px;height:56px;font-size:22px;border-radius:14px;padding:0}.hot:focus-visible{box-shadow:0 0 0 6px #0E7A8C}
+/* freeeの画面の見た目（パソコンは2026-12-29に実機を見て合わせた。スマホも同じ日にiPhoneの画面を見て、上を白・押す文字を青に。ロゴは使わない） */
+.fr:not(.web) .hot{color:#2f5fe0}
+.fr.web .m-top{margin:-18px -18px 0;padding:12px 18px;background:#ebf3ff;border:0}.fr.web .m-top b{color:#323232;font-size:17px;font-weight:500}.fr.web .m-top>span{color:#323232}
+.fr .m-row,.fr .m-opt,.fr .m-f{border-color:#d7d2d2;border-radius:8px}.fr.web .m-opt{align-self:flex-end;font-size:13px;font-weight:700}
+.fr .hot{border-radius:8px}.fr .hot.r{background:#285ac8;color:#fff}.fr .hot.shut{border-radius:50%}
+.mock.nav{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;padding:0}.fr-main{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.fr-side{background:#f7faff;border-right:1px solid #e1e8f5;padding:12px 6px;font-size:12px;color:#323232}.fr-side b{display:block;color:#285ac8;font-size:15px;padding:0 8px 10px}.fr-side span{display:flex;align-items:center;gap:8px;padding:8px;border-radius:4px}.fr-side .cur{background:#dce8ff}.fr-side svg{flex:none;width:15px;height:15px;fill:none;stroke:#285ac8;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:600px){.mock.nav{grid-template-columns:minmax(0,1fr)}.fr-side{display:none}}
+/* Slack（iPhoneの実機の画面を2026-12-29に見て合わせた） */
+.m-top.sl{margin:-14px -14px 0;padding:10px 14px;background:#3f1141;border:0}.m-top.sl b{color:#fff}.m-em{display:flex;gap:10px}.m-em span{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}.m-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.m-g3>*{min-height:62px;padding:6px 4px;font-size:13px;align-items:center}
+.m-lib{display:flex;justify-content:space-between;align-items:center;gap:8px}.m-lib .hot{color:#1264a3;font-size:13px;padding:8px 10px}.m-em i{width:62px;height:62px;border-radius:12px;background:#dfe6e9;display:grid;place-items:center;font-style:normal;font-size:20px}.m-em i:first-child{background:#fff;border:1px solid #dfe5e8}
+.hot.up{background:#2a56c6;color:#fff;border-radius:50%}
+@keyframes glow{50%{box-shadow:0 0 0 9px rgba(255,122,0,.22)}}.m-done{margin:auto;text-align:center;display:grid;gap:16px;justify-items:center}.m-done b{font-size:18px}.m-done .btn{background:#fff;color:#1f2d33;border-color:#c5ccd6}
+</style>
+<section class="band"><div class="wrap"><div class="eyebrow">道具の使い方</div><h2>使うのは、3つだけです</h2><p class="lead">何をどこに送るかを決めておくと、「これはどこ？」と迷いません。</p>
+<table class="where" id="where"></table>
+<h2 style="margin-top:44px;font-size:20px">画面を押しながら、練習できます</h2><p class="lead">覚えたいものを選んで、光っているところを押してください。本物のデータは動きません。</p>
+<div id="ttabs"></div>
+<div class="progress"><div class="dots" id="tdots"></div><div class="row"><button class="btn" id="tprev">戻る</button><button class="btn pri" id="tnext">次へ ›</button></div></div>
+<div class="demo"><div class="frame"><div class="lbl"><span>お客様の画面</span><span id="tsys"></span></div><div id="tscr"></div></div><div class="card" id="tcard" aria-live="polite"></div></div>
+<p class="note">※ 画面は、手順が分かるように簡単にしたイメージです。ボタンの名前や位置は、アプリの更新で変わることがあります。</p></div></section>
+
+<style>.c{border-top:1px solid var(--line);font-size:15px}.c summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 0;cursor:pointer;font-weight:700;list-style:none}.c summary::-webkit-details-marker{display:none}.c summary>span:first-child::before{content:'＋';display:inline-block;width:1.5em;color:var(--deep)}.c[open] summary>span:first-child::before{content:'−'}.c .tag{flex:none}.c p{margin:0 0 10px 1.5em;color:var(--sub)}.c .keep{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)}.keep b{display:block;font-size:12px;color:var(--deep)}
+.cg{font-size:13px;font-weight:700;color:var(--deep);margin:22px 0 6px}.tag.できる{background:light-dark(#e3f4e8,#1d3d2a);color:light-dark(#1f6b3a,#a5dfb8)}.tag.条件{background:var(--ambbg);color:var(--amb)}.tag.個人,.tag.ならない{background:light-dark(#fbe9e7,#47211e);color:light-dark(#a8322a,#f3a7a0)}.cq{display:grid;gap:12px;margin:18px 0 6px}.cq .lb{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}</style>
+<section class="band alt"><div class="wrap"><div class="eyebrow">迷いやすいところ</div><h2>これは経費になる？</h2><p class="lead">言葉でさがすか、場面を選んでください。経費になるかどうかと、残しておくものが分かります。</p>
+<div class="cq"><input id="find" type="search" placeholder="例：カフェ、スーツ、タクシー" aria-label="経費をさがす" style="max-width:420px;margin:0"><div><div class="lb">場面</div><div id="cs" class="row"></div></div><div><div class="lb">答え</div><div id="cf" class="row"></div></div></div>
+<p class="note" id="cn" role="status" style="margin:14px 0 8px"></p><div id="costs"></div>
+<div class="row" style="margin-top:18px"><button class="btn pri" id="ask">notteに聞く文をコピー</button><span class="note" id="askm" role="status" style="margin:0"></span></div>
+<p class="note">一般的な目安です。使い方や金額で変わるので、迷ったら払う前にSlackで聞いてください。</p></div></section>
+
+<style></style>
+<section class="band"><div class="wrap"><div class="eyebrow">困ったとき</div><h2>こんなとき、どうする？</h2><p class="lead">言葉でさがすか、場面を選んでください。書いていないことは、いつでもSlackで聞いてください。</p>
+<div class="cq"><input id="wf" type="search" placeholder="例：税務署、引っ越し、アルバイト" aria-label="困りごとをさがす" style="max-width:420px;margin:0"><div><div class="lb">場面</div><div id="ws" class="row"></div></div></div>
+<p class="note" id="wn" role="status" style="margin:14px 0 8px"></p><div id="wh"></div>
+<div class="row" style="margin-top:18px"><button class="btn pri" id="wask">notteに相談する文をコピー</button><span class="note" id="wm" role="status" style="margin:0"></span></div></div></section>
+<style>.src{font-size:13px;color:var(--sub)}.src a{color:var(--deep)}</style>
+<section class="band alt"><div class="wrap"><h2 style="font-size:20px">出典（2026年12月28日・29日に確認）</h2><ol class="src"><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5100.htm">国税庁 新設法人の届出書類</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm">国税庁 役員に対する給与</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm">国税庁 源泉所得税の納期の特例</a></li><li><a href="https://slack.com/intl/ja-jp/help/articles/201330736">Slack ファイルを追加する</a></li><li><a href="https://slack.com/intl/ja-jp/help/articles/115000769927">Slack スレッドを使う</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/204403124">freee 認定アドバイザーを招待する</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/203318190">freee 招待を受けたときの初期設定</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/360015745091">freee 招待メールの有効期限</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/204863130">freee 【iOS】口座を登録する</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/360026335471">freee 【iOS】レシートをカメラで取り込む・コメントをつける</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/203524410">freee 書類データを取り込む</a></li><li><a href="https://www.city.sapporo.jp/ncms/reiki/d1w_reiki_nonframe/H325901010044/H325901010044_j.html">札幌市 札幌市税条例（法人の設立の届出）</a></li><li><a href="https://www.pref.hokkaido.lg.jp/sm/zim/faq/faq_05.html">北海道 法人二税の届出関係のQ＆A</a></li><li><a href="https://support.google.com/drive/answer/2424368?hl=ja">Google ドライブにファイルをアップロードする</a></li><li><a href="https://support.freee.co.jp/hc/ja/articles/204924640">freee 【Android】口座を登録する</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5265.htm">国税庁 交際費等の範囲</a></li><li><a href="https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/08/08_61_4a.htm">国税庁 交際費・会議費・福利厚生費の区分（通達）</a></li><li><a href="https://www.nta.go.jp/law/shitsugi/hojin/15/01.htm">国税庁 懇親会へ行くタクシー代</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2594.htm">国税庁 食事を支給したとき</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2591.htm">国税庁 記念品の支給</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2601.htm">国税庁 技術や知識を習得する費用</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2603.htm">国税庁 従業員の旅行・研修旅行</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2508.htm">国税庁 給与所得となるもの</a></li><li><a href="https://www.nta.go.jp/law/shitsugi/gensen/03/34.htm">国税庁 深夜の残業によるホテル代</a></li><li><a href="https://www.nta.go.jp/law/shitsugi/gensen/03/03.htm">国税庁 人間ドックの費用</a></li><li><a href="https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/02/02.htm">国税庁 旅費（通達）</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5388.htm">国税庁 海外渡航費</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5381.htm">国税庁 ゴルフクラブの入会金と会費</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5382.htm">国税庁 同業者団体の会費</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5403.htm">国税庁 少額の減価償却資産</a></li><li><a href="https://www.nta.go.jp/law/tsutatsu/kihon/hojin/02/02_02_02.htm">国税庁 短期の前払費用（通達）</a></li><li><a href="https://www.nta.go.jp/law/tsutatsu/kihon/hojin/09/09_03.htm">国税庁 保険料（通達）</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5202.htm">国税庁 役員への経済的利益</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5281.htm">国税庁 寄附金</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5300.htm">国税庁 経費になる税金・ならない税金</a></li><li><a href="https://www.nta.go.jp/law/shitsugi/hojin/20/05.htm">国税庁 非常用食料品</a></li><li><a href="https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/04/03.htm">国税庁 結婚祝いなど（通達）</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9206.htm">国税庁 国税を期限内に納付できないとき</a></li><li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/hojin/qa.pdf">国税庁 役員給与に関するQ＆A</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2606.htm">国税庁 金銭を貸し付けたとき</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm">国税庁 源泉徴収が必要な報酬・料金</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7105.htm">国税庁 領収書の印紙税</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm">国税庁 インボイス制度</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm">国税庁 赤字の繰越し</a></li><li><a href="https://www.nta.go.jp/information/other/data/h24/nozeikankyo/ippan02.htm">国税庁 税務調査手続のFAQ</a></li><li><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/kankayuyo.html">日本年金機構 社会保険料の換価の猶予</a></li><li><a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html">日本年金機構 従業員が退職したとき</a></li><li><a href="https://www.mhlw.go.jp/content/11600000/001738607.pdf">厚生労働省 雇用保険の手引き</a></li><li><a href="https://www.moj.go.jp/MINJI/minji06_00091.html">法務省 役員の変更の登記</a></li><li><a href="https://houmukyoku.moj.go.jp/homu/COMMERCE_11-1.html">法務局 会社の登記の申請書</a></li><li><a href="https://www.courts.go.jp/saiban/syurui/syurui_minzi/minzi_25_01/index.html">裁判所 民事事件の手続</a></li></ol></div></section>
+<style id="freee-page">
+/* （2026-12-29）ページ全体もfreee風の配色（freee書類アップロードガイドと同じ）。notteの色に戻すときは、このstyleを丸ごと消す */
+:root{--bg:light-dark(#ffffff,#12161f);--paper:light-dark(#ffffff,#1a202c);--ink:light-dark(#323232,#eceff5);--sub:light-dark(#595959,#b4bccb);--teal:#285ac8;--deep:light-dark(#285ac8,#9dbdff);--tint:light-dark(#ebf3ff,#1e2b47);--line:light-dark(#d7dce6,#364056);--ctl:light-dark(#d7d2d2,#4a556c)}
+.alt{background:light-dark(#f7faff,#161c28)}
+.draft{position:relative;z-index:1}
+.brand{position:relative;z-index:1;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}.brand div{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.brand b{font-size:16px}.brand span{font-size:12px;color:var(--sub)}
+.eyebrow{position:relative;color:var(--deep);letter-spacing:.08em}.eyebrow::after{background:var(--deep)}
+h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;padding-bottom:18px;margin-bottom:18px;border-image:conic-gradient(var(--tint) 0 0) fill 0/0/120px 100vw 0}h2{font-weight:700}
+.kcard .n{color:var(--deep);font-weight:700;letter-spacing:.04em}
+.frame,.card,.kcard{border-radius:8px;box-shadow:none}.li,.mayou,.next,.q p,input,select{border-radius:8px}
+.badge,.tag{border-radius:4px}.li[aria-current=true]{background:var(--tint)}
+.tab,.btn{border-radius:8px;font-size:14px;font-weight:700}
+.tab:hover,.btn:hover:not([disabled]){background:var(--tint)}
+.tab[aria-pressed=true],.btn.pri,.btn.pri:hover:not([disabled]){background:var(--teal);border-color:var(--teal);color:#fff}
+.dots .cur{box-shadow:0 0 0 3px light-dark(#c4d7fb,#33508c)}
+</style><script>
+// ==== app.js ====
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='notte-start-v1',F=['co','est','close','pay','sp','spm','tokyo','loc','hire','bon','book'];
+const EX={co:'株式会社はじまり',est:'2027-01-12',close:'12',pay:'2027-02-25',sp:'n',spm:'2027-01',tokyo:'n',loc:'',hire:'',bon:'n',book:'n',done:{},chk:{},step:0};
+const ST=[['会社のことを入れます','設立日と決算月で、ほとんどの期限が決まります。設立日は、登記簿の「会社成立の年月日」です。','設立日は、営業を始めた日ではありません','登記簿に載っている日を入れてください。'],
+['お給料の払い方を決めます','最初に払う日と、源泉所得税の納め方を選びます。まだ決まっていなければ、予定で大丈夫です。源泉所得税は毎月納めるのが基本で、年2回にまとめるかどうかは、notteと相談して決めます。','役員報酬は、途中で自由に変えられません','期の始まりから3か月以内に決めて、毎月同じ額にします。'],
+['場所・人・帳簿を選びます','地方の届出、人を雇ったときの手続き、入力の分担が決まります。','地方の届出は、自治体ごとに期限が違います','東京23区と札幌市は、日付が自動で出ます。そのほかは、都道府県と市町村の期限を確認して入れます。'],
+['出し忘れがないか確かめます','設立から時間がたっている会社も、ここで確認できます。「わからない」で大丈夫です。','届出の控えが見つからないとき','「いいえ」か「わからない」を選んでください。次にすることが出ます。'],
+['1年のカレンダーができました','終わったものにチェックを入れます。文字でコピーして、Slackに残しておけます。','税金の引き落としは、残高の用意も忘れずに','日付と金額はnotteからお知らせします。口座の残高は社長が確認してください。']];
+let S,kind='すべて',cf='すべて';
+// ---- dates
+const D=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return null;const [y,m,d]=s.split('-').map(Number);return y>1999&&y<2101?new Date(y,m-1,d):null};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),eom=(y,m)=>new Date(y,m+1,0);
+// 起算日を1日目として n か月の満了日（応当日の前日、応当日がなければ月末）
+const mon=(d,n)=>{const l=eom(d.getFullYear(),d.getMonth()+n);return d.getDate()>l.getDate()?l:new Date(l.getFullYear(),l.getMonth(),d.getDate()-1)};
+const ym=d=>d.getFullYear()*12+d.getMonth(),fmt=d=>`${d.getMonth()+1}/${d.getDate()}`,wd=d=>'日月火水木金土'[d.getDay()];
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function plan(s){
+ const E=D(s.est);if(!E)return[];
+ const c=+s.close-1,FY=eom(E.getFullYear()+(E.getMonth()>c?1:0),c),TX=eom(FY.getFullYear(),FY.getMonth()+2),P=D(s.pay),H=D(s.hire),L=[];
+ const p=(id,d,k,t,w,n)=>L.push({id,d,k,t,w,n});
+ if(P)p('sha',add(E,4),'出す','健康保険・厚生年金の新規適用届','社会保険労務士','設立から5日以内。報酬が出るなら、社長1人の会社でも必要です。');
+ if(s.tokyo==='y')p('loc',add(E,14),'出す','都税事務所への設立届','notte','設立から15日以内。');
+ else if(s.tokyo==='s')p('loc',mon(E,2),'出す','北海道・札幌市への設立届','notte','設立から2か月以内。登記事項証明書と定款の写しをつけます。事業を始めるのが設立から2か月より後になるときは、北海道への期限が変わるので教えてください。');
+ else if(D(s.loc))p('loc',D(s.loc),'出す','都道府県・市町村への設立届','notte','自治体ごとに期限が違います。');
+ p('set',mon(E,2),'出す','法人設立届出書','notte','設立から2か月以内。定款の写しをつけます。');
+ if(s.bon==='y')p('bon',mon(E,2),'決める','役員賞与の金額と支給日（届出も同じ日まで）','社長とnotte','設立時からの役員の場合、設立から2か月以内に届出。届けた日と金額が1日・1円でも違うと、経費になりません。');
+ p('ao',new Date(Math.min(mon(E,3),add(FY,-1))),'出す','青色申告の承認申請書','notte','過ぎると1期目は白色申告になり、赤字の繰り越しなどが使えません。');
+ p('yaku',new Date(Math.min(mon(E,3),FY)),'決める','役員報酬の毎月の金額','社長とnotte','期の始まりから3か月以内に決めて、毎月同じ額に。決めた日の議事録か同意書を残します。');
+ if(P){
+  p('kyu',mon(P,1),'出す','給与支払事務所等の開設届出書','notte','給与を払い始めてから1か月以内。');
+  const m=/^(\d{4})-(\d\d)$/.exec(s.spm||''),sp=s.sp==='y'&&m?+m[1]*12+ +m[2]-1:null,G={};
+  if(sp!==null)p('spa',eom(+m[1],+m[2]-1),'出す','源泉所得税の納期の特例の申請','notte','給与を受け取る人が常に10人未満の会社が使えます。申請した翌月に払う分から、納付が年2回になります。');
+  for(let i=ym(P);i<=ym(TX);i++){const y=Math.floor(i/12),q=i%12,big=sp!==null&&i>sp,d=big?(q<6?new Date(y,6,10):new Date(y+1,0,20)):new Date(y,q+1,10);
+   (G[+d]??={d,big,m:[]}).m.push(q+1)}
+  let seen=0;for(const g of Object.values(G).sort((a,b)=>a.d-b.d)){if(g.d>TX)continue;if(!g.big&&sp===null&&seen++)continue;
+   const a=g.m[0],b=g.m.at(-1);p('gen'+g.d.getFullYear()+'-'+g.d.getMonth(),g.d,'払う',`源泉所得税（${a===b?a:a+'〜'+b}月に払った分）`,'社長',g.big||sp!==null?'役員報酬・給与から引いて預かった所得税を納めます。0円でも手続きが必要です。':'このあとも毎月10日が期限です。0円でも手続きが必要です。')}
+  for(let y=P.getFullYear();y<=TX.getFullYear();y++){const d=new Date(y,11,31);if(d<=TX)p('nen'+y,d,'出す','年末調整','社長とnotte','11月ごろご案内します。保険料などの控除証明書を捨てずに取っておいてください。')}
+ }
+ if(H){p('rou',add(H,9),'出す','労災・雇用保険の成立届と設置届','社会保険労務士','人を雇ってから10日以内。')}
+ for(let y=E.getFullYear()+1;y<=TX.getFullYear();y++){const d=new Date(y,0,31);if(d<=TX)p('jan'+y,d,'出す','法定調書・給与支払報告書・償却資産の申告','社長とnotte','前の年に払った給与・家賃・士業への報酬と、1月1日に持っている設備の申告です。必要なものだけ出します。')}
+ const pre=eom(FY.getFullYear(),FY.getMonth()-2);if(pre>E)p('pre',pre,'決める','決算前の打ち合わせ（めやす）','社長とnotte','利益と税金の着地を見て、買い物や納税資金を先に相談します。');
+ p('inv',FY,'決める','インボイス登録と消費税の方針','社長とnotte','1期目の末日までに申請すれば、設立日にさかのぼって登録できます。大きな設備投資の前にもご相談ください。');
+ p('fy',FY,'決める','1期目の決算日','社長','在庫と、まだ入金・支払いが済んでいないものを確認します。');
+ p('tax',TX,'払う','法人税・消費税などの申告と納税','社長とnotte','赤字でも、法人住民税の均等割（1年で7万円ほどから）はかかります。2期目からは中間納税が出ることもあります。');
+ return L.sort((a,b)=>a.d-b.d)}
+// ---- static lists
+const Q=[['a','法人設立届出書の控えはある？','税務署と自治体の両方を確認します。見つからなければ、notteが提出状況を調べます。'],['b','青色申告の承認申請書の控えはある？','期限が決まっています。いちばん先に確認しましょう。'],['c','給与の開設届と、納期の特例の控えはある？','特例の申請がなければ、源泉所得税は毎月10日が期限です。'],['d','役員報酬を決めた議事録か同意書はある？','決めた日と金額が分かる書類が必要です。合同会社は社員の同意書で残します。'],['e','役員報酬から所得税を引いて、納めている？','引き忘れや納め忘れがあれば、早く直すほど負担が軽くなります。金額によっては0円のこともあります。'],['f','社会保険の手続きは済んでいる？','提携の社会保険労務士をご紹介します。'],['g','会社の口座・カードを、個人と分けている？','まず会社の口座を作り、これからの支払いをそこへ寄せましょう。'],['h','会社のお金で払った個人のもの、立て替えたままのお金はない？','一覧にして教えてください。返す・返してもらう金額を整理します。']];
+// 経費の早見：[名前, 判定, 説明, 場面, 残すもの, さがす言葉]
+const X=[
+["取引先との食事", "条件", "相手の会社名とお名前、人数、目的が分かるようにします。1人1万円以下かどうかで分類が変わるので、人数は特に大事です。", "食事・おつきあい", "領収書と、freeeのコメントに「相手・関係・人数」", "会食 接待 飲み会 居酒屋 ランチ ディナー 飲食 交際費"],
+["打ち合わせの飲み物・お弁当", "できる", "会議や商談で出す、お昼ごはん程度のものなら経費です。", "食事・おつきあい", "領収書と、相手・打ち合わせの内容", "カフェ コーヒー 喫茶店 会議 お茶 弁当 飲食"],
+["一人で食べたお昼・コーヒー", "個人", "仕事の合間でも、ふだんの食事は社長個人のものとみられます。", "食事・おつきあい", "", "ランチ カフェ コンビニ 昼食 飲食 喫茶店"],
+["社員の昼食の補助", "条件", "社員が半分以上を負担し、会社の負担が1人あたり月7,500円（税抜）以下なら、社員に所得税がかかりません。現金で渡すと給与になります。", "食事・おつきあい", "お店の請求書と、社員が負担した額の記録", "ランチ 弁当 食事補助 まかない 飲食"],
+["残業のときに出す食事", "条件", "残業する人に食事を出すのは経費です。現金で渡すと給与になります。社長1人の会社は、先に相談してください。", "食事・おつきあい", "領収書と、残業した日・人の記録", "夜食 弁当 出前 夕食 飲食"],
+["社員との忘年会・新年会", "条件", "全員に声をかけた、ふつうの金額の会なら経費です。役員だけ、一部の人だけの会は扱いが変わります。", "食事・おつきあい", "領収書と、参加した人の名前", "飲み会 歓迎会 送別会 懇親会 打ち上げ 飲食"],
+["取引先へのお歳暮・手土産", "できる", "仕事でお世話になっている方へのものなら経費です。家族や友人への贈り物は対象外です。", "食事・おつきあい", "領収書と、贈った相手の名前", "お中元 プレゼント ギフト 菓子折り 贈り物 交際費"],
+["取引先への結婚祝い・香典・お花", "できる", "仕事の関係でお渡しするなら経費です。領収書が出ないので、記録で残します。", "食事・おつきあい", "案内状やお礼状と、日付・相手・金額のメモ", "ご祝儀 お祝い 開店祝い 開業祝い 花輪 葬儀 お葬式 冠婚葬祭 慶弔"],
+["取引先とのゴルフ", "条件", "仕事のために必要なプレー代は経費です。個人名義の会員権や、友人とのプレーは個人のものとみられます。", "食事・おつきあい", "領収書と、一緒に回った相手", "コンペ 会員権 接待"],
+["領収書の出ない電車・バス", "できる", "ICカードは、チャージした額でなく、乗った分だけが経費です。", "移動・出張", "日付・区間・金額・行き先の記録", "交通費 Suica スイカ PASMO SAPICA 地下鉄 切符 ICカード"],
+["取引先へ行くタクシー代", "できる", "仕事の移動なら経費です。取引先が開く懇親会へ向かうときも使えます。", "移動・出張", "領収書と、行き先・目的", "交通費 配車 GO Uber"],
+["仕事の帰りに私用で寄り道", "条件", "寄り道しなかった場合の運賃までが経費です。増えた分は個人で。", "移動・出張", "仕事の区間と金額の記録", "交通費 電車 私用"],
+["出張の宿泊費・交通費", "できる", "仕事に必要な出張で、ふつうの金額なら経費です。", "移動・出張", "領収書と、日程・訪問先", "ホテル 新幹線 飛行機 航空券 旅費 宿"],
+["出張の日当", "条件", "先に出張旅費規程を作ります。仕事場を離れて、実際に出張した日だけです。", "移動・出張", "出張旅費規程と、出張の日・行き先の記録", "手当 旅費"],
+["海外出張に観光をつけた", "条件", "仕事の日と観光の日を分けて、仕事の分だけが経費です。家族の分は個人で払います。", "移動・出張", "日程表と、訪問先・商談の記録", "旅行 視察 海外 飛行機 家族 同伴"],
+["夜遅い残業のあとのタクシー・ホテル", "条件", "電車やバスで帰れない時間まで働いたときの分です。いつも使っていると、給与とみられることがあります。", "移動・出張", "領収書と、仕事を終えた時刻", "深夜 終電 宿泊 残業"],
+["社員の通勤定期・ガソリン代", "条件", "経費になります。社員の所得税がかからないのは、決まった額までです。金額を決める前に相談してください。", "移動・出張", "通勤の経路・距離と、金額の計算", "通勤手当 交通費 定期券 マイカー"],
+["1つ10万円未満のパソコン・机", "できる", "買って使い始めた期の経費です。10万円未満かどうかは、ふだん1組で使うものをまとめた金額で見ます。", "道具・通信・学び", "領収書か購入明細", "備品 消耗品 椅子 モニター プリンター 家電 スマホ iPad タブレット"],
+["1つ10万円以上のもの", "条件", "一度に全額は経費にできないことがあります。買う前に相談してください。", "道具・通信・学び", "見積書・領収書と、使い始めた日", "パソコン 機械 カメラ 備品 固定資産 減価償却 家具 エアコン"],
+["個人向けプランのソフト", "できる", "仕事で使うものなら大丈夫です。会社のカードで払います。", "道具・通信・学び", "購入明細", "アプリ サブスク AI ChatGPT Claude Adobe Canva クラウド 月額"],
+["ソフトや家賃の年払い", "条件", "払った日から1年以内の分なら、払った期の経費にできることがあります。毎年、同じやり方を続けます。決算の前に相談してください。", "道具・通信・学び", "契約書と、期間が分かる請求書", "サブスク 前払い 一括払い 節税 保険料"],
+["ドル払いのサービス", "条件", "円でいくら払ったかが分かるようにします。", "道具・通信・学び", "ドルの領収書と、カード明細のセット", "海外 外貨 サブスク AI ドメイン サーバー"],
+["個人のスマホを仕事でも使う", "条件", "仕事で使った分だけです。会社名義で契約すると、分ける手間がなくなります。", "道具・通信・学び", "請求書と、仕事で使う割合の理由", "携帯 電話代 通信費 iPhone"],
+["仕事の本・セミナー・研修", "できる", "いまの仕事に直接必要な内容なら経費です。観光が中心の研修旅行は対象外です。", "道具・通信・学び", "領収書と、内容が分かる案内", "書籍 雑誌 講座 勉強会 新聞 受講"],
+["大学院・資格の費用", "条件", "仕事に直接必要な内容なら認められることがあります。金額が大きいので、払う前に相談を。", "道具・通信・学び", "募集要項や案内と、仕事に必要な理由", "学費 スクール 免許 試験 MBA"],
+["社宅の家賃", "条件", "会社が契約し、住む人が決まった額を会社に払います。金額の計算はnotteがします。", "家・車・身の回り", "会社名義の契約書と、住む人が払った記録", "自宅 マンション アパート 住宅"],
+["自宅の電気・ネット代", "条件", "実際の請求額に、仕事で使う割合をかけた分だけです。", "家・車・身の回り", "請求書と、割合の理由（部屋の広さなど）", "光熱費 水道 Wi-Fi 通信費 在宅 家賃 テレワーク"],
+["自分の車を仕事でも使う", "条件", "会社で負担する前に相談してください。仕事で使った分だけが経費です。", "家・車・身の回り", "仕事で走った日・行き先・距離", "ガソリン 駐車場 車検 自動車 高速 ETC マイカー"],
+["白衣・制服", "できる", "職場でしか着ないものは経費になります。", "家・車・身の回り", "領収書", "ユニフォーム 作業着 服"],
+["仕事専用の防寒着・靴", "条件", "現場などの仕事専用なら経費です。普段も使うなら個人で。", "家・車・身の回り", "領収書と、使った日・行き先", "作業着 長靴 安全靴 服 コート"],
+["スーツ・普段着", "個人", "仕事でしか着なくても、私生活で着られる服は個人のものとみられます。", "家・車・身の回り", "", "服 靴 ネクタイ かばん 衣装 時計"],
+["仕事着のクリーニング", "個人", "スーツや普段着の分は個人で。制服や白衣の場合は聞いてください。", "家・車・身の回り", "", "洗濯 スーツ"],
+["美容室・化粧品", "個人", "身だしなみの費用は、個人のものとみられます。撮影など特別な事情があれば相談してください。", "家・車・身の回り", "", "美容院 散髪 ヘアカット メイク エステ ネイル"],
+["家族や子どものためのアプリ・サービス", "個人", "会社で払った分は、個人から会社へ振り込んで戻します。", "家・車・身の回り", "", "動画 ゲーム サブスク 習い事"],
+["保育料・ベビーシッター", "個人", "出張中の利用でも、社長個人の費用とみられます。", "家・車・身の回り", "", "保育園 託児 子ども"],
+["人間ドック・予防接種", "条件", "希望する全員が対象で、一般的な内容なら経費。会社から病院へ直接払います。役員だけの場合は個人で。", "社員・健康", "病院の請求書と、対象者を決めた社内のルール", "健康診断 健診 インフルエンザ ワクチン 病院"],
+["自分だけのマッサージ・整体・ジム", "個人", "社長個人の費用です。", "社員・健康", "", "スポーツクラブ フィットネス サプリ 鍼灸"],
+["社員旅行", "条件", "4泊5日以内で、社員の半分以上が参加する、ふつうの金額の旅行が目安です。役員だけの旅行は対象外です。", "社員・健康", "日程表・参加者の名簿・費用の内訳", "慰安旅行 レクリエーション 旅行"],
+["社員への結婚祝い・お見舞い", "条件", "先に金額の基準を決めておき、だれにでも同じ基準で渡します。", "社員・健康", "慶弔のルールと、渡した日・相手・金額", "ご祝儀 香典 出産祝い 慶弔 見舞金"],
+["社員への商品券・ギフト券", "条件", "会社の経費ですが、給与として所得税がかかります。渡す前に相談してください。", "社員・健康", "渡した日・相手・金額", "プレゼント 記念品 誕生日 QUOカード ごほうび"],
+["災害にそなえる水・非常食", "できる", "買ってそなえた時の経費です。", "社員・健康", "領収書", "防災 備蓄 保存食"],
+["会社の法人税・住民税", "ならない", "払っても経費にはなりません。事業税・固定資産税・自動車税は経費になります。納付書の写真をSlackへ送ってください。", "税金・保険・寄附", "納付書", "税金 納税 法人税 都民税 道民税 市民税 租税公課"],
+["延滞税・罰金・交通違反の反則金", "ならない", "会社が払っても、税金の計算では経費になりません。期限を守ることがいちばんの節約です。", "税金・保険・寄附", "納付書", "ペナルティ 駐車違反 スピード違反 加算税 遅れ"],
+["借入金の返済", "ならない", "借りたお金を返す分は、経費ではありません。利息の分だけが経費です。", "税金・保険・寄附", "返済予定表", "融資 ローン 元金 元本 利子 銀行"],
+["会社で入る生命保険", "条件", "解約したときに戻るお金の割合や、受け取る人で変わります。申し込む前に設計書を見せてください。", "税金・保険・寄附", "設計書と保険証券", "保険料 医療保険 がん保険 節税 死亡保険"],
+["社長個人の生命保険・iDeCo", "個人", "個人で払い、社長の年末調整か確定申告で引きます。控除証明書を取っておいてください。", "税金・保険・寄附", "", "イデコ 国民年金 医療保険 控除 小規模企業共済"],
+["商工会議所・同業者団体の会費", "できる", "ふだんの活動のための会費は経費です。はじめの加入金や、懇親会・会館建設の会費は扱いが変わります。", "税金・保険・寄附", "請求書と、何の会費か分かる案内", "組合 協会 年会費 入会金 商工会 ロータリー"],
+["寄附・お祭りの奉納金", "条件", "会社の寄附は、経費にできる額に上限があります。母校への寄附など社長個人のものは、個人で払います。", "税金・保険・寄附", "受領書か領収書", "寄付 神社 お寺 協賛金 ふるさと納税 町内会 募金"],
+["会社を作る前に払った費用", "条件", "定款や登記の費用など、会社を作るために払ったものは、会社の費用にできます。いつの経費にするかはnotteと決めます。", "設立のころ・領収書", "領収書（社長個人の名前でも大丈夫です）と、払った日", "設立 創立費 開業費 司法書士 印鑑 実印 登録免許税 公証役場"],
+["個人のアカウントで買った通販", "条件", "仕事のものなら大丈夫です。会社から社長へ、立て替えた分を戻します。", "設立のころ・領収書", "個人名の領収書のままと、簡単な立替精算書", "Amazon アマゾン 楽天 立替 ネット"],
+["メールやネットで届いた領収書", "できる", "印刷した紙だけでなく、届いたデータを残す決まりです。PDFのままfreeeに入れてください。", "設立のころ・領収書", "届いたPDFや画面のデータ", "電子 PDF ダウンロード 請求書 Amazon 電子帳簿保存法"],
+["領収書をなくした", "条件", "まず再発行をお願いします。難しければ、代わりになるものを残します。", "設立のころ・領収書", "カード明細と、何を買ったか分かるもの", "紛失 レシート 無い ない 再発行"]
+];
+// こんなとき：[場面, 質問, 答え, いつまで, さがす言葉, ガイドのファイル, ガイドの名前]
+const W=[
+["お金の出し入れ", "会社のカードで、個人のものを払ってしまった", "同じ金額を、個人の口座から会社へ振り込んでください。何の分かをSlackで一言お願いします。", "気づいたら、早めに", "間違えた クレジット 私用 プライベート 戻す", "", ""],
+["お金の出し入れ", "個人のお金で、会社のものを払った", "領収書をfreeeに入れて、立て替えたことをSlackで教えてください。会社の口座から、同じ金額を社長へ戻します。", "その月のうちに", "立替 自腹 現金 精算 個人のカード", "", ""],
+["お金の出し入れ", "会社のお金が足りないとき、自分のお金を入れていい？", "大丈夫です。会社が社長から借りた形になり、あとで返せます。入れた日と金額を教えてください。", "", "資金 貸付 借入 入金 立替", "", ""],
+["お金の出し入れ", "会社のお金を、社長が一時的に借りたい", "引き出す前に相談してください。利息なしで借りると、給与とみられることがあります。銀行からの見え方も悪くなります。", "引き出す前に", "貸付 役員貸付金 引き出し 個人 借りる", "", ""],
+["お金の出し入れ", "会社の口座ができる前に、資本金から支払いをした", "請求書と、振り込んだ記録を残してください。帳簿ではnotteが整理します。", "", "設立 振込 出資", "", ""],
+["お金の出し入れ", "取引先やお給料の振込は、だれがする？", "お振込みは会社でお願いします。notteは口座を動かしません。", "", "支払い 送金 ネットバンキング", "", ""],
+["お金の出し入れ", "何の入金か、何の支払いか分からない明細がある", "分からないまま、日付と金額をSlackで教えてください。推測で書かなくて大丈夫です。", "", "通帳 不明 カード 明細 身に覚え", "", ""],
+["届いた書類・電話", "税金の納付書が届いた。このまま払っていい？", "払う前に、写真をSlackへ。何の税金か、金額が合っているかを確認してお返事します。", "払う前に", "税務署 市役所 都税 道税 支払い 用紙", "", ""],
+["届いた書類・電話", "税務署から電話や手紙が来た", "その場で答えず、「税理士に確認して折り返します」で大丈夫です。担当者の名前・部署・電話番号と用件を聞いて、Slackで教えてください。", "その日のうちに", "税務調査 調査 お尋ね 連絡 封筒 国税局", "", ""],
+["届いた書類・電話", "税務署や国税庁を名乗るメール・SMSが来た", "リンクは開かず、カード番号も入れないでください。画面の写真をSlackへ送ってください。", "開く前に", "詐欺 迷惑メール ショートメッセージ 未納 差し押さえ フィッシング", "", ""],
+["届いた書類・電話", "市役所から償却資産の申告書が届いた", "申告をnotteにご依頼なら、電子申告で出します。捨てる前に写真を送ってください。", "1月末が期限です。届いたらすぐに", "固定資産税 封筒", "", ""],
+["届いた書類・電話", "社長個人の住民税の通知が届いた", "個人で払うものなので、会社の経費にはなりません。給与からの天引きに切り替わる時期は、個別にご案内します。", "", "市民税 納付書 特別徴収", "", ""],
+["届いた書類・電話", "年金事務所や労働局から書類が届いた", "写真をSlackへ送ってください。社会保険や労働保険の手続きは、社会保険労務士の仕事です。社労士がいなければ、ご紹介できます。", "書類にある期限の前に", "社会保険 算定 労働保険 封筒 社労士 ハローワーク", "", ""],
+["届いた書類・電話", "届いた書類は、いつまで残せばいい？", "迷ったら10年残してください。会社の帳簿や決算書は10年と決まっています。メールで届いたものは、データのまま残します。", "", "保存 捨てる 保管 期間 契約書 領収書", "", ""],
+["届いた書類・電話", "何を頼んだのか、分からなくなった", "遠慮なく聞いてください。「だれが、何をするか」の一覧で、一緒に確認します。", "", "契約 範囲 役割", "", ""],
+["売上・請求書", "今月の仕事を来月請求する。売上はどちらの月？", "仕事をした月の売上です。請求書の日付も、その月の末日にそろえると間違いが減ります。", "", "計上 日付 締め 月末", "", ""],
+["売上・請求書", "請求書の金額や番号を間違えた", "直した請求書を出し直してください。間違えたほうも消さずに残します。freeeへ入れた分は、Slackで教えてください。", "気づいたら、早めに", "訂正 修正 インボイス 登録番号 差し替え", "", ""],
+["売上・請求書", "入金された金額が、請求した額と違う", "振込手数料や源泉所得税が引かれていることがあります。相手に内訳を聞いて、Slackで教えてください。", "", "少ない 差額 手数料 値引き 足りない", "", ""],
+["売上・請求書", "取引先が、代金を払ってくれない", "まず請求書を送り直し、いつ払えるかを文字で残してください。時間がたつと請求できなくなることがあります（原則5年）。長引くときは弁護士につなぎます。", "期日を過ぎたら、すぐに", "未収 売掛金 回収 滞納 時効 入金がない", "", ""],
+["売上・請求書", "領収書に収入印紙はいる？", "紙で渡す、5万円以上の売上の領収書には必要です。100万円までなら200円です。PDFをメールで送るなら要りません。", "渡すときに", "印紙税 レシート 5万円 200円", "", ""],
+["売上・請求書", "相手の請求書に、インボイスの番号がない", "払って大丈夫です。会社が納める消費税が変わることがあるので、請求書はそのままfreeeに入れてください。", "", "登録番号 T 免税 適格請求書 消費税", "", ""],
+["人・お給料", "給与計算の金額が合っているか、見てほしい", "給与計算と社会保険の確認は、社会保険労務士の仕事です。ご紹介できます。", "", "社労士 社会保険 給料", "", ""],
+["人・お給料", "はじめて人を雇う", "採用を決める前に教えてください。働く条件は、書面で渡す決まりです。労働保険・社会保険の手続きは社労士へ、源泉所得税はnotteへ。", "働き始める前に", "従業員 アルバイト パート 採用 社員 雇用契約", "", ""],
+["人・お給料", "社員やアルバイトが辞める", "辞める日が決まったら、まず社労士へ。会社は源泉徴収票を本人に渡します。", "社会保険は辞めた日の翌日から5日以内、雇用保険は10日以内が目安", "退職 離職票 源泉徴収票 解雇", "", ""],
+["人・お給料", "社員が仕事中や通勤中にけがをした", "病院で「仕事中（通勤中）のけがです」と伝えてください。健康保険ではなく、労災保険を使います。手続きは社労士か労働基準監督署へ。", "その日のうちに", "労災 事故 怪我 通院 病院", "", ""],
+["人・お給料", "個人のデザイナーやライターに仕事を頼む", "払うときに、所得税を引いて納めることがあります。相手が会社なら、原則いりません。頼む内容・金額・支払日は、先に書面かメールで伝えます。", "頼む前に", "外注 フリーランス 業務委託 源泉徴収 原稿料 講師 デザイン", "", ""],
+["人・お給料", "家族にお給料を払いたい", "実際に働いてもらい、仕事に見合った金額にすれば払えます。高すぎる分は、経費にならないことがあります。金額を決める前に相談してください。", "決める前に", "妻 夫 配偶者 子ども 親 役員報酬 扶養", "", ""],
+["人・お給料", "年末調整で、医療費控除もできる？", "医療費控除は、ご自身の確定申告で行います。iDeCoの掛金は、払込証明書があれば年末調整で引けます。", "", "確定申告 iDeCo 控除 ふるさと納税", "", ""],
+["税金・資金繰り", "税金を、期限までに払えそうにない", "黙って遅れるのがいちばん損です。税務署へ申請すると、分けて払えることがあります。先に教えてください。", "期限の前に。申請は納期限から6か月以内", "納税 猶予 分割 延滞税 滞納 法人税 消費税", "", ""],
+["税金・資金繰り", "社会保険料を払えそうにない", "年金事務所に申請すると、分けて払えることがあります。まず年金事務所か社労士へ相談し、notteにも教えてください。", "期限の前に。申請は納期限から6か月以内", "厚生年金 健康保険 滞納 猶予 分割", "", ""],
+["税金・資金繰り", "赤字でも、申告や税金はある？", "会社は赤字でも申告が必要です。住民税の一部は、赤字でもかかります。青色申告なら、赤字を10年先まで繰り越して、黒字の年に使えます。", "", "損失 欠損金 均等割 繰越 利益が出ない", "", ""],
+["税金・資金繰り", "銀行から試算表を求められた", "いつまでに必要かを、すぐSlackで教えてください。入力と請求書がそろっているほど、早くお渡しできます。", "求められたら、すぐに", "融資 借入 決算書 資金繰り", "", ""],
+["税金・資金繰り", "納税証明書が必要になった", "何に使うかと、「その1」「その3の3」などの種類を、提出先に確認してください。税務署のものはe-Taxでも請求できます。", "使う日の1〜2週間前に", "入札 融資 許可 補助金 証明", "", ""],
+["税金・資金繰り", "倒産防止共済に入ったほうがいい？", "事業を1年以上続けている会社が対象です。掛金は引き落とされた期の経費なので、残高不足に気をつけます。早くやめると掛金が戻らないこともあります。", "決算の前に", "セーフティ共済 節税 掛金", "", ""],
+["決める前に相談", "役員報酬を変えたい", "変えられるのは、原則、期が始まって3か月以内です。それ以外の時期に変えると、差額が経費にならないことがあります。", "変える前に", "社長 給料 上げる 下げる 減額 増額", "", ""],
+["決める前に相談", "社長や役員に、賞与を払いたい", "前もって税務署へ届け出た日に、届け出た金額を払ったときだけ経費になります。", "決算が終わったら、すぐに相談", "ボーナス 事前確定届出給与 役員賞与", "", ""],
+["決める前に相談", "高い機械や車を買いたい", "使い始めた日で、経費になる時期が決まります。買う前なら、使える制度を一緒に確認できます。見積書を送ってください。", "契約する前に", "設備 自動車 減価償却 節税 リース 購入", "", ""],
+["決める前に相談", "補助金や助成金を使いたい", "先に買うと、対象にならないことがあります。募集のページと、買いたいものをSlackで送ってください。もらったお金は、会社の収入になります。", "買う前・契約する前に", "申請 給付金 設備 募集", "", ""],
+["決める前に相談", "家族や社長個人から、土地・建物・車を会社で買う", "金額を決める前に相談してください。相場と離れていると、税金がかかることがあります。査定書など、価格の根拠を残します。", "金額を決める前に", "不動産 売買 親族 時価", "", ""],
+["決める前に相談", "会社や社長の住所、役員が変わった", "登記と、税務署などへの届出が必要なことがあります。変わる前に教えてください。", "登記は、変わった日から2週間以内", "引っ越し 移転 本店 登記 名字 代表", "", ""],
+["決める前に相談", "同じ役員のまま、任期が終わる", "同じ人が続ける場合も、株式会社は登記が必要です。任期は定款に書いてあります。", "登記は、任期が終わってから2週間以内", "重任 再任 登記 取締役 定款", "", ""],
+["決める前に相談", "新しい事業や、支店・店舗を始める", "定款の目的の変更、許可、支店の届出が必要なことがあります。物件の契約の前に教えてください。", "契約する前に", "事業目的 出店 許認可 事務所 開業 移転", "", ""],
+["freee・Slack", "freeeと銀行・カードの連携が切れた", "ガイドの順番で、つなぎ直せます。直らないときは、画面の写真をSlackへ送ってください。", "気づいたら、早めに", "口座 同期 再認証 明細 エラー", "koza-renkei.html", "つなぎ直しガイドを開く"],
+["freee・Slack", "同じ領収書を、2回freeeに入れてしまった", "消さずに、そのままで大丈夫です。どれが重なっているかを、Slackで教えてください。", "", "重複 二重 削除 ファイルボックス", "", ""],
+["freee・Slack", "freeeの取引を、自分で直していい？", "直す前に、日付・金額・どう直したいかをSlackで教えてください。申告が終わった年の分は、直さないでください。", "直す前に", "修正 削除 登録 間違い 仕訳", "", ""],
+["freee・Slack", "税金を、パソコンやスマホで払いたい", "e-Taxから、口座振替やネットバンキングなどで払えます。ガイドの順番に進めてください。", "期限の前に", "電子納税 ダイレクト納付 納付書", "etax-nozei.html", "e-Taxの納付ガイドを開く"],
+["freee・Slack", "パスワードや暗証番号を聞かれた", "だれにも送らないでください。notteからお聞きすることもありません。freeeは、招待の機能で一緒に見られます。", "", "ログイン 共有 ID セキュリティ", "", ""]
+];
+// ---- render
+const TY=()=>plan(S);
+function cal(){
+ const L=TY(),t=today(),n=L.find(i=>i.d>=t&&!S.done[i.id]),late=L.filter(i=>i.d<t&&!S.done[i.id]).length;
+ $('next').innerHTML=!L.length?'設立日を入れると、ここに次の期限が出ます。':n?`${S.co?esc(S.co)+'の':''}次の期限<b>${n.d.getFullYear()}年${n.d.getMonth()+1}月${n.d.getDate()}日（${wd(n.d)}）<br>${esc(n.t)}</b>${late?`日付を過ぎて、チェックのないものが${late}件あります。`:''}`:late?`日付を過ぎて、チェックのないものが${late}件あります。`:'1年分、すべて終わりました。';
+ $('kinds').innerHTML=['すべて','出す','払う','決める'].map(k=>`<button class="tab" data-k="${k}" aria-pressed="${k===kind}">${k==='すべて'?k:k==='決める'?'決めること':k+'もの'}</button>`).join('');
+ let y=0;$('list').innerHTML=(L.length&&S.tokyo==='n'&&!D(S.loc)?'<div class="mayou">都道府県・市町村への設立届は、自治体ごとに期限が違います。確認した日を、STEP 3に入れてください。</div>':'')+(L.filter(i=>kind==='すべて'||i.k===kind).map(i=>{const o=i.d<t&&!S.done[i.id],h=i.d.getFullYear()!==y?`<div class="yr">${y=i.d.getFullYear()}年</div>`:'';return h+`<div class="item ${S.done[i.id]?'done':''}"><div class="d ${o?'late':''}">${fmt(i.d)}<small>${wd(i.d)}曜${o?'・確認を':''}</small></div><div><span class="tag ${i.k}">${i.k}</span> <span class="who">${i.w}</span><h3>${i.t}</h3><p>${i.n}</p></div><input type="checkbox" id="done-${i.id}" data-d="${i.id}" ${S.done[i.id]?'checked':''} aria-label="${i.t}を完了にする"></div>`}).join('')||'<p>まだ表示するものがありません。</p>');
+ $('locl').hidden=S.tokyo!=='n';$('spml').hidden=S.sp!=='y'}
+function qs(){$('qs').innerHTML=Q.map(([k,q,a])=>{const v=S.chk[k],ok=k==='h'?'ない':'はい',ng=k==='h'?'ある':'いいえ';return`<div class="q"><b>${q}</b><div class="row">${[ok,ng,'わからない'].map((o,i)=>`<button class="tab" data-q="${k}" data-v="${i}" aria-pressed="${v===i}">${o}</button>`).join('')}</div>${v>0?`<p>${a}</p>`:''}</div>`}).join('')}
+function step(){const n=S.step,s=ST[n];for(let i=0;i<5;i++)$('p'+i).hidden=i!==n;
+ $('dots').innerHTML=ST.map((_,i)=>`<i class="${i<n?'on':i===n?'on cur':''}"></i>`).join('');
+ $('card').innerHTML=`<span class="badge">STEP ${n+1} / 5</span><h3>${s[0]}</h3><p>${s[1]}</p><div class="mayou"><b>迷いやすいところ：${s[2]}</b>${s[3]}</div>`;
+ $('press').textContent=n<4?'入れ終わったら「次へ」を押してください':'これで完成です。おつかれさまでした';
+ $('steps').innerHTML=ST.map((x,i)=>`<li><button class="li" data-i="${i}" aria-current="${i===n}"><b>${i+1}</b><span>${['会社のこと','お給料','場所・人・帳簿','出し忘れチェック','カレンダー'][i]}</span></button></li>`).join('');
+ $('prev').disabled=n===0;$('nextb').disabled=n===4}
+const go=n=>{S.step=Math.max(0,Math.min(4,n));save();step()};
+function role(){const self=S.book==='s';const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+ $('r1').innerHTML=li([self?'会計ソフトへの入力と、領収書の保存':'領収書・請求書をfreeeに入れる（2週間に1回ほど）',self?'翌月の第2週ごろまでに、1か月分の入力を終える':'翌月の第2週ごろまでに、1か月分をそろえる',...(self?[]:['口座・カードをfreeeにつなぎ、明細が自動で入るようにする（最初の1回）']),'税金の支払いと、引き落とし口座の残高の確認','大きな買い物・借入・住所変更は、決める前に連絡']);
+ $('r2').innerHTML=li([self?'入力のチェックと、記帳のご説明':'会計ソフトへの入力とチェック','税金の金額・期限を、前もってお知らせ（残高の確認はしていません）','面談（回数はご契約の内容によります）と、決算前の打ち合わせ','決算書と申告書の作成、税務のご相談'])}
+const CS=['すべて',...new Set(X.map(x=>x[3]))],CL={すべて:'すべて',できる:'できる',条件:'条件あり',個人:'個人で払う',ならない:'経費にならない'};let cs=CS[1];
+// さがす時は、全角半角・ひらがなカタカナ・大文字小文字の違いを無視する
+const nz=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function cost(){const f=nz($('find').value.trim()),ws=f.split(/\s+/).filter(Boolean);
+ $('cs').innerHTML=CS.map(k=>`<button class="tab" data-s="${k}" aria-pressed="${!f&&k===cs}">${k}</button>`).join('');
+ $('cf').innerHTML=Object.keys(CL).map(k=>`<button class="tab" data-c="${k}" aria-pressed="${k===cf}">${CL[k]}</button>`).join('');
+ const L=X.filter(x=>(cf==='すべて'||x[1]===cf)&&(f?ws.every(w=>nz(x[0]+' '+x[2]+' '+x[5]).includes(w)):cs==='すべて'||x[3]===cs));
+ $('cn').textContent=f?`「${$('find').value.trim()}」で${L.length}件見つかりました（全部の場面からさがしています）`:`${L.length}件。押すと、理由と残すものが開きます`;
+ let g='';$('costs').innerHTML=L.map(x=>{const hd=(f||cs==='すべて')&&x[3]!==g?`<div class="cg">${g=x[3]}</div>`:'';return hd+`<details class="c"${f&&L.length<4?' open':''}><summary><span>${x[0]}</span><span class="tag ${x[1]}">${x[1]==='個人'?'個人で':CL[x[1]]}</span></summary><p>${x[2]}</p>${x[4]?`<p class="keep"><b>残すもの</b>${x[4]}</p>`:''}</details>`}).join('')||'<p>この一覧にはありませんでした。下のボタンで、聞くための文をコピーできます。</p>'}
+const isEx=()=>F.every(k=>S[k]===EX[k]);
+const WS=['すべて',...new Set(W.map(w=>w[0]))];let wc=WS[1];
+function wh(){const f=nz($('wf').value.trim()),ws=f.split(/\s+/).filter(Boolean);
+ $('ws').innerHTML=WS.map(k=>`<button class="tab" data-w="${k}" aria-pressed="${!f&&k===wc}">${k}</button>`).join('');
+ const L=W.filter(w=>f?ws.every(x=>nz(w[1]+' '+w[2]+' '+w[4]).includes(x)):wc==='すべて'||w[0]===wc);
+ $('wn').textContent=f?`「${$('wf').value.trim()}」で${L.length}件見つかりました（全部の場面からさがしています）`:`${L.length}件。質問を押すと、答えが開きます`;
+ let g='';$('wh').innerHTML=L.map(w=>{const hd=(f||wc==='すべて')&&w[0]!==g?`<div class="cg">${g=w[0]}</div>`:'';return hd+`<details class="c"${f&&L.length<4?' open':''}><summary><span>${w[1]}</span></summary><p>${w[2]}</p>${w[3]?`<p class="keep"><b>いつまで</b>${w[3]}</p>`:''}${w[5]?`<p><a href="https://notte-tax.com/guide/${w[5]}" target="_blank" rel="noopener">${w[6]}</a></p>`:''}</details>`}).join('')||'<p>この一覧にはありませんでした。下のボタンで、聞くための文をコピーできます。</p>'}
+function all(){wh();for(const k of F)if($(k).value!==S[k])$(k).value=S[k];$('ex').hidden=!isEx();S.step=Math.max(0,Math.min(4,S.step|0));cal();qs();role();cost();step()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}$('ex').hidden=!isEx()}
+function start(h){let s=h;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}S={...structuredClone(EX),...(s||{})};all()}
+$('close').innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}月</option>`).join('');
+for(const k of F)$(k).addEventListener('input',()=>{S[k]=$(k).value;save();cal();role()});
+$('clear').onclick=()=>{S={...structuredClone(EX),co:'',est:'',pay:'',spm:''};save();all();$('co').focus()};$('prev').onclick=()=>go(S.step-1);$('nextb').onclick=()=>go(S.step+1);$('steps').onclick=e=>{const b=e.target.closest('[data-i]');if(b){go(+b.dataset.i);$('steps').querySelector('[aria-current=true]').focus()}};
+$('kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;cal()}};
+$('list').onchange=e=>{const k=e.target.dataset.d;if(k){S.done[k]=e.target.checked;save();cal();$('done-'+k)?.focus()}};
+$('qs').onclick=e=>{const b=e.target.dataset;if(b.q){const v=+b.v;S.chk[b.q]=S.chk[b.q]===v?undefined:v;save();qs();document.querySelector(`[data-q=${b.q}][data-v="${v}"]`).focus()}};
+$('cf').onclick=e=>{const k=e.target.dataset.c;if(k){cf=k;cost();$('cf').querySelector(`[data-c="${k}"]`).focus({preventScroll:true})}};$('find').oninput=cost;
+$('cs').onclick=e=>{const k=e.target.dataset.s;if(k){cs=k;$('find').value='';cost();$('cs').querySelector(`[data-s="${k}"]`).focus({preventScroll:true})}};
+$('wf').oninput=wh;
+$('ws').onclick=e=>{const k=e.target.dataset.w;if(k){wc=k;$('wf').value='';wh();$('ws').querySelector(`[data-w="${k}"]`).focus({preventScroll:true})}};
+$('wask').onclick=async()=>{const t=`相談です。\n・困っていること：${$('wf').value.trim()}\n・いつの話か：\n・金額や相手：\n・いつまでに答えが必要か：`;try{await navigator.clipboard.writeText(t);$('wm').textContent='コピーしました。Slackに貼り付けて、分かるところだけ書いてください。'}catch{$('wm').textContent='コピーできませんでした。Slackで、困っていることと、いつまでに答えが必要かを教えてください。'}};
+$('ask').onclick=async()=>{const t=`これは経費になりますか？\n・払うもの：${$('find').value.trim()}\n・金額：\n・何に使うか：\n・だれと、何人で：\n・もう払ったか、これからか：`;try{await navigator.clipboard.writeText(t);$('askm').textContent='コピーしました。Slackに貼り付けて、分かるところだけ書いてください。'}catch{$('askm').textContent='コピーできませんでした。Slackで、払うもの・金額・使いみちを教えてください。'}};
+$('copy').onclick=async()=>{const L=TY(),t=`${S.co||'御社'} はじめの1年カレンダー\n\n`+L.map(i=>`${S.done[i.id]?'済 ':''}${i.d.getFullYear()}/${fmt(i.d)}（${wd(i.d)}）【${i.k}】${i.t}｜${i.w}`).join('\n')+(Q.some(q=>S.chk[q[0]]>0)?'\n\n確認すること\n'+Q.filter(q=>S.chk[q[0]]>0).map(q=>'・'+q[1]+' → '+q[2]).join('\n'):'');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='コピーしました。Slackに貼り付けられます。'}catch{$('msg').textContent='コピーできませんでした。画面を長押しして選んでください。'}};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+globalThis.__plan=plan;
+}
+</script><script>
+// ==== tools.js ====
+(()=>{
+// 道具の使い方：光っているところを押して進む
+const h=(t,c='')=>`<button type="button" class="hot ${c}" data-hot>${t}</button>`;
+const row=(a,b='')=>`<div class="m-row"><b>${a}</b>${b?`<small>${b}</small>`:''}</div>`;
+const msg=(n,t)=>`<div class="m-msg"><b>${n}</b><span>${t}</span></div>`;
+const top=(t,r='')=>`<div class="m-top"><b>${t}</b><span>${r}</span></div>`;
+const bar=(a,b,c)=>`<div class="m-bar">${a}<span class="m-in">${b}</span>${c}</div>`;
+const sheet=(...x)=>`<div class="m-sheet">${x.join('')}</div>`;
+const o=t=>`<div class="m-opt">${t}</div>`;
+const plus='<span class="m-ic">＋</span>',send='<span class="m-ic">➤</span>',ph='<div class="m-ph">写真<br>納付書</div>';
+const CN='🔒 c_株式会社はじまり',CH=top(CN,'notte'),Q=msg('notte','12月分の通帳の写しをお願いします。');
+const cam=x=>`<div class="m-cam"><div class="m-rc">カフェ サンプル<br>2027年1月20日<br><br>合計 2,060円</div><div class="m-cb">${x}</div></div>`;
+const f=(k,v)=>`<div class="m-f"><small>${k}</small><b>${v}</b></div>`;
+const IC={home:'M2 7l6-5 6 5v7H2z',bill:'M4 2h8v12H4zM6 6h4M6 9h4',pay:'M2 4h12v9H2zM10 8h4',pen:'M3 13l1-4 7-7 3 3-7 7zM2 15h12',book:'M8 4C6 2 3 3 2 3v10c2 0 4 0 6 1 2-1 4-1 6-1V3c-1 0-4-1-6 1zM8 4v10',graph:'M2 14h12M4 12V8M8 12V4M12 12V6',calc:'M3 2h10v12H3zM5 5h6M5 9h2M9 9h2M5 11h2M9 11h2',db:'M3 4c0-3 10-3 10 0v8c0 3-10 3-10 0zM3 4c0 3 10 3 10 0M3 8c0 3 10 3 10 0'};
+const ic=n=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+// freeeのパソコン画面だけ、左のメニューを付ける（nav＝付けるステップ、cur＝選んでいるメニュー）
+const fside=c=>`<div class="fr-side" aria-hidden="true"><b>freee会計</b>${[['home','ホーム'],['bill','請求・入金'],['pay','発注・経費・支払'],['pen','取引入力'],['book','会計帳簿'],['graph','分析・レポート'],['calc','決算申告'],['db','マスタ・口座']].map(([i,x])=>`<span class="${x===c?'cur':''}">${ic(i)}${x}</span>`).join('')}</div>`;
+const F={
+ask:{g:'Slack',n:'質問・写真を送る',sys:'Slackアプリ（スマホ）',end:'写真つきで質問できました',s:[
+['notteとのチャンネルを開きます','お招きしたあと、一覧に、鍵のマークが付いた御社専用のチャンネルが出ます。名前は「c_会社名」です。質問はすべてここで大丈夫です。',top('notte').replace('m-top','m-top sl')+'<p class="m-lab">チャンネル</p>'+h(CN),['個人あてのメッセージより、チャンネルへ','チャンネルならnotteの全員が見られるので、気づいた人がお返事できます。']],
+['メッセージ欄の横の「＋」を押します','書類が届いたときは、文章で説明するより写真が早いです。',CH+Q+bar(h('＋','ic'),'メッセージを送信',send)],
+['写真を選びます','並んでいる最近の写真から選ぶか、右上の「ライブラリを表示する」を押します。カメラのマークを押すと、その場で撮れます。PDFは「ファイルをアップロードする」です。パソコンのSlackでは、「＋」から「コンピューターからアップロード」を選びます。',CH+Q+sheet('<div class="m-lib"><b>写真とビデオ</b>'+h('ライブラリを表示する')+'</div><div class="m-em"><i>📷</i><i></i><i></i></div>',o('ファイルをアップロードする'))],
+['ひとこと添えて、紙飛行機を押します','「これは払っていいですか？ 期限は1月20日です」のように、聞きたいことと期限があると早くお返事できます。',CH+Q+ph+bar(plus,'これは払っていいですか？ 期限は1/20です',h('➤','ic')),['パスワードは送らないでください','Slackに残ってしまいます。ログイン情報が必要なときは、notteから渡し方をご案内します。']]]},
+rep:{g:'Slack',n:'スレッドで返信する',sys:'Slackアプリ（スマホ）',end:'話題ごとに返信できました',s:[
+['返信したいメッセージを長押しします','notteからのお願いや質問に答えるときの方法です。指で1秒ほど押したままにすると、メニューが出ます。（この練習では、1回押すだけで進みます）',CH+h('<b>notte</b><br>12月分の通帳の写しをお願いします。','msg')+msg('notte','年末調整の締め切りは10日です。')],
+['「返信する」を押します','その話題だけの返信欄が開きます。',CH+Q+sheet('<div class="m-em"><span>🙏</span><span>👍</span><span>👀</span></div><div class="m-g3">'+h('返信する')+o('転送する')+o('To-Do')+'</div>',o('リマインダーを設定')),['新しい質問は、チャンネルに直接','同じ話題はスレッド、別の話題はチャンネル。分けておくと、あとで見つけやすくなります。']],
+['返信を書いて、紙飛行機を押します','「上げました」の一言だけで十分です。',top('スレッド',CN)+Q+bar(plus,'freeeに上げました',h('➤','ic'))]]},
+join:{g:'freee',fr:[1,2,3],n:'招待メールから始める（これから使う方）',sys:'メールとfreee（パソコン）',web:1,end:'freee会計を使えるようになりました',s:[
+['招待メールのURLを押します','これからfreeeを使う会社は、notteからfreeeの招待メールをお送りします。',top('招待メール','freeeから')+'<p class="m-p">freee会計に招待されました。</p>'+h('メールに書かれたURL'),['メールの期限は、届いてから7日間です','過ぎてしまったら、Slackで教えてください。もう一度お送りします。']],
+['パスワードを決めて、「設定してログイン画面へ」を押します','はじめてfreeeを使う方の画面です。もうfreeeのアカウントをお持ちの方は、いつものパスワードでログインすれば完了です。',top('パスワードの設定')+f('パスワード','●●●●●●●●')+h('設定してログイン画面へ','r'),['パスワードは、notteにも知らせないでください','社長ご自身で決めて、ご自身で保管してください。']],
+['メールアドレスとパスワードを入れて、ログインします','招待メールが届いたアドレスと、いま決めたパスワードを使います。',top('ログイン')+f('メールアドレス','招待メールが届いたアドレス')+f('パスワード','●●●●●●●●')+h('ログイン','r')],
+['お名前などを入れて、「設定の保存」を押します','「ユーザー設定」の画面から「フリーアカウント管理」を開くと、「プロフィール」が出ます。',top('ユーザーの管理','プロフィール')+f('お名前','代表 太郎')+h('設定の保存','r')]]},
+inv:{g:'freee',nav:[0],cur:'',fr:[0,1,2,3,4],n:'notteを招待する（もう使っている方）',sys:'freee会計（パソコン）',web:1,end:'notteが承認すると、つながります',s:[
+['「その他設定」から「メンバー一覧・招待」を開きます','もうfreeeを使っている会社は、こちらです。notteからお願いのメールをお送りします。「管理者」の方が、最初の1回だけ行います。',top('freee会計','はじまり')+'<p class="m-lab">その他設定 ＞ メンバー関連の設定</p>'+h('メンバー一覧・招待')+row('権限管理')],
+['右上の「アドバイザー追加」を押します','別のタブで、メンバーの一覧が開きます。となりの「メンバー追加」ではありません。',top('freee会計','メンバー')+o('メンバー追加')+h('アドバイザー追加','r')+row('代表 太郎','管理者')],
+['「アドバイザーを追加」を押します','アドバイザーの一覧の画面に変わります。右上のボタンです。',top('アドバイザー')+h('アドバイザーを追加','r')+'<p class="m-p">アドバイザーが登録されていません。</p>'],
+['番号とアドレスを入れて「確認」を押します','事業所番号とメールアドレスは、notteからSlackでお知らせします。権限は、はじめから入っている「管理者」のままで大丈夫です。',top('アドバイザーを追加')+f('アドバイザーの事業所番号（10文字）','notteからお知らせした番号')+f('アドバイザー（担当者）のメールアドレス','notteからお知らせしたアドレス')+f('freee会計の権限','管理者')+h('確認','r')],
+['内容を見て「送信」を押します','「承認待ち」と表示されたら、あとはnotteが承認します。',top('連携申請を確認')+'<p class="m-p">この内容でアドバイザーに申請を送ります。</p>'+h('送信','r'),['ログイン情報を渡す必要はありません','招待していただければ、notteは自分のアカウントで御社の帳簿を見られます。']]]},
+bank:{g:'freee',n:'口座・カードをつなぐ',sys:'freee会計アプリ（iPhoneの例）',end:'明細が自動で届くようになります',s:[
+['「設定」から「口座の一覧・登録」を開きます','インターネットバンキングの申込みが済んでいる口座をつなげます。',top('設定')+row('事業所の設定')+h('口座の一覧・登録'),['「口座の一覧・登録」が見当たらないとき','ご契約のプランによっては、アプリに出ません。パソコンのfreeeから登録してください。']],
+['右上の「＋」を押します','会社の口座とカードを、1つずつ登録します。パソコンでは、左のメニューの「マスタ・口座」の「口座」から登録します。Androidでは、左上の「≡」から「口座一覧」を開き、右下の「＋」を押します。',top('口座の一覧',h('＋','ic'))+row('現金')],
+['種類と、明細の取り込み方を選びます','銀行かカードかを選び、自動で取り込む方法にします。',top('口座の登録')+f('登録する口座のカテゴリ','銀行口座')+f('データの取得方法','自動で取得')+h('次へ','r'),['個人の口座・カードはつながない','会社の帳簿に、個人の買い物まで入ってしまいます。会社用だけにしてください。']],
+['銀行のログイン情報を入れて保存します','銀行によっては、ワンタイムパスワードなども必要です。',top('サンプル銀行')+f('ログインID','●●●●●●')+f('パスワード','●●●●●●')+f('明細を取得する期間','設立日から')+h('口座を保存する','r'),['入力は、必ず社長ご自身で','銀行のパスワードは、notteにもお知らせいただく必要はありません。']]]},
+shot:{g:'freee',n:'領収書を撮る',sys:'freee会計アプリ（スマホ）',end:'領収書がfreeeに入りました',s:[
+['「レシート撮影」を押します','「freee会計」アプリのホーム画面にあります。',top('freee会計','はじまり')+'<div class="m-g">'+h('レシート撮影')+o('取引を登録')+o('取引一覧')+o('口座')+'</div>',['「レシート撮影」が見当たらないとき','ご契約のプランによっては、このボタンが出ません。Slackで教えてください。']],
+['領収書を1枚ずつ撮ります','四隅が入るように、影を避けて撮ります。続けて何枚か撮れます。',cam(h('●','shut')),['印刷して撮り直さなくて大丈夫','メールやネットで受け取った領収書は、データのまま入れてください。']],
+['「アップロード」を押します','撮った写真を、まとめて送ります。',cam('<span>3枚</span>'+h('アップロード'))],
+['「レシート撮影を続ける」を選びます','Androidは「あとで登録」です。これで保存されます。',top('処理方法を選んでください')+o('取引登録')+h('レシート撮影を続ける'),['飲食代は、相手と人数もお願いします','会社名・お名前・人数を、freeeのコメントに残してください。書き方は「飲食代の相手と人数を書く」で練習できます。']]]},
+memo:{g:'freee',n:'飲食代の相手と人数を書く',sys:'freee会計アプリ（iPhoneの例）',end:'相手と人数を、領収書に残せました',s:[
+['「取引」の「ファイルボックス」で、領収書を開きます','下のメニューの「取引」を押すと、「ファイルボックス」が出ます。プランによっては、「ファイル」というメニューです。先に領収書を撮っておいてください。',top('ファイルボックス','未登録')+h('領収書 1/20　2,060円')+row('領収書 1/18','1,100円')],
+['「新しいコメントを入力する」を押します','領収書の写真から下へ進むと、「コメント」の欄があります。',top('ファイルの詳細')+'<div class="m-ph" style="margin:0 auto">領収書<br>2,060円</div>'+f('発行元','カフェ サンプル')+'<p class="m-lab">コメント</p>'+h('新しいコメントを入力する')],
+['相手と人数を書いて、「投稿」を押します','宛先は選ばなくても大丈夫です。',top('コメント')+f('本文','サンプル商事 見本様と打ち合わせ。全部で2人')+h('投稿','r'),['人数は、社長も入れて数えます','人数で経費の分類が変わります。パソコンでは、領収書の「詳細」を開いて「コメント」のタブに書けます。領収書を入れる前に「項目内容の指定」にチェックを入れて、「メモ」に書いても大丈夫です。']]]},
+mail:{g:'freee',nav:[0,1,2],cur:'取引入力',fr:[0,1,2],n:'メールのPDFを入れる',sys:'freee会計とメール',web:1,end:'PDFがfreeeに入りました',s:[
+['「ファイルボックス」で「ファイル設定」を押します','「ファイルボックス」は、左のメニューの「取引入力」の中にあります。「ファイル設定」は右上です。',top('ファイルボックス',h('ファイル設定 ▾'))+row('領収書_0120.jpg','未登録')],
+['「メールでfreeeにファイルを送る」を選びます','会社専用のアドレスが出る画面に変わります。',top('ファイルボックス','ファイル設定 ▾')+o('Dropboxからインポート')+h('メールでfreeeにファイルを送る')+o('ファイルの登録ルール')],
+['アドレスをコピーします','「freee取込用」という名前で連絡先に入れておくと、次から探さなくて済みます。',top('メールでfreeeにファイルを送る')+f('ファイルボックス登録用メールアドレス','（会社ごとに違います）')+h('アドレスをコピー','r')],
+['届いたメールを、そのまま転送します','宛先に専用アドレスを入れて送るだけです。',top('転送')+f('宛先','freee取込用')+f('件名','Fwd: 1月分ご請求書')+row('請求書_202701.pdf')+h('送信','r'),['freeeに登録したアドレスから送ってください','別のアドレスから送ると、取り込まれず、お知らせも届きません。']]]},
+drv:{g:'Google ドライブ',n:'契約書を入れる',sys:'Google ドライブアプリ（iPhoneの例）',end:'契約書を共有できました',s:[
+['「00_資料のアップロード先」を開きます','はじめにnotteから、御社専用のフォルダの招待をお送りします。その中の、いちばん上のフォルダです。',top('株式会社はじまり')+h('00_資料のアップロード先（お客様→notte）')+row('01_月次報告・面談資料')+row('02_納付情報')+row('03_申告・届出')+row('04_基本情報'),['入れる場所は、いつも「00」です','01から後ろは、notteからお渡しする書類が入るフォルダです。']],
+['「＋」を押します','',top('00_資料のアップロード先（お客様→notte）')+row('定款.pdf')+row('履歴事項全部証明書.pdf')+h('＋','fab')],
+['「ファイルをアップロード」を押して、ファイルを選びます','紙の書類は、「ドキュメントをスキャン」で撮ることもできます。Androidでは、ボタンの名前が「アップロード」です。',top('00_資料のアップロード先（お客様→notte）')+sheet('<b style="text-align:center">新規作成</b>',h('ファイルをアップロード'),o('ドキュメントをスキャン'),o('写真を撮る')),['家賃・借入・リースの契約書は、忘れずに','毎月の処理に使います。結んだときに入れてください。']],
+['「場所」を見てから、右上の青いボタンを押します','iPhoneでは、送る前にこの画面が出ます。「名前」を押すと、分かりやすい名前に変えられます。',top('ドライブにアップロード',h('↑','ic up'))+'<div class="m-ph" style="margin:6px auto">PDF<br>契約書</div>'+row('名前','賃貸借契約書.pdf')+row('場所','00_資料のアップロード先（お…'),['「場所」が「00」のフォルダか、確かめてください','違うフォルダが出ていたら、「場所」を押して選び直します。']]]}
+};
+const W=[['質問・相談','Slack','迷ったら、まずここへ'],['届いた納付書・お知らせ','Slack','払う前、捨てる前に写真を'],['領収書・請求書','freee','紙は撮る、PDFは転送'],['飲食代の相手と人数','freee','領収書のコメントに'],['契約書・設立の書類','Google ドライブ','共有フォルダへ'],['パスワード・暗証番号','送らない','どこにも書き込まないでください']];
+const $=i=>document.getElementById(i);let k='ask',n=0,fin=false;
+function draw(foc){const T=F[k],s=T.s[n];
+$('ttabs').innerHTML=[...new Set(Object.values(F).map(x=>x.g))].map(g=>`<div class="tg"><span>${g}</span><div class="row">${Object.entries(F).filter(([,x])=>x.g===g).map(([i,x])=>`<button class="tab" data-k="${i}" aria-pressed="${i===k}">${x.n}</button>`).join('')}</div></div>`).join('');
+$('tsys').textContent=T.sys;const nav=!fin&&(T.nav||[]).includes(n),fr=!fin&&T.g==='freee'&&(!T.fr||T.fr.includes(n));$('tscr').className='mock'+(T.web?' web':'')+(fr?' fr':'')+(nav?' nav':'');
+$('tscr').innerHTML=fin?`<div class="m-done"><b>${T.end}</b><button class="btn" id="tagain">もう一度体験する</button></div>`:nav?fside(T.cur)+`<div class="fr-main">${s[2]}</div>`:s[2];
+$('tcard').innerHTML=`<span class="badge">STEP ${n+1} / ${T.s.length}</span><h3>${s[0]}</h3>${s[1]?`<p>${s[1]}</p>`:''}${s[3]?`<div class="mayou"><b>迷いやすいところ：${s[3][0]}</b>${s[3][1]}</div>`:''}<div class="press">${fin?'おつかれさまでした':'☝ 画面の光っているところを押してください'}</div>`;
+$('tdots').innerHTML=T.s.map((_,i)=>`<i class="${i<n?'on':i===n?'on cur':''}"></i>`).join('');
+$('tprev').disabled=!n&&!fin;$('tnext').disabled=fin;
+const b=$('tscr').querySelector('[data-hot]');if(b){b.onclick=()=>next(1);b.setAttribute('aria-label',s[0]);if(foc)b.focus({preventScroll:true})}
+if(fin){$('tagain').onclick=()=>{n=0;fin=false;draw(1)};if(foc)$('tagain').focus({preventScroll:true})}}
+function next(f){if(n<F[k].s.length-1)n++;else fin=true;draw(f)}
+$('ttabs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;k=b.dataset.k;n=0;fin=false;draw();$('ttabs').querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
+$('tnext').onclick=()=>next();$('tprev').onclick=()=>{if(fin)fin=false;else n--;draw()};
+$('where').innerHTML=W.map(w=>`<tr><td>${w[0]}<td><b>${w[1]}</b><small>${w[2]}</small>`).join('');
+draw();
+})();
+</script></body></html>
