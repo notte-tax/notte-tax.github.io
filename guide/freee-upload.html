@@ -212,6 +212,7 @@ h3{font-size:18px;margin:0 0 6px;line-height:1.5}
 </style>
 
 
+<header class="brand"><div><b>税理士法人notte</b><span>お客様向けの操作ガイド</span></div></header>
 
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dlg-head"><span>きれいに撮るコツ</span><button class="btn" id="dlgX" aria-label="閉じる">閉じる ✕</button></div><div class="dlg-in">
   <h2 id="dlgT">読み取りやすく撮ると、確認の手間が減ります</h2>
@@ -257,7 +258,7 @@ h3{font-size:18px;margin:0 0 6px;line-height:1.5}
       <p class="note">会社の口座やカードで払ったものは、freeeが明細を取り込んで取引ができます。同じ支払いを領収書からも登録すると二重になるので、ご注意ください。</p>
       <div class="chk2">口座・カード払いの領収書を「登録まで」の顧問先にどう扱ってもらうか（明細の取引に添付してもらうか、上げるだけにしてもらうか）を決めて書き換えます。</div></div>
     <div class="kcard"><div class="n">03　何の支払いか</div><h3>見ただけで分からないものは、ひとことメモを</h3>
-      <p class="lead">飲食代は「相手の会社名と人数」、それ以外は「何に使ったか」が分かると、確認のご連絡が減ります。パソコンから上げるときは「ファイルにメモを追加する」にチェックを入れて書けます。</p>
+      <p class="lead">飲食代は「相手の会社名と人数」、それ以外は「何に使ったか」が分かると、確認のご連絡が減ります。パソコンから上げるときは、ファイルを選ぶ前に「項目内容の指定」にチェックを入れると、「メモ」に書けます。</p>
       <div class="chk2">スマホで撮ったものにメモを残す方法は、実機で確かめてから追記します。</div></div>
   </div>
 </div></section>
@@ -303,21 +304,23 @@ const P={
 };
 const fitems=(on,kind)=>{const a=kind==='img'?[['写真','カフェ サンプル','2026/12/03 ¥2,060'],['写真','サンプル石油','2026/12/02 ¥5,480'],['写真','文具のサンプル堂','2026/12/01 ¥1,320']]:[['PDF','請求書_202611.pdf','サンプル通信株式会社'],['写真','カフェ サンプル','2026/12/03 ¥2,060']];return a.map((x,i)=>`<div class="fitem"${i===0?H(on):''}><span class="thumb${x[0]==='PDF'?' pdf':''}">${x[0]}</span><div>${x[1]}${i===0?'<span class="new">NEW</span>':''}<small>${x[2]}</small></div><span class="st">未登録</span></div>`).join('')};
 /* ---------- web screens ---------- */
-const side=hot=>`<div class="side"><b>freee会計</b><span><i class="ic">⌂</i>ホーム</span><span><i class="ic">✎</i>取引</span><span class="sub">取引の一覧・登録</span><span class="sub${hot?'':' on'}"${hot?H(true):''}>ファイルボックス</span><span><i class="ic">¥</i>口座</span><span><i class="ic">▤</i>レポート</span><span><i class="ic">☑</i>決算</span></div>`;
+const IC={home:'M2 7l6-5 6 5v7H2z',bill:'M4 2h8v12H4zM6 6h4M6 9h4',pay:'M2 4h12v9H2zM10 8h4',pen:'M3 13l1-4 7-7 3 3-7 7zM2 15h12',book:'M8 4C6 2 3 3 2 3v10c2 0 4 0 6 1 2-1 4-1 6-1V3c-1 0-4-1-6 1zM8 4v10',graph:'M2 14h12M4 12V8M8 12V4M12 12V6',calc:'M3 2h10v12H3zM5 5h6M5 9h2M9 9h2M5 11h2M9 11h2',db:'M3 4c0-3 10-3 10 0v8c0 3-10 3-10 0zM3 4c0 3 10 3 10 0M3 8c0 3 10 3 10 0'};
+const ic=n=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const mi=(n,x,c='')=>`<span class="mi ${c}">${ic(n)}${x}</span>`;
+const side=hot=>`<div class="side"><b>freee会計</b>${mi('home','ホーム')}<small>経理</small>${mi('bill','請求・入金')}${mi('pay','発注・経費・支払')}<small>会計</small>${mi('pen','取引入力','cur')}<span class="sub">自動で経理</span><span class="sub${hot?'':' on'}"${hot?H(true):''}>ファイルボックス</span>${mi('book','会計帳簿')}${mi('graph','分析・レポート')}${mi('calc','決算申告')}${mi('db','マスタ・口座')}</div>`;
 const TOPB=`<div class="wtop"><span>2026-01-01 〜 2026-12-31</span><span>株式会社サンプル商事</span></div>`;
 const W={
  home:on=>`<div class="web">${side(on)}<div class="main">${TOPB}<div class="wtitle"><span>ホーム</span></div><p style="margin:0;color:#62777e;font-size:12px">株式会社サンプル商事</p><div class="drop" style="margin-top:14px;text-align:left">お知らせ・やることリスト</div></div></div>`,
- box:(on,which)=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="wb"${which==='mail'?H(on):''}>メールでfreeeにファイルを送る</span><span class="wb f"${which==='up'?H(on):''}>ファイルをアップロード</span></span></div><div class="drop">ここにファイルをドラッグ＆ドロップ（一度に80枚まで）</div><div class="fbtabs"><span class="on">未登録</span><span>登録済み</span></div>${which==='list'?fitems(on,'pdf'):fitems(false,'img')}</div></div>`,
- mailaddr:on=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span></div><div class="modal"><div><b class="t">メールでfreeeにファイルを送る</b><span style="font-size:12px;color:#62777e">この事業所のファイル登録用メールアドレスです。書類を添付したメールをこのアドレスに転送すると、ファイルボックスに入ります。</span><div class="addrbox">sample-shoji-xxxx@（事業所ごとの専用アドレス）</div><div style="text-align:right"><span class="wb f"${H(on)}>アドレスをコピー</span></div></div></div></div></div>`,
+ box:(on,which)=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span><span class="wb"${which==='set'?H(on):''}>ファイル設定 ▾</span></div>${which==='mail'?`<div style="display:grid;gap:6px;justify-items:end;margin-bottom:10px"><span class="wb">Dropboxからインポート</span><span class="wb"${H(on)}>メールでfreeeにファイルを送る</span><span class="wb">ファイルの登録ルール</span></div>`:''}<div class="drop">ファイルをここにドラッグ＆ドロップ　または　<span class="wb"${which==='up'?H(on):''}>ファイルを選択</span></div><div class="chk"${which==='chk'?H(on):''}><i class="${['memo','up'].includes(which)?'on':''}"></i>項目内容の指定</div>${which==='memo'||which==='up'?`<div${which==='memo'?H(on):''} style="font-size:12px">メモ<div class="memo">${which==='up'?'書籍代　税務の参考書':'　'}</div></div>`:''}<div class="fbtabs"><span class="on">未登録</span><span>登録済み</span></div>${which==='list'?fitems(on,'pdf'):fitems(false,'img')}</div></div>`,
+ mailaddr:on=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>‹ メールでfreeeにファイルを送る</span></div><b style="font-size:14px">freeeにメールからファイルを登録しましょう</b><p style="font-size:12px;color:#62777e;margin:6px 0 12px">メールに添付された請求書のPDFファイルなどを転送すると、添付ファイルをファイルボックスに登録できます。</p><div style="font-size:12px;text-align:center">ファイルボックス登録用メールアドレス</div><div class="addrbox">（事業所ごとの専用アドレス）</div><div style="text-align:center"><span class="wb"${H(on)}>アドレスをコピー</span></div></div></div>`,
  pick:on=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span></div><div class="modal"><div class="picker" style="width:100%;max-width:380px;background:#fff"><div class="ph">ファイルを選択 ― ダウンロード</div><div class="row sel">📄 領収書_サンプル書店_1203.pdf</div><div class="row">📄 請求書_サンプル通信_202611.pdf</div><div class="row">🖼 メモ.png</div><div class="row" style="justify-content:flex-end;gap:8px"><span class="wb">キャンセル</span><span class="wb f"${H(on)}>開く</span></div></div></div></div></div>`,
- opts:(on,stage)=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルをアップロード</span></div><div class="drop" style="text-align:left">📄 領収書_サンプル書店_1203.pdf</div><div class="chk"${stage===0?H(on):''}><i class="${stage>0?'on':''}"></i>ファイルにメモを追加する</div><div class="memo">${stage>0?'書籍代　税務の参考書':'　'}</div><div class="chk"><i></i>画像内の複数レシートを分割する</div><div style="text-align:right;margin-top:8px"><span class="wb f"${stage===1?H(on):''}>アップロード</span></div></div></div>`,
  done:on=>`<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span></div><div class="fbtabs"><span class="on">未登録</span><span>登録済み</span></div><div class="fitem"${H(on)}><span class="thumb pdf">PDF</span><div>領収書_サンプル書店_1203.pdf<span class="new">NEW</span><small>メモ：書籍代　税務の参考書</small></div><span class="st">未登録</span></div>${fitems(false,'img')}</div></div>`,
- detail:(on,stage,doc)=>{const v=DOCS[doc];return `<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>${v.f}</span><span class="wb">既存取引に添付</span></div><div class="dtabs"><span class="${stage===0?'on':''}">データ詳細</span><span class="${stage>0?'on':''}"${stage===0?H(on):''}>取引登録</span></div>${stage===0?`<div class="ff"><span>発生日</span><span><b>${v.d}</b><span class="gs">推測済み</span></span><span>取引先</span><span><b>${v.p}</b><span class="gs">推測済み</span></span><span>合計金額</span><span><b>${v.a}</b><span class="gs">推測済み</span></span></div><p style="font-size:11px;color:#62777e">読み取りが違うときは「編集」で直せます</p>`:`<div style="margin-bottom:6px"><span class="seg"><i>収入</i><i class="on">支出</i></span></div><div class="ff"${stage===1?H(on):''}><span>発生日</span><span><b>${v.d}</b></span><span>取引先</span><span><b>${v.p}</b></span><span>勘定科目</span><span><b>${v.k}</b></span><span>税区分</span><span><b>課対仕入10%</b></span><span>金額</span><span><b>${v.a}</b></span><span>決済</span><span><b>${v.s}</b></span></div><div style="text-align:right;margin-top:10px"><span class="wb f"${stage===2?H(on):''}>取引登録</span></div>`}</div></div>`},
+ detail:(on,stage,doc)=>{const v=DOCS[doc];return `<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>‹ ファイル詳細</span><small style="font-weight:400">${v.f}</small></div><div class="dtabs"><span class="${stage===0?'on':''}">データ詳細</span><span class="${stage>0?'on':''}"${stage===0?H(on):''}>取引登録</span><span>コメント</span></div>${stage===0?`<div class="ff"><span>日付</span><span><b>${v.d}</b></span><span>取引先</span><span><b>${v.p}</b></span><span>金額</span><span><b>${v.a}</b></span></div><p style="font-size:11px;color:#62777e">読み取りが違うときは「編集」で直せます</p>`:`<div class="ff"${stage===1?H(on):''}><span>収支区分</span><span><b>支出</b></span><span>決済状況</span><span><b>${v.s}</b></span><span>${v.kl}</span><span><b>${v.kv}</b></span><span>取引日</span><span><b>${v.d}</b></span><span>取引先</span><span><b>${v.p}</b></span><span>勘定科目</span><span><b>${v.k}</b></span><span>税区分・税率</span><span><b>課対仕入・10%</b></span><span>金額</span><span><b>${v.a}</b></span></div><div style="text-align:right;font-size:13px;margin-top:8px">合計金額　<b>${v.a}</b></div><div style="margin-top:6px"><span class="wb f"${stage===2?H(on):''}>取引登録</span></div>`}</div></div>`},
  regDone:(on,doc)=>{const v=DOCS[doc];return `<div class="web">${side(false)}<div class="main">${TOPB}<div class="wtitle"><span>ファイルボックス</span></div><div class="fbtabs"><span>未登録</span><span class="on">登録済み</span></div><div class="fitem"${H(on)}><span class="thumb pdf">PDF</span><div>${v.f}<small>${v.k}　${v.d} ${v.a}</small></div><span class="st ok">登録済み</span></div></div></div>`}
 };
 const DOCS={
- mail:{f:'請求書_202611.pdf',d:'2026/11/30',p:'サンプル通信株式会社',a:'13,200円',k:'通信費',s:'未決済（支払期日 12/31）'},
- pc:{f:'領収書_サンプル書店_1203.pdf',d:'2026/12/03',p:'サンプル書店',a:'3,520円',k:'新聞図書費',s:'完了・現金'}
+ mail:{f:'請求書_202611.pdf',d:'2026/11/30',p:'サンプル通信株式会社',a:'13,200円',k:'通信費',s:'未決済',kl:'支払期日',kv:'2026/12/31'},
+ pc:{f:'領収書_サンプル書店_1203.pdf',d:'2026/12/03',p:'サンプル書店',a:'3,520円',k:'新聞図書費',s:'完了',kl:'口座',kv:'現金'}
 };
 const M={
  inbox:on=>`<div class="mh"><span>メール</span><small style="font-weight:400">画面はGmailの例</small></div><div class="mail"><b>11月分ご請求書のご送付</b><div class="from">サンプル通信株式会社 &lt;billing@example.com&gt;　12月1日</div><p style="margin:8px 0 0">いつもお世話になっております。11月分のご請求書をお送りします。</p><div class="att">📄 請求書_202611.pdf</div><div class="mbtns"><span class="mb">返信</span><span class="mb"${H(on)}>転送</span></div></div>`,
@@ -336,8 +339,9 @@ const FLOWS={
   S('「ファイルボックス」の「未登録」に入っていれば完了です','いま撮った写真が並んでいれば大丈夫です。Androidでは、左上の「≡」から「ファイルボックス」を開きます。',P.box,'',{last:1})
  ]},
  mail:{n:'メールで届いたPDF',s:'転送する',sys:'freee会計（パソコン）とメール',end:'メールのPDFが、ファイルボックスに入りました',steps:[
-  S('freee会計にログインして「ファイルボックス」','左のメニューの「取引」の中にあります。転送用アドレスを調べるのは、最初の1回だけです。',W.home,FURL,{chk:'メニューの名前が「取引入力」になっている画面もあるとヘルプにあります。今の表記を確かめます。'}),
-  S('右上の「メールでfreeeにファイルを送る」を押します','会社ごとに決まった、ファイル登録用のメールアドレスが表示されます。',on=>W.box(on,'mail'),FURL),
+  S('freee会計にログインして「ファイルボックス」','左のメニューの「取引入力」の中にあります。転送用アドレスを調べるのは、最初の1回だけです。',W.home,FURL),
+  S('右上の「ファイル設定」を押します','メニューが開きます。',on=>W.box(on,'set'),FURL),
+  S('「メールでfreeeにファイルを送る」を選びます','会社ごとに決まった、ファイルボックス登録用のメールアドレスが表示されます。',on=>W.box(on,'mail'),FURL),
   S('「アドレスをコピー」を押します','このアドレスを連絡先に「freee取込用」などの名前で登録しておくと、次からはここまでの手順がいりません。',W.mailaddr,FURL),
   S('請求書が届いたメールを開いて「転送」','PDFが添付されたメールです。スマホのメールアプリからでも同じように転送できます。',M.inbox,'mail.google.com'),
   S('宛先に、コピーしたアドレスを貼り付けます','連絡先に登録していれば「freee取込用」を選ぶだけです。添付ファイルはそのままにしてください。',on=>M.fwd(on,0),'mail.google.com'),
@@ -346,17 +350,17 @@ const FLOWS={
  ]},
  pc:{n:'パソコンにあるPDF',s:'アップロード',sys:'freee会計（パソコン）',end:'PDFが、ファイルボックスに入りました',steps:[
   S('freee会計にログインして「ファイルボックス」','ネットで買った物の領収書など、パソコンに保存したPDFを上げるときの方法です。',W.home,FURL),
-  S('「ファイルをアップロード」を押します','ファイルを画面にドラッグ＆ドロップしてもかまいません。一度に80枚まで上げられます。',on=>W.box(on,'up'),FURL),
-  S('上げるPDFを選んで「開く」','ダウンロードしたPDFは、ふつう「ダウンロード」フォルダにあります。',W.pick,FURL),
-  S('何の支払いか分かりにくいときは「ファイルにメモを追加する」','チェックを入れると、ひとことメモを残せます。飲食代なら相手の会社名と人数を書いてください。',on=>W.opts(on,0),FURL,{chk:'メモ欄が選ぶ前と後のどちらに出るか、画面の順番を実機で確かめます。'}),
-  S('「アップロード」を押します','「画像内の複数レシートを分割する」は、1枚の写真に何枚も写っているときだけ使います。',on=>W.opts(on,1),FURL),
+  S('何の支払いか分かりにくいときは「項目内容の指定」','チェックを入れると、ひとことメモを書く欄が出ます。見れば分かるものは、チェックを入れずに「ファイルを選択」へ進んでください。',on=>W.box(on,'chk'),FURL,{mayou:['メモは、ファイルを選ぶ前に書きます','先にファイルを選ぶと、メモなしで上がります。そのときは、上げたファイルの「詳細」を開いて「コメント」に書けます。']}),
+  S('「メモ」の欄に、ひとこと書きます','飲食代なら相手の会社名と人数を書いてください。',on=>W.box(on,'memo'),FURL),
+  S('「ファイルを選択」を押します','ファイルを画面にドラッグ＆ドロップしてもかまいません。一度に80枚まで上げられます。',on=>W.box(on,'up'),FURL),
+  S('上げるPDFを選んで「開く」','アップロードが始まります。ダウンロードしたPDFは、ふつう「ダウンロード」フォルダにあります。',W.pick,FURL),
   S('「未登録」に入っていれば完了です','帳簿への登録はnotteが行います。',W.done,FURL,{last:1})
  ]}
 };
 const KESSAI=['会社の口座・カードで払ったものに注意','freeeが銀行やカードの明細を取り込んでいると、その支払いの取引はすでにあります。ここで登録すると二重になるので、現金で払ったものだけ登録し、口座・カード払いは「未登録」のまま残してください。'];
 const webReg=doc=>[
  S('読み取った内容を見て、「取引登録」タブを押します','「データ詳細」に、freeeが読み取った日付・取引先・金額が出ます。違っていれば「編集」で直します。',on=>W.detail(on,0,doc),FURL),
- S('勘定科目・税区分・決済を確かめます',doc==='mail'?'請求書でこれから払うものは、決済を「未決済」にして支払期日を入れます。払ったあとは、口座の明細と自動で結びつきます。':'現金で払ったものは、決済を「完了」、口座を「現金」にします。',on=>W.detail(on,1,doc),FURL,{mayou:KESSAI,chk:'項目の並びはヘルプの説明から作ったイメージです。実機で並びを確かめます。'}),
+ S('決済状況・勘定科目・税区分を確かめます',doc==='mail'?'請求書でこれから払うものは、決済状況を「未決済」にして支払期日を入れます。払ったあとは、口座の明細と自動で結びつきます。':'現金で払ったものは、決済状況を「完了」、口座を「現金」にします。',on=>W.detail(on,1,doc),FURL,{mayou:KESSAI}),
  S('合計金額を確かめて「取引登録」','複数の勘定科目や税率が混ざっているときは、明細の行を分けて入力します。',on=>W.detail(on,2,doc),FURL),
  S('「登録済み」に移っていれば完了です','迷って登録しなかったものは、「未登録」のまま残しておけばnotteが確認します。',on=>W.regDone(on,doc),FURL,{last:1})
 ];
@@ -409,4 +413,52 @@ $('dopen').onclick=op;$('dlgX').onclick=cl;$('dlgOk').onclick=cl;d.addEventListe
 }
 </script>
 
-<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>
+<style id="freee-ui">
+/* freeeのパソコン画面の見た目（2026-12-29に実機を見て合わせた。ロゴは使わない） */
+.web{grid-template-columns:142px minmax(0,1fr);min-height:430px;color:#323232}
+.side{background:#f7faff;border-right:1px solid #e1e8f5;padding:10px 6px;font-size:11.5px}
+.side b{color:#285ac8;font-size:14px;padding:2px 8px 10px;border-bottom:0;margin:0}
+.side small{display:block;color:#7d7878;font-size:10px;padding:8px 8px 2px;margin-top:4px;border-top:1px solid #dfe6f2}
+.side .mi{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:4px}
+.side .mi.cur{background:#dce8ff}
+.side svg.ic{flex:none;width:14px;height:14px;fill:none;stroke:#285ac8;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.side span.sub{margin:2px 0 2px 16px;padding:5px 8px;font-size:11px;color:#323232;border-left:2px solid #285ac8;border-radius:0 4px 4px 0}
+.side span.on{background:#ebf3ff;color:#285ac8;font-weight:700}
+.main{padding:0 16px 16px}
+.wtop{background:#ebf3ff;border-bottom:0;margin:0 -16px;padding:8px 16px 0;color:#323232;font-size:10.5px}
+.wtitle{background:#ebf3ff;border-bottom:0;margin:0 -16px 14px;padding:8px 16px 12px;font-size:17px;font-weight:500;color:#323232}
+.wb{border-radius:8px;padding:6px 14px;font-size:12px}
+.wb:not(.f){border-color:#d7d2d2;color:#323232;font-weight:700}
+.wb.f{background:#285ac8;border-color:#285ac8}
+.drop{border:0;background:#f7f5f5;border-radius:8px;padding:28px 14px;font-size:12px;color:#323232}
+.web .fbtabs{gap:0;border-bottom:1px solid #e9e7e7}
+.web .fbtabs span,.dtabs span{border:0;border-radius:0;background:none;padding:7px 16px;font-size:12px;color:#595959;font-weight:700}
+.web .fbtabs span.on,.dtabs span.on{background:none;color:#323232;border-bottom:2px solid #285ac8}
+.web .chk i.on{background:#285ac8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5L13 5' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/12px no-repeat;border-color:#285ac8}
+.web .chk i{border-color:#8c8989}
+.web .memo{margin-left:0;border-color:#d7d2d2;border-radius:8px;background:#fff}
+.web .fitem .st:not(.ok){background:#285ac8;color:#fff;border:0;border-radius:4px;padding:1px 8px;font-weight:700}
+.web .new{background:#ebf3ff;color:#285ac8}
+.web .ff{border-top:0}.web .ff>span{border-bottom-color:#e9e7e7;padding:7px 4px}
+@media(max-width:600px){.web{grid-template-columns:92px minmax(0,1fr)}.side{padding:8px 3px;font-size:10px}.side .mi{gap:4px;padding:5px 3px}.side svg.ic{width:12px;height:12px}.side span.sub{margin-left:5px;padding:5px 4px;font-size:9.5px}.main{padding:0 10px 12px}.wtop,.wtitle{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}.wtitle{font-size:15px}}
+</style>
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="freee-page">
+/* ページ全体のfreee風の配色（2026-12-29、全ガイド共通）。notteの色に戻すときは、このstyleを丸ごと消す */
+:root{--bg:light-dark(#ffffff,#12161f);--paper:light-dark(#ffffff,#1a202c);--ink:light-dark(#323232,#eceff5);--sub:light-dark(#595959,#b4bccb);--teal:#285ac8;--deep:light-dark(#285ac8,#9dbdff);--tint:light-dark(#ebf3ff,#1e2b47);--line:light-dark(#d7dce6,#364056)}
+.draft{position:relative;z-index:1}
+.brand{position:relative;z-index:1;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}.brand div{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.brand b{font-size:16px}.brand span{font-size:12px;color:var(--sub)}
+.band[style*="--paper"]{background:light-dark(#f7faff,#161c28)!important}
+.eyebrow{position:relative;color:var(--deep);letter-spacing:.08em}.eyebrow::after{background:var(--deep)}
+h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;padding-bottom:18px;margin-bottom:18px;border-image:conic-gradient(var(--tint) 0 0) fill 0/0/120px 100vw 0}h2{font-weight:700}
+.kcard .n{color:var(--deep);font-weight:700;letter-spacing:.04em}
+.frame,.card:not(.scr *,.phone *),.kcard:not(.scr *,.phone *){border-radius:8px;box-shadow:none}.li:not(.scr *,.phone *),.tip:not(.scr *,.phone *),.mlink:not(.scr *,.phone *),.cbtn:not(.scr *,.phone *),.mayou,.chk2{border-radius:8px}
+.mlink:not(.scr *,.phone *){border-width:1px}.badge:not(.scr *,.phone *){border-radius:4px}.li:not(.scr *,.phone *)[aria-current=true]{background:var(--tint)}
+.tab:not(.scr *,.phone *),.btn:not(.scr *,.phone *){border-radius:8px;border-color:light-dark(#d7d2d2,#4a556c);padding:7px 16px;font-size:14px;background:var(--paper);color:var(--ink)}
+.tab:not(.scr *,.phone *) small{font-size:12px}
+.tab:not(.scr *,.phone *):hover,.btn:not(.scr *,.phone *):hover:not([disabled]){background:var(--tint)}
+.tab:not(.scr *,.phone *)[aria-pressed=true],.btn.pri:not(.scr *,.phone *),.btn.pri:not(.scr *,.phone *):hover:not([disabled]){background:var(--teal);border-color:var(--teal);color:#fff}.tab:not(.scr *,.phone *)[aria-pressed=true] small{color:#fff}
+.dots i.cur{background:var(--teal);box-shadow:0 0 0 3px light-dark(#c4d7fb,#33508c)}
+.mlink:not(.scr *,.phone *) .mt{background:none;border:0;padding:0}
+.sb{background:#285ac8;border-radius:8px}
+#dlg{border-radius:12px}#dlg::backdrop{background:rgba(30,40,60,.5)}
+</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>

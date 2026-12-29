@@ -175,6 +175,7 @@ table.cmp td:first-child{font-weight:700}
 </style>
 
 
+<header class="brand"><div><b>税理士法人notte</b><span>お客様向けの操作ガイド</span></div></header>
 
 <section class="band"><div class="wrap">
   <div class="eyebrow">TRY IT　freee人事労務</div>
@@ -185,7 +186,7 @@ table.cmp td:first-child{font-weight:700}
     <div class="fstep"><span class="when">気づいたとき</span><b>打刻漏れ・まちがいを直す</b><small>修正か、勤務時間修正申請</small><span class="who">従業員</span></div>
     <div class="fstep"><span class="when">締め日 <span class="kaku">要確認</span></span><b>月次勤怠締め申請</b><small>色のない日がないか見てから</small><span class="who">従業員</span></div>
     <div class="fstep"><span class="when">締め日の翌日ごろ <span class="kaku">要確認</span></span><b>申請を承認して確定</b><small>未申請の人に声かけ</small><span class="who co">会社のご担当者</span></div>
-    <div class="fstep"><span class="when">支払日の前 <span class="kaku">要確認</span></span><b>給与計算・明細の公開</b><small>だれが行うかは相談中</small><span class="who co">notte または会社</span></div>
+    <div class="fstep"><span class="when">支払日の前 <span class="kaku">要確認</span></span><b>給与計算・明細の公開</b><small>社労士に頼むこともできます</small><span class="who co">会社 または社労士</span></div>
     <div class="fstep"><span class="when">支払日</span><b>給与明細を確認</b><small>勤務日数や残業時間を見ます</small><span class="who">従業員</span></div>
   </div>
 
@@ -204,18 +205,18 @@ table.cmp td:first-child{font-weight:700}
 
 <section class="band" style="background:var(--paper)"><div class="wrap">
   <div class="eyebrow">だれが何をするか</div>
-  <h2>会社とnotteの分担（案）</h2>
-  <p class="lead">notteがお給料の計算をどこまでお引き受けするかは、いま社内で決めているところです。決まりしだい、この表を書き直します。</p>
+  <h2>会社とnotteの分担</h2>
+  <p class="lead">お給料の計算と社会保険の手続きは、会社で行うか、社会保険労務士（社労士）に頼みます。notteの顧問契約には、基本として含まれていません。社労士のご紹介もできますので、ご相談ください。</p>
   <div class="scroll"><table class="cmp">
-    <thead><tr><th>すること</th><th>従業員</th><th>会社のご担当者</th><th>notte</th></tr></thead>
+    <thead><tr><th>すること</th><th>従業員</th><th>会社のご担当者（または社労士）</th><th>notte</th></tr></thead>
     <tbody>
     <tr><td>毎日の打刻・打刻の修正</td><td>○</td><td>直すのを手伝う</td><td>－</td></tr>
     <tr><td>月次勤怠締め申請</td><td>○</td><td>未申請の人に声かけ</td><td>－</td></tr>
-    <tr><td>締め申請の承認・勤怠の確定</td><td>－</td><td>○</td><td><span class="kaku">要確認</span></td></tr>
-    <tr><td>入社のときの情報入力</td><td>○</td><td>招待を送る</td><td>招待を送るか <span class="kaku">要確認</span></td></tr>
-    <tr><td>住所・口座・家族の変更</td><td>申請する</td><td>承認する</td><td><span class="kaku">要確認</span></td></tr>
-    <tr><td>基本給・手当・控除の設定</td><td>－</td><td>notteに連絡</td><td>設定する <span class="kaku">要確認</span></td></tr>
-    <tr><td>給与計算・明細の確定と公開</td><td>－</td><td>内容を確認</td><td><span class="kaku">要確認</span></td></tr>
+    <tr><td>締め申請の承認・勤怠の確定</td><td>－</td><td>○</td><td>－</td></tr>
+    <tr><td>入社のときの情報入力</td><td>○</td><td>招待を送る</td><td>－</td></tr>
+    <tr><td>住所・口座・家族の変更</td><td>申請する</td><td>承認する</td><td>－</td></tr>
+    <tr><td>基本給・手当・控除の設定</td><td>－</td><td>設定する</td><td>－</td></tr>
+    <tr><td>給与計算・明細の確定と公開</td><td>－</td><td>計算して確定・公開する</td><td>－</td></tr>
     <tr><td>給与明細の確認</td><td>○</td><td>－</td><td>－</td></tr>
     </tbody></table></div>
   <div class="kubun">
@@ -360,7 +361,7 @@ const SC={
   S('row','「勤怠締め」の列で、未申請の人を確かめます','未申請の人には、⚠の日がないか見てから申請するよう声をかけます。',()=>APP('勤怠',`${YN(2026,11)}<div class="scroll"><table class="t"><tr><th>従業員</th><th>勤怠締め</th><th>労働日数</th></tr><tr><td>札幌 花子</td><td><span class="chip blue">申請中</span></td><td class="num">19日</td></tr><tr><td>北 一郎</td><td${H('row')}><span class="chip ${D('row')?'blue':'lt'}">${D('row')?'申請中（声かけ済み）':'未申請'}</span></td><td class="num">18日</td></tr><tr><td>大通 次郎</td><td><span class="chip blue">申請中</span></td><td class="num">20日</td></tr></table></div>`)),
   S('ok','［申請］メニューの「承認」タブで申請を開き、承認します','承認すると、その人のその月の勤怠が確定します。',()=>LIST({tab:'承認',rows:`<div class="scroll"><table class="t"><tr><th>ステータス</th><th>種別</th><th>対象日</th><th>申請者</th><th></th></tr><tr><td><span class="chip ${D('ok')?'gray':'blue'}">${D('ok')?'承認済':'申請中'}</span></td><td>月次勤怠締め</td><td>2026年12月支払分</td><td>札幌 花子</td><td>${D('ok')?'':PB('ok','承認')}</td></tr></table></div>`})),
   S('lock','申請を使わない会社は、勤怠の一覧で年月を選んで［ロック］を押します','勤怠ロックは、従業員が勤怠を直せないように締める方法です。',()=>APP('勤怠',`<div class="rowc">${YN(2026,11)}${WB('lock','ロック')}</div>`)),
-  S('lock2','確認画面でもう一度［ロック］を押します','「勤怠登録」の列に「ロック中」と出れば確定です。直すときは［勤怠ロック中］から［勤怠ロックを解除する］を押します。',()=>D('lock2')?APP('勤怠',`${YN(2026,11)}<div class="ok-big">ロック中</div>`):APP('勤怠',YN(2026,11),{ov:MOD('勤怠のロック','<div>2026年11月の勤怠をロックします。よろしいですか？</div>',`${PB('lock2','ロック')}${WB('','キャンセル')}`)}),{last:1,mayou:['このあとの給与計算',`勤怠が確定したら、給与計算に進みます。notteが計算するか、会社で計算するかは相談中です ${KAKU}`]})
+  S('lock2','確認画面でもう一度［ロック］を押します','「勤怠登録」の列に「ロック中」と出れば確定です。直すときは［勤怠ロック中］から［勤怠ロックを解除する］を押します。',()=>D('lock2')?APP('勤怠',`${YN(2026,11)}<div class="ok-big">ロック中</div>`):APP('勤怠',YN(2026,11),{ov:MOD('勤怠のロック','<div>2026年11月の勤怠をロックします。よろしいですか？</div>',`${PB('lock2','ロック')}${WB('','キャンセル')}`)}),{last:1,mayou:['このあとの給与計算','勤怠が確定したら、給与計算に進みます。計算は会社で行うか、社会保険労務士に頼みます。']})
  ]}
 };
 const $=id=>document.getElementById(id);
@@ -391,4 +392,23 @@ tabs();draw();
 }
 </script>
 
-<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>
+<style id="mf-btn">.tab{border:1px solid #c5ccd6;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;line-height:1.6;background:#fff}.tab:hover{background:#f3f6fa}.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.tab small{font-size:10px;font-weight:400}.btn{border:1px solid #c5ccd6;border-radius:4px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5;background:#fff}.btn:hover:not([disabled]){background:#f3f6fa}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover:not([disabled]){background:var(--teal);filter:brightness(.93)}</style><style id="freee-page">
+/* ページ全体のfreee風の配色（2026-12-29、全ガイド共通）。notteの色に戻すときは、このstyleを丸ごと消す */
+:root{--bg:light-dark(#ffffff,#12161f);--paper:light-dark(#ffffff,#1a202c);--ink:light-dark(#323232,#eceff5);--sub:light-dark(#595959,#b4bccb);--teal:#285ac8;--deep:light-dark(#285ac8,#9dbdff);--tint:light-dark(#ebf3ff,#1e2b47);--line:light-dark(#d7dce6,#364056)}
+.draft{position:relative;z-index:1}
+.brand{position:relative;z-index:1;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}.brand div{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.brand b{font-size:16px}.brand span{font-size:12px;color:var(--sub)}
+.band[style*="--paper"]{background:light-dark(#f7faff,#161c28)!important}
+.eyebrow{position:relative;color:var(--deep);letter-spacing:.08em}.eyebrow::after{background:var(--deep)}
+h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;padding-bottom:18px;margin-bottom:18px;border-image:conic-gradient(var(--tint) 0 0) fill 0/0/120px 100vw 0}h2{font-weight:700}
+.kcard .n{color:var(--deep);font-weight:700;letter-spacing:.04em}
+.frame,.card:not(.scr *,.phone *),.kcard:not(.scr *,.phone *){border-radius:8px;box-shadow:none}.li:not(.scr *,.phone *),.tip:not(.scr *,.phone *),.mlink:not(.scr *,.phone *),.cbtn:not(.scr *,.phone *),.mayou,.chk2{border-radius:8px}
+.mlink:not(.scr *,.phone *){border-width:1px}.badge:not(.scr *,.phone *){border-radius:4px}.li:not(.scr *,.phone *)[aria-current=true]{background:var(--tint)}
+.tab:not(.scr *,.phone *),.btn:not(.scr *,.phone *){border-radius:8px;border-color:light-dark(#d7d2d2,#4a556c);padding:7px 16px;font-size:14px;background:var(--paper);color:var(--ink)}
+.tab:not(.scr *,.phone *) small{font-size:12px}
+.tab:not(.scr *,.phone *):hover,.btn:not(.scr *,.phone *):hover:not([disabled]){background:var(--tint)}
+.tab:not(.scr *,.phone *)[aria-pressed=true],.btn.pri:not(.scr *,.phone *),.btn.pri:not(.scr *,.phone *):hover:not([disabled]){background:var(--teal);border-color:var(--teal);color:#fff}.tab:not(.scr *,.phone *)[aria-pressed=true] small{color:#fff}
+.dots i.cur{background:var(--teal);box-shadow:0 0 0 3px light-dark(#c4d7fb,#33508c)}
+.mlink:not(.scr *,.phone *) .mt{background:none;border:0;padding:0}
+.sb{background:#285ac8;border-radius:8px}
+#dlg{border-radius:12px}#dlg::backdrop{background:rgba(30,40,60,.5)}
+</style><style id="hide-naibu">.chk2,.chk-list,.chk-tag,.kaku{display:none!important}</style></body></html>
